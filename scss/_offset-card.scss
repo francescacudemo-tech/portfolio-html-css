@@ -6,7 +6,7 @@
 // cover, nessuna cornice né padding); nessun titolo visibile.
 // All'hover / focus da tastiera (650ms):
 //  - la cover scivola in diagonale in basso a destra
-//    (translate(4%, 19%)), resta ritagliata nella card
+//    (translate(20px, 19%)), resta ritagliata nella card
 //    e arrotonda l'angolo in alto a sinistra
 //  - sopra si scopre il fondo Cherry; il titolo è Matcha
 //  - il nome del progetto compare in alto a sinistra (+90ms)
@@ -30,7 +30,7 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
 
   .offset__art {
     border-top-left-radius: $offset-corner;
-    transform: translate(4%, 19%);
+    transform: translate($offset-radius, 19%);
   }
 
   .offset__title {
@@ -112,7 +112,7 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
   // ---------- Titolo ----------
   &__title {
     position: absolute;
-    left: 5%;
+    left: $offset-radius;            // stesso asse della cover aperta
     right: 5%;
     top: 0;
     display: flex;

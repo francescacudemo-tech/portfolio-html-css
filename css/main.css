@@ -1901,7 +1901,7 @@ textarea.form-control {
 }
 .offset__title {
   position: absolute;
-  left: 5%;
+  left: 20px;
   right: 5%;
   top: 0;
   display: flex;
@@ -1927,7 +1927,7 @@ textarea.form-control {
   }
   .offset:hover .offset__art {
     border-top-left-radius: 14px;
-    transform: translate(4%, 19%);
+    transform: translate(20px, 19%);
   }
   .offset:hover .offset__title {
     opacity: 1;
@@ -1941,7 +1941,7 @@ textarea.form-control {
 }
 .offset:has(.offset__link:focus-visible) .offset__art {
   border-top-left-radius: 14px;
-  transform: translate(4%, 19%);
+  transform: translate(20px, 19%);
 }
 .offset:has(.offset__link:focus-visible) .offset__title {
   opacity: 1;
@@ -1955,7 +1955,7 @@ textarea.form-control {
   }
   .offset:has(.offset__link:active) .offset__art {
     border-top-left-radius: 14px;
-    transform: translate(4%, 19%);
+    transform: translate(20px, 19%);
   }
   .offset:has(.offset__link:active) .offset__title {
     opacity: 1;
