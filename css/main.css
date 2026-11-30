@@ -2746,13 +2746,6 @@ body.case-study .skip-link {
   grid-column: 1/-1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.625rem, 2vw, 1.5rem);
-  width: 100%;
-  margin-inline: auto;
-}
-@media (min-width: 768px) {
-  .about-gallery {
-    width: 70%;
-  }
 }
 .about-gallery li {
   aspect-ratio: 3/4;
