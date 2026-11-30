@@ -2511,6 +2511,48 @@ body.case-study .skip-link {
   }
 }
 
+:is(.about-footer, .case-study--buddhify-guide) .cs-button--home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+:is(.about-footer, .case-study--buddhify-guide) .cs-button--home::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(ellipse at bottom right, var(--dusty-rose), var(--porcelain) 85%);
+  transform: rotate(180deg);
+  opacity: 0;
+}
+:is(.about-footer, .case-study--buddhify-guide) .cs-button--home .cs-button__label {
+  transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home {
+    transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home:active {
+    transform: scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home::before {
+    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home .cs-button__label {
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home:hover::before {
+    opacity: 1;
+  }
+  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home:hover .cs-button__label {
+    transform: scale(1.06);
+  }
+}
+
 .cs-footer {
   width: min(760px, 100% - 2 * clamp(20px, 6vw, 64px));
   margin-inline: auto;
@@ -2525,6 +2567,127 @@ body.case-study .skip-link {
   color: var(--cs-muted);
   font-size: 14px;
   font-weight: 400;
+}
+
+body.case-study--buddhify-guide {
+  --cs-nav-height: 60px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body.case-study--buddhify-guide > .mini-bento {
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  height: var(--cs-nav-height);
+  background: var(--cs-bg);
+}
+body.case-study--buddhify-guide .cs-hero {
+  padding-top: calc(clamp(80px, 8.4vw, 120px) - var(--cs-nav-height));
+}
+body.case-study--buddhify-guide .cs-eyebrow,
+body.case-study--buddhify-guide .reflection-accordion summary {
+  font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+}
+body.case-study--buddhify-guide .cs-h2,
+body.case-study--buddhify-guide .cs-h3 {
+  font-weight: 600;
+}
+body.case-study--buddhify-guide .cs-section > p:not(.cs-eyebrow),
+body.case-study--buddhify-guide .cs-lead {
+  line-height: 1.65;
+}
+body.case-study--buddhify-guide .cs-note {
+  margin-block-start: 1rem;
+  color: var(--cs-heading);
+  font: 400 0.875rem/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+}
+body.case-study--buddhify-guide .cs-video-description {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+body.case-study--buddhify-guide .cs-video-description summary {
+  width: fit-content;
+  min-height: 24px;
+  margin-inline: auto;
+  color: var(--cs-heading);
+  cursor: pointer;
+}
+body.case-study--buddhify-guide .cs-video-description summary:focus-visible {
+  outline: 2px solid var(--cs-heading);
+  outline-offset: 4px;
+}
+body.case-study--buddhify-guide .cs-video-description p {
+  margin: 0.5rem 0 0;
+}
+body.case-study--buddhify-guide .cs-media__zoom {
+  display: block;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+body.case-study--buddhify-guide .cs-media__zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+body.case-study--buddhify-guide .cs-opening-comparison {
+  width: min(100%, 30rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  margin: 32px auto;
+}
+body.case-study--buddhify-guide .cs-opening-comparison img {
+  height: clamp(18rem, 48vw, 26rem);
+  object-fit: contain;
+  object-position: center bottom;
+}
+body.case-study--buddhify-guide .reflection-accordion__item {
+  background-color: var(--porcelain);
+  color: var(--cs-ink);
+}
+body.case-study--buddhify-guide .reflection-accordion__item[open] {
+  color: var(--cherry);
+}
+body.case-study--buddhify-guide .cs-footer {
+  padding-block-start: clamp(24px, 3vw, 32px);
+}
+
+.cs-button--prototype {
+  --cs-default-offset: 0%;
+  --cs-hover-offset: -100%;
+}
+.cs-button--prototype .cs-button__swap {
+  display: grid;
+  width: 100%;
+  overflow: hidden;
+}
+.cs-button--prototype .cs-button__swap > span {
+  display: grid;
+  grid-area: 1/1;
+  place-items: center;
+}
+.cs-button--prototype .cs-button__swap > :first-child {
+  transform: translateY(var(--cs-default-offset));
+}
+.cs-button--prototype .cs-button__swap > :last-child {
+  transform: translateY(var(--cs-hover-offset));
+}
+@media (hover: hover) and (pointer: fine) {
+  .cs-button--prototype:hover {
+    --cs-default-offset: 100%;
+    --cs-hover-offset: 0%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-button--prototype {
+    transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cs-button--prototype .cs-button__swap > span {
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cs-button--prototype:active {
+    transform: scale(0.98);
+  }
 }
 
 .reflection-accordion {
@@ -2953,42 +3116,13 @@ body.case-study .skip-link {
   --cs-muted: var(--muted);
   padding-block-start: 0;
 }
-.about-footer .cs-button--home::before {
-  background: radial-gradient(ellipse at bottom right, var(--dusty-rose), var(--porcelain) 85%);
-  transform: rotate(180deg);
-  opacity: 0;
-}
-.about-footer .cs-button--home .cs-button__label {
-  transition: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .about-footer .cs-button--home:hover .cs-button__label {
-    transform: none;
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .about-footer .cs-button--home::before {
-    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .about-footer .cs-button--home .cs-button__label {
-    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .about-footer .cs-button--home:hover::before {
-    opacity: 1;
-  }
-  .about-footer .cs-button--home:hover .cs-button__label {
-    transform: scale(1.06);
-  }
-}
 
-.about-next__contact,
-.about-footer .cs-button--home {
+.about-next__contact {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
-.about-next__contact::before,
-.about-footer .cs-button--home::before {
+.about-next__contact::before {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -2997,12 +3131,10 @@ body.case-study .skip-link {
   content: "";
 }
 @media (prefers-reduced-motion: no-preference) {
-  .about-next__contact,
-  .about-footer .cs-button--home {
+  .about-next__contact {
     transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .about-next__contact:active,
-  .about-footer .cs-button--home:active {
+  .about-next__contact:active {
     transform: scale(0.98);
   }
 }

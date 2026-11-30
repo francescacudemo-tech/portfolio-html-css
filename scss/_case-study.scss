@@ -20,10 +20,12 @@
 //
 // ============================================================
 @use 'variables' as *;
+@use 'mixins' as *;
 
 $cs-col: 760px;              // colonna unica (più aria ai lati)
 $cs-side: clamp(20px, 6vw, 64px);  // margine minimo ai lati
 $cs-radius: 18px;
+$cs-ease: cubic-bezier(.22, 1, .36, 1);
 
 @mixin cs-col {
   width: min(#{$cs-col}, 100% - 2 * #{$cs-side});
@@ -327,12 +329,60 @@ body.case-study {
   }
 
   &__label {
-    transition: transform 260ms cubic-bezier(.22, 1, .36, 1);
+    transition: transform 260ms $cs-ease;
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     &:hover .cs-button__label {
       transform: translateY(-2px);
+    }
+  }
+}
+
+:is(.about-footer, .case-study--buddhify-guide) .cs-button--home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    content: '';
+    background: $hero-gradient;
+    transform: rotate(180deg);
+    opacity: 0;
+  }
+
+  .cs-button__label {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 120ms $cs-ease;
+
+    &:active {
+      transform: scale(.98);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &::before {
+        transition: opacity 650ms $cs-ease;
+      }
+
+      .cs-button__label {
+        transition: transform 400ms $cs-ease;
+      }
+
+      &:hover::before {
+        opacity: 1;
+      }
+
+      &:hover .cs-button__label {
+        transform: scale(1.06);
+      }
     }
   }
 }
@@ -352,5 +402,146 @@ body.case-study {
     color: var(--cs-muted);
     font-size: 14px;
     font-weight: 400;
+  }
+}
+
+body.case-study--buddhify-guide {
+  --cs-nav-height: 60px;
+  font-family: $font-sans;
+
+  > .mini-bento {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    height: var(--cs-nav-height);
+    background: var(--cs-bg);
+  }
+
+  .cs-hero {
+    padding-top: calc(clamp(80px, 8.4vw, 120px) - var(--cs-nav-height));
+  }
+
+  .cs-eyebrow,
+  .reflection-accordion summary {
+    font-family: $font-display;
+    font-weight: 600;
+  }
+
+  .cs-h2,
+  .cs-h3 {
+    font-weight: 600;
+  }
+
+  .cs-section > p:not(.cs-eyebrow),
+  .cs-lead {
+    line-height: 1.65;
+  }
+
+  .cs-note {
+    @include editorial-caption(var(--cs-heading));
+  }
+
+  .cs-video-description {
+    margin-top: $space-3;
+    font-size: 0.875rem;
+
+    summary {
+      width: fit-content;
+      min-height: 24px;
+      margin-inline: auto;
+      color: var(--cs-heading);
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid var(--cs-heading);
+        outline-offset: 4px;
+      }
+    }
+
+    p {
+      margin: $space-2 0 0;
+    }
+  }
+
+  .cs-media__zoom {
+    display: block;
+    border-radius: $radius-s;
+    cursor: zoom-in;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .cs-opening-comparison {
+    width: min(100%, 30rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    margin: 32px auto;
+
+    img {
+      height: clamp(18rem, 48vw, 26rem);
+      object-fit: contain;
+      object-position: center bottom;
+    }
+  }
+
+  .reflection-accordion__item {
+    background-color: var(--porcelain);
+    color: var(--cs-ink);
+
+    &[open] {
+      color: var(--cherry);
+    }
+  }
+
+  .cs-footer {
+    padding-block-start: clamp(24px, 3vw, 32px);
+  }
+}
+
+.cs-button--prototype {
+  --cs-default-offset: 0%;
+  --cs-hover-offset: -100%;
+
+  .cs-button__swap {
+    display: grid;
+    width: 100%;
+    overflow: hidden;
+
+    > span {
+      display: grid;
+      grid-area: 1 / 1;
+      place-items: center;
+    }
+
+    > :first-child {
+      transform: translateY(var(--cs-default-offset));
+    }
+
+    > :last-child {
+      transform: translateY(var(--cs-hover-offset));
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      --cs-default-offset: 100%;
+      --cs-hover-offset: 0%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 120ms $cs-ease;
+
+    .cs-button__swap > span {
+      transition: transform 450ms $cs-ease;
+    }
+
+    &:active {
+      transform: scale(.98);
+    }
   }
 }

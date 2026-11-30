@@ -45,3 +45,10 @@
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+@mixin editorial-caption($color) {
+  margin-block-start: $space-3;
+  color: $color;
+  font: 400 0.875rem / 1.4 $font-sans;
+  text-align: center;
+}

@@ -26,15 +26,15 @@
   <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Syne:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
   <!-- Bootstrap 5 (solo CSS) + stili del sito compilati da Sass -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../css/main.css?v=52" rel="stylesheet">
+  <link href="../css/main.css?v=72" rel="stylesheet">
   <link href="../css/mini-bento.css?v=5" rel="stylesheet">
   <script type="module" src="../assets/js/mini-bento.js?v=6"></script>
 </head>
-<body class="case-study">
+<body class="case-study case-study--buddhify-guide">
   <a class="skip-link" href="#main">Vai al contenuto</a>
 
   <div class="mini-bento" data-current-project="buddhify-guide">
@@ -96,7 +96,10 @@
       <p>Da lì puoi continuare a parlare con l'assistente, che ti fa qualche domanda quando serve e ti accompagna verso quello che stai cercando.</p>
 
       <figure class="cs-media">
-      <img src="../assets/img/case-studies/buddhify-guide/soluzione-percorsi.png" width="2670" height="603" loading="lazy" alt="Tre passaggi: Orientare, tre possibilità per iniziare anche senza sapere cosa chiedere; Comprendere, una conversazione per capire meglio cosa sta cercando la persona; Suggerire, una meditazione da provare con la possibilità di sceglierne un'altra.">
+        <a class="cs-media__zoom" href="../assets/img/case-studies/buddhify-guide/soluzione-percorsi.png">
+          <img src="../assets/img/case-studies/buddhify-guide/soluzione-percorsi.png" width="2670" height="603" loading="lazy" alt="Tre passaggi: Orientare, tre possibilità per iniziare anche senza sapere cosa chiedere; Comprendere, una conversazione per capire meglio cosa sta cercando la persona; Suggerire, una meditazione da provare con la possibilità di sceglierne un'altra.">
+          <span class="visually-hidden">(apri l’immagine a grandezza originale)</span>
+        </a>
       </figure>
     </section>
 
@@ -108,14 +111,20 @@
       <p>Le domande sono pensate per accompagnare anche chi non conosce ancora l'app, senza obbligarlo a sapere già cosa cercare.</p>
 
       <figure class="cs-media">
-      <div class="cs-panel">
-        <video src="../assets/img/case-studies/buddhify-guide/prototipo.mp4" controls muted playsinline preload="metadata" width="650" height="1418" aria-label="Video del prototipo: dal sito di Buddhify all'assistente"></video>
-      </div>
-      <figcaption class="cs-note">
-        <span>Dal sito di Buddhify all'assistente.</span>
-        <span>Premi play per vedere il prototipo in azione.</span>
-      </figcaption>
+        <div class="cs-panel">
+          <video src="../assets/img/case-studies/buddhify-guide/prototipo.mp4" controls muted playsinline preload="metadata" width="650" height="1418" aria-label="Video del prototipo: dal sito di Buddhify all'assistente"></video>
+        </div>
+        <figcaption class="cs-note">
+          <span>Dal sito di Buddhify all'assistente.</span>
+          <span>Premi play per vedere il prototipo in azione.</span>
+        </figcaption>
       </figure>
+      <details class="cs-video-description">
+        <summary>Descrizione del video</summary>
+        <p>Dal sito di Buddhify, la persona seleziona «Need some guidance?». Si apre l’assistente con la domanda «What brings you here today?» e tre opzioni: iniziare a meditare, trovare una meditazione o esplorare l’app.</p>
+        <p>La persona sceglie «I’m new to meditation». L’assistente chiede che cosa stia facendo e, alla risposta «I’m taking a break», propone «First Steps: Midday Pause», una meditazione di quattro minuti. La persona la avvia e vede il player con la barra di avanzamento e i comandi per mettere in pausa e saltare di dieci secondi.</p>
+        <p>Tornata in chat, seleziona «Try another». L’assistente propone «A Moment to Reset», una pratica di cinque minuti. La persona la avvia, torna in chat e seleziona «Yes, sounds good».</p>
+      </details>
     </section>
 
     <section class="cs-section" aria-labelledby="processo">
@@ -126,8 +135,11 @@
       <p>Poi ho utilizzato Stitch per dare una forma a queste idee e ottenere cinque prime schermate.</p>
 
       <figure class="cs-media">
-      <img src="../assets/img/case-studies/buddhify-guide/esplorazione-stitch.png" width="5256" height="2883" loading="lazy" alt="Le cinque prime schermate generate con Stitch, dall'apertura «Hi. How can I help?» al player della meditazione.">
-      <figcaption class="cs-note">Esplorazione con Stitch</figcaption>
+        <a class="cs-media__zoom" href="../assets/img/case-studies/buddhify-guide/esplorazione-stitch.png">
+          <img src="../assets/img/case-studies/buddhify-guide/esplorazione-stitch-editoriale.jpg" width="2400" height="1169" loading="lazy" alt="Le cinque prime schermate generate con Stitch, dall'apertura «Hi. How can I help?» al player della meditazione.">
+          <span class="visually-hidden">(apri l’immagine a grandezza originale)</span>
+        </a>
+        <figcaption class="cs-note">Esplorazione con Stitch</figcaption>
       </figure>
     </section>
 
@@ -137,9 +149,29 @@
       <p>In Figma l'ho sostituita con “What brings you here today?” e ho aggiunto tre possibilità da cui partire. Volevo che la schermata iniziale offrisse già un primo orientamento, senza chiedere all'utente di formulare subito una domanda.</p>
       <p>Ho poi rivisto i contenuti e i passaggi della conversazione, completando il percorso fino al player, con gli stati di riproduzione, pausa e fine della meditazione.</p>
 
+      <div class="cs-media-grid cs-opening-comparison" id="confronto-aperture" role="group" aria-label="Confronto tra le schermate di apertura">
+        <figure>
+          <a class="cs-media__zoom" href="../assets/img/case-studies/buddhify-guide/apertura-stitch.png">
+            <img src="../assets/img/case-studies/buddhify-guide/apertura-stitch.png" width="958" height="2456" loading="lazy" alt="Apertura in Stitch: «Hi. How can I help?»">
+            <span class="visually-hidden">(apri l’immagine a grandezza originale)</span>
+          </a>
+          <figcaption class="cs-note">Stitch</figcaption>
+        </figure>
+        <figure>
+          <a class="cs-media__zoom" href="../assets/img/case-studies/buddhify-guide/apertura-figma.png">
+            <img src="../assets/img/case-studies/buddhify-guide/apertura-figma.png" width="1184" height="2560" loading="lazy" alt="Apertura in Figma: «What brings you here today?» con tre possibilità da cui partire.">
+            <span class="visually-hidden">(apri l’immagine a grandezza originale)</span>
+          </a>
+          <figcaption class="cs-note">Figma</figcaption>
+        </figure>
+      </div>
+
       <figure class="cs-media">
-      <img src="../assets/img/case-studies/buddhify-guide/schermate-finali-figma.png" width="5256" height="2883" loading="lazy" alt="Quattro schermate finali in Figma: la domanda iniziale, la conversazione, la meditazione suggerita e il player.">
-      <figcaption class="cs-note">Schermate finali in Figma</figcaption>
+        <a class="cs-media__zoom" href="../assets/img/case-studies/buddhify-guide/schermate-finali-figma.png">
+          <img src="../assets/img/case-studies/buddhify-guide/schermate-finali-figma-editoriale.jpg" width="2400" height="1231" loading="lazy" alt="Quattro schermate finali in Figma: la domanda iniziale, la conversazione, la meditazione suggerita e il player.">
+          <span class="visually-hidden">(apri l’immagine a grandezza originale)</span>
+        </a>
+        <figcaption class="cs-note">Schermate finali in Figma</figcaption>
       </figure>
     </section>
 
@@ -204,9 +236,11 @@
     </section>
 
     <div class="cs-section cs-section--closing">
-      <a class="cs-button" href="https://www.figma.com/design/EyLrSEaQWV7I0PVRbRxtgk/AGENTI-AI-PER-IL-DESIGN?node-id=392-1422&amp;t=GYf2DrH5nYh1RYRT-1" target="_blank" rel="noopener">
-        <span class="cs-button__label">Fatti un giro nel prototipo su Figma</span>
-        <span class="visually-hidden">(si apre in una nuova scheda)</span>
+      <a class="cs-button cs-button--prototype" href="https://www.figma.com/design/EyLrSEaQWV7I0PVRbRxtgk/AGENTI-AI-PER-IL-DESIGN?node-id=392-1422&amp;t=GYf2DrH5nYh1RYRT-1" target="_blank" rel="noopener" aria-label="Esplora il prototipo in Figma, Fatti un giro! (si apre in una nuova scheda)">
+        <span class="cs-button__swap" aria-hidden="true">
+          <span>Esplora il prototipo in Figma</span>
+          <span>Fatti un giro!</span>
+        </span>
       </a>
     </div>
 

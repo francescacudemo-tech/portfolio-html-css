@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 $about-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -199,10 +200,7 @@ $about-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   figcaption {
-    margin-block-start: $space-3;
-    color: var(--cherry);
-    font: 400 0.875rem / 1.4 $font-sans;
-    text-align: center;
+    @include editorial-caption(var(--cherry));
   }
 }
 
@@ -336,46 +334,9 @@ $about-ease: cubic-bezier(0.22, 1, 0.36, 1);
 .about-footer {
   --cs-muted: var(--muted);
   padding-block-start: 0;
-
-  .cs-button--home {
-    &::before {
-      background: $hero-gradient;
-      transform: rotate(180deg);
-      opacity: 0;
-    }
-
-    .cs-button__label {
-      transition: none;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover .cs-button__label {
-        transform: none;
-      }
-    }
-
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      &::before {
-        transition: opacity 650ms $about-ease;
-      }
-
-      .cs-button__label {
-        transition: transform 400ms $about-ease;
-      }
-
-      &:hover::before {
-        opacity: 1;
-      }
-
-      &:hover .cs-button__label {
-        transform: scale(1.06);
-      }
-    }
-  }
 }
 
-.about-next__contact,
-.about-footer .cs-button--home {
+.about-next__contact {
   position: relative;
   isolation: isolate;
   overflow: hidden;
