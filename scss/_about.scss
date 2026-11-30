@@ -1,0 +1,114 @@
+@use 'variables' as *;
+
+.about-page {
+  --about-heading: var(--cherry);
+  --about-placeholder: var(--porcelain);
+  background: var(--surface);
+  font-family: $font-display;
+
+  @media (prefers-color-scheme: dark) {
+    --about-heading: var(--dusty-rose);
+    --about-placeholder: var(--line);
+  }
+}
+
+.about-shell {
+  width: min(65rem, calc(100% - 2 * clamp(#{$space-4}, 7vw, #{$space-7})));
+  margin-inline: auto;
+}
+
+.about-header {
+  padding-block: $space-3;
+  border-bottom: 1px solid var(--line);
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-4;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--about-heading);
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+  }
+}
+
+.about-stories {
+  display: grid;
+  gap: clamp(#{$space-6}, 9vw, 8rem);
+  padding-block: clamp(#{$space-5}, 7vw, #{$space-7});
+}
+
+.about-story {
+  display: grid;
+  align-items: center;
+  gap: clamp(#{$space-4}, 6vw, 5rem);
+
+  &__copy {
+    max-width: 42ch;
+    font-size: clamp(1rem, 1.4vw, 1.1875rem);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2 {
+    margin-block-end: $space-3;
+    color: var(--about-heading);
+    font-family: $font-display;
+    font-weight: 700;
+    line-height: 1.13;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.2vw, 3.125rem);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3.6vw, 2.625rem);
+  }
+
+  p + p {
+    margin-block-start: $space-3;
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: $radius-m;
+    background: var(--about-placeholder);
+    object-fit: cover;
+  }
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    &__copy {
+      grid-area: 1 / 2;
+      justify-self: start;
+    }
+
+    &__photo {
+      grid-area: 1 / 1;
+      aspect-ratio: 5 / 6;
+    }
+
+    &--reversed {
+      .about-story__copy {
+        grid-column: 1;
+      }
+
+      .about-story__photo {
+        grid-column: 2;
+      }
+    }
+  }
+}

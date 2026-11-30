@@ -2652,3 +2652,104 @@ body.case-study .skip-link {
     }
   }
 }
+
+.about-page {
+  --about-heading: var(--cherry);
+  --about-placeholder: var(--porcelain);
+  background: var(--surface);
+  font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  .about-page {
+    --about-heading: var(--dusty-rose);
+    --about-placeholder: var(--line);
+  }
+}
+
+.about-shell {
+  width: min(65rem, 100% - 2 * clamp(1.5rem, 7vw, 6rem));
+  margin-inline: auto;
+}
+
+.about-header {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.about-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--about-heading);
+}
+.about-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+
+.about-stories {
+  display: grid;
+  gap: clamp(4rem, 9vw, 8rem);
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+
+.about-story {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+}
+.about-story__copy {
+  max-width: 42ch;
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.6;
+}
+.about-story h1,
+.about-story h2 {
+  margin-block-end: 1rem;
+  color: var(--about-heading);
+  font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.about-story h1 {
+  font-size: clamp(2rem, 4.2vw, 3.125rem);
+}
+.about-story h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.625rem);
+}
+.about-story p + p {
+  margin-block-start: 1rem;
+}
+.about-story__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 18px;
+  background: var(--about-placeholder);
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .about-story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-story__copy {
+    grid-area: 1/2;
+    justify-self: start;
+  }
+  .about-story__photo {
+    grid-area: 1/1;
+    aspect-ratio: 5/6;
+  }
+  .about-story--reversed .about-story__copy {
+    grid-column: 1;
+  }
+  .about-story--reversed .about-story__photo {
+    grid-column: 2;
+  }
+}
