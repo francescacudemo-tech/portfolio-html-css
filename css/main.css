@@ -2764,9 +2764,22 @@ body.case-study .skip-link {
 .about-story__photo--road {
   object-position: center 10%;
 }
+.about-story__photo--portrait {
+  position: relative;
+  overflow: hidden;
+}
+.about-story__photo--portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.405);
+}
 .about-story__photo--figma {
+  background-color: #f5f0ea;
   box-sizing: border-box;
-  padding: 0.5rem;
+  padding-block: 0.5rem;
   object-fit: contain;
   object-position: center;
 }
@@ -2821,9 +2834,7 @@ body.case-study .skip-link {
   object-fit: cover;
 }
 .about-gallery__house {
-  object-position: center top;
-  transform: scale(1.35);
-  transform-origin: 53% 25%;
+  object-position: center 43%;
 }
 .about-gallery__lemon {
   object-position: center bottom;
@@ -2831,20 +2842,10 @@ body.case-study .skip-link {
   transform-origin: 52% 85%;
 }
 .about-gallery__window {
-  object-position: center 76%;
-  transform: scale(1.06);
-  transform-origin: 66% 70%;
-  filter: brightness(1.16);
+  object-position: center 80%;
 }
 .about-gallery figcaption {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  min-height: 34px;
-  margin-block-start: 12px;
-  padding: 0.25rem 1rem;
-  border-radius: 10px;
-  background: var(--dusty-rose);
+  margin-block-start: 1rem;
   color: var(--cherry);
   font: 400 0.875rem/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   text-align: center;
@@ -2887,8 +2888,14 @@ body.case-study .skip-link {
   font-size: 1rem;
   text-decoration: none;
 }
-.about-next__contact:hover {
-  text-decoration: underline;
+.about-next__contact::before {
+  background: linear-gradient(115deg, transparent 20%, color-mix(in srgb, var(--dusty-rose) 22%, transparent) 50%, transparent 80%);
+  transform: translateX(-100%);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-next__contact:hover::before {
+    animation: about-shine 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 .about-next__contact:focus-visible {
   border-radius: 18px;
@@ -2913,6 +2920,7 @@ body.case-study .skip-link {
   background: var(--dusty-rose);
   color: var(--cherry);
   font-size: 1rem;
+  line-height: 1.25;
 }
 .about-interests img {
   flex: 0 0 auto;
@@ -2944,7 +2952,7 @@ body.case-study .skip-link {
 }
 @media (min-width: 768px) {
   .about-books {
-    grid-template-columns: minmax(0, 364fr) minmax(0, 341fr) minmax(0, 328fr) minmax(0, 350fr);
+    grid-template-columns: minmax(0, 364fr) minmax(0, 341fr) minmax(0, 333.333fr) minmax(0, 350fr);
     gap: clamp(1.5rem, 2.5vw, 2rem);
   }
   .about-books li {
@@ -2960,4 +2968,63 @@ body.case-study .skip-link {
 .about-footer {
   --cs-muted: var(--muted);
   padding-block-start: 0;
+}
+.about-footer .cs-button--home::before {
+  background: radial-gradient(ellipse at bottom right, var(--dusty-rose), var(--porcelain) 85%);
+  transform: rotate(180deg);
+  opacity: 0;
+}
+.about-footer .cs-button--home .cs-button__label {
+  transition: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-footer .cs-button--home:hover .cs-button__label {
+    transform: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-footer .cs-button--home::before {
+    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .about-footer .cs-button--home .cs-button__label {
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .about-footer .cs-button--home:hover::before {
+    opacity: 1;
+  }
+  .about-footer .cs-button--home:hover .cs-button__label {
+    transform: scale(1.06);
+  }
+}
+
+.about-next__contact,
+.about-footer .cs-button--home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.about-next__contact::before,
+.about-footer .cs-button--home::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-next__contact,
+  .about-footer .cs-button--home {
+    transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .about-next__contact:active,
+  .about-footer .cs-button--home:active {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes about-shine {
+  to {
+    transform: translateX(100%);
+  }
 }
