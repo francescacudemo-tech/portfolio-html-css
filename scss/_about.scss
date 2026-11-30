@@ -3,6 +3,7 @@
 .about-page {
   --about-heading: var(--cherry);
   --about-placeholder: var(--porcelain);
+  --about-panel-ink: #282929;
   background: var(--surface);
 
   @media (prefers-color-scheme: dark) {
@@ -46,23 +47,10 @@
     padding-block-start: clamp(5rem, 9vw, 7.5rem);
     row-gap: clamp(#{$space-7}, 9vw, 7.5rem);
   }
-}
-
-.about-story {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: $space-4;
-
-  &__copy {
-    max-width: var(--about-column-width);
-    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-    line-height: 1.6;
-  }
 
   h1,
   h2 {
-    margin-block-end: clamp(#{$space-3}, 3vw, #{$space-4});
+    margin-block-end: clamp(#{$space-3}, 2.5vw, 1.25rem);
     color: var(--about-heading);
     font-family: $font-display;
     font-size: clamp(1.75rem, 3vw, 2.25rem);
@@ -75,6 +63,13 @@
   p + p {
     margin-block-start: 1.125rem;
   }
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: $space-4;
 
   &__photo {
     display: block;
@@ -88,7 +83,7 @@
     object-position: center 40%;
 
     &--road {
-      object-position: center 65%;
+      object-position: center 10%;
     }
 
     &--figma {
@@ -165,8 +160,8 @@
 
   &__house {
     object-position: center top;
-    transform: scale(1.28);
-    transform-origin: 50% 13%;
+    transform: scale(1.32);
+    transform-origin: 53% 17%;
   }
 
   &__lemon {
@@ -176,23 +171,120 @@
   }
 
   &__window {
-    object-position: center 66%;
+    object-position: center 76%;
     transform: scale(1.06);
-    transform-origin: 68% 70%;
-    filter: brightness(1.1);
+    transform-origin: 72% 70%;
+    filter: brightness(1.14);
   }
 
   figcaption {
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    min-height: 38px;
+    min-height: 34px;
     margin-block-start: 12px;
-    padding: $space-2 $space-3;
-    border-radius: 12px;
+    padding: $space-1 $space-3;
+    border-radius: $radius-s;
     background: var(--porcelain);
-    color: var(--cherry);
-    font: 500 0.875rem / 1.4 $font-sans;
+    color: var(--about-panel-ink);
+    font: 400 0.875rem / 1.4 $font-sans;
     text-align: center;
+  }
+}
+
+.about-story__copy,
+.about-next {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.about-story__copy {
+  max-width: var(--about-column-width);
+}
+
+.about-next {
+  width: min(100%, 37.5rem);
+  margin-inline: auto;
+  text-align: center;
+
+  &__contact {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    margin-block-start: $space-4;
+    padding: $space-2 $space-4;
+    border-radius: $radius-m;
+    background: var(--cherry);
+    color: $c-surface;
+    font-size: 1rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      border-radius: $radius-m;
+    }
+  }
+}
+
+.about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-1 $space-3 $space-1 $space-1;
+    border-radius: $radius-s;
+    background: var(--porcelain);
+    color: var(--about-panel-ink);
+    font-size: 0.875rem;
+  }
+
+  img {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+}
+
+.about-books {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-3;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $space-4;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 7 / 10;
+    object-fit: contain;
+    object-position: center top;
+  }
+}
+
+.about-footer {
+  padding: 0 $space-4 $space-5;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block-end: $space-2;
+    color: var(--about-heading);
   }
 }

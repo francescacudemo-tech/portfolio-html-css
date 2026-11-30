@@ -2656,6 +2656,7 @@ body.case-study .skip-link {
 .about-page {
   --about-heading: var(--cherry);
   --about-placeholder: var(--porcelain);
+  --about-panel-ink: #282929;
   background: var(--surface);
 }
 @media (prefers-color-scheme: dark) {
@@ -2698,21 +2699,9 @@ body.case-study .skip-link {
     row-gap: clamp(6rem, 9vw, 7.5rem);
   }
 }
-
-.about-story {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: 1.5rem;
-}
-.about-story__copy {
-  max-width: var(--about-column-width);
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  line-height: 1.6;
-}
-.about-story h1,
-.about-story h2 {
-  margin-block-end: clamp(1rem, 3vw, 1.5rem);
+.about-stories h1,
+.about-stories h2 {
+  margin-block-end: clamp(1rem, 2.5vw, 1.25rem);
   color: var(--about-heading);
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
@@ -2721,8 +2710,15 @@ body.case-study .skip-link {
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.about-story p + p {
+.about-stories p + p {
   margin-block-start: 1.125rem;
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
 }
 .about-story__photo {
   display: block;
@@ -2736,7 +2732,7 @@ body.case-study .skip-link {
   object-position: center 40%;
 }
 .about-story__photo--road {
-  object-position: center 65%;
+  object-position: center 10%;
 }
 .about-story__photo--figma {
   position: relative;
@@ -2801,8 +2797,8 @@ body.case-study .skip-link {
 }
 .about-gallery__house {
   object-position: center top;
-  transform: scale(1.28);
-  transform-origin: 50% 13%;
+  transform: scale(1.32);
+  transform-origin: 53% 17%;
 }
 .about-gallery__lemon {
   object-position: center bottom;
@@ -2810,21 +2806,112 @@ body.case-study .skip-link {
   transform-origin: 52% 85%;
 }
 .about-gallery__window {
-  object-position: center 66%;
+  object-position: center 76%;
   transform: scale(1.06);
-  transform-origin: 68% 70%;
-  filter: brightness(1.1);
+  transform-origin: 72% 70%;
+  filter: brightness(1.14);
 }
 .about-gallery figcaption {
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  min-height: 38px;
+  min-height: 34px;
   margin-block-start: 12px;
-  padding: 0.5rem 1rem;
-  border-radius: 12px;
+  padding: 0.25rem 1rem;
+  border-radius: 10px;
   background: var(--porcelain);
-  color: var(--cherry);
-  font: 500 0.875rem/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--about-panel-ink);
+  font: 400 0.875rem/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   text-align: center;
+}
+
+.about-story__copy,
+.about-next {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.about-story__copy {
+  max-width: var(--about-column-width);
+}
+
+.about-next {
+  width: min(100%, 37.5rem);
+  margin-inline: auto;
+  text-align: center;
+}
+.about-next__contact {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-block-start: 1.5rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 18px;
+  background: var(--cherry);
+  color: #ffffff;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.about-next__contact:hover {
+  text-decoration: underline;
+}
+.about-next__contact:focus-visible {
+  border-radius: 18px;
+}
+
+.about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.about-interests li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 1rem 0.25rem 0.25rem;
+  border-radius: 10px;
+  background: var(--porcelain);
+  color: var(--about-panel-ink);
+  font-size: 0.875rem;
+}
+.about-interests img {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.about-books {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .about-books {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+.about-books img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7/10;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.about-footer {
+  padding: 0 1.5rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.about-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block-end: 0.5rem;
+  color: var(--about-heading);
 }
