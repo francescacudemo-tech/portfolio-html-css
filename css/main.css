@@ -2747,10 +2747,7 @@ body.case-study .skip-link {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 3% center;
-  transform: scale(1.12);
-  transform-origin: center bottom;
+  object-fit: contain;
 }
 .about-story--with-gallery {
   row-gap: clamp(1.5rem, 3.2vw, 2.5rem);
