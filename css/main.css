@@ -2764,24 +2764,8 @@ body.case-study .skip-link {
 .about-story__photo--road {
   object-position: center 10%;
 }
-.about-story__photo--portrait {
-  position: relative;
-  overflow: hidden;
-}
-.about-story__photo--portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.405);
-}
 .about-story__photo--figma {
-  background-color: #f5f0ea;
-  box-sizing: border-box;
-  padding-block: 0.5rem;
-  object-fit: contain;
-  object-position: center;
+  object-position: 58% center;
 }
 .about-story--with-gallery {
   row-gap: clamp(1.5rem, 3.2vw, 2.5rem);
