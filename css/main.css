@@ -2594,9 +2594,6 @@ body.case-study--buddhify-guide .cs-cover img {
   margin-inline: auto;
   border-radius: 0;
 }
-body.case-study--buddhify-guide .cs-main {
-  container-type: inline-size;
-}
 body.case-study--buddhify-guide .cs-eyebrow,
 body.case-study--buddhify-guide .reflection-accordion summary {
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -2638,19 +2635,11 @@ body.case-study--buddhify-guide .cs-footer {
 }
 
 .cs-screen-gallery {
-  --gallery-width: 1000px;
-  --gallery-gutter: clamp(20px, 4vw, 48px);
   --gallery-gap: clamp(16px, 2vw, 24px);
   --gallery-columns: 5;
-  --gallery-image-width: 13rem;
-  --gallery-frame: min(var(--gallery-width), 100cqw - 2 * var(--gallery-gutter));
-  width: var(--gallery-frame);
-  margin-inline: calc((100% - var(--gallery-frame)) / 2);
 }
 .cs-screen-gallery--figma {
-  --gallery-width: 1040px;
   --gallery-columns: 4;
-  --gallery-image-width: 14.5rem;
 }
 .cs-screen-gallery__items {
   display: flex;
@@ -2658,25 +2647,24 @@ body.case-study--buddhify-guide .cs-footer {
   align-items: flex-start;
   justify-content: center;
   gap: var(--gallery-gap);
-  width: min(100%, var(--gallery-columns) * (var(--gallery-image-width) + var(--gallery-gap)) - var(--gallery-gap));
-  margin-inline: auto;
 }
 .cs-screen-gallery__items > img {
   display: block;
   width: calc((100% + var(--gallery-gap)) / var(--gallery-columns) - var(--gallery-gap));
   height: auto;
 }
-@media (max-width: 991px) {
-  .cs-screen-gallery {
+@media (max-width: 767px) {
+  .cs-screen-gallery--stitch {
     --gallery-columns: 3;
-  }
-  .cs-screen-gallery--figma {
-    --gallery-columns: 2;
   }
 }
 @media (max-width: 575px) {
-  .cs-screen-gallery {
+  .cs-screen-gallery--stitch, .cs-screen-gallery--figma {
     --gallery-columns: 2;
+  }
+  .cs-screen-gallery__items {
+    width: min(100%, 23.5rem);
+    margin-inline: auto;
   }
 }
 

@@ -434,10 +434,6 @@ body.case-study--buddhify-guide {
     }
   }
 
-  .cs-main {
-    container-type: inline-size;
-  }
-
   .cs-eyebrow,
   .reflection-accordion summary {
     font-family: $font-display;
@@ -485,19 +481,11 @@ body.case-study--buddhify-guide {
 }
 
 .cs-screen-gallery {
-  --gallery-width: 1000px;
-  --gallery-gutter: clamp(20px, 4vw, 48px);
   --gallery-gap: clamp(16px, 2vw, 24px);
   --gallery-columns: 5;
-  --gallery-image-width: 13rem;
-  --gallery-frame: min(var(--gallery-width), 100cqw - 2 * var(--gallery-gutter));
-  width: var(--gallery-frame);
-  margin-inline: calc((100% - var(--gallery-frame)) / 2);
 
   &--figma {
-    --gallery-width: 1040px;
     --gallery-columns: 4;
-    --gallery-image-width: 14.5rem;
   }
 
   &__items {
@@ -506,8 +494,6 @@ body.case-study--buddhify-guide {
     align-items: flex-start;
     justify-content: center;
     gap: var(--gallery-gap);
-    width: min(100%, var(--gallery-columns) * (var(--gallery-image-width) + var(--gallery-gap)) - var(--gallery-gap));
-    margin-inline: auto;
 
     > img {
       display: block;
@@ -516,16 +502,22 @@ body.case-study--buddhify-guide {
     }
   }
 
-  @media (max-width: $bp-lg - 1px) {
-    --gallery-columns: 3;
-
-    &--figma {
-      --gallery-columns: 2;
+  @media (max-width: $bp-md - 1px) {
+    &--stitch {
+      --gallery-columns: 3;
     }
   }
 
   @media (max-width: $bp-sm - 1px) {
-    --gallery-columns: 2;
+    &--stitch,
+    &--figma {
+      --gallery-columns: 2;
+    }
+
+    &__items {
+      width: min(100%, 23.5rem);
+      margin-inline: auto;
+    }
   }
 }
 
