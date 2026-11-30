@@ -422,16 +422,11 @@ body.case-study--buddhify-guide {
   }
 
   .cs-cover {
-    aspect-ratio: 16 / 9;
+    width: min(100%, 21rem);
+    aspect-ratio: 1218 / 1568;
+    margin-inline: auto;
     overflow: hidden;
     border-radius: $cs-radius;
-    background: var(--cs-surface);
-
-    img {
-      width: 44%;
-      margin-inline: auto;
-      border-radius: 0;
-    }
   }
 
   .cs-eyebrow,
