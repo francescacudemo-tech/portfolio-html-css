@@ -28,6 +28,8 @@
 }
 
 .about-story {
+  --about-photo-width: 28rem;
+  --about-column-gap: clamp(3rem, 6vw, 5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
@@ -57,7 +59,7 @@
 
   &__photo {
     display: block;
-    width: min(100%, 28rem);
+    width: min(100%, var(--about-photo-width));
     height: auto;
     aspect-ratio: 4 / 5;
     justify-self: center;
@@ -73,7 +75,7 @@
 
   @media (min-width: $bp-md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(3rem, 6vw, 5rem);
+    column-gap: var(--about-column-gap);
 
     &__copy {
       grid-area: 1 / 2;
@@ -104,6 +106,13 @@
   grid-column: 1 / -1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.625rem, 2vw, $space-4);
+  width: min(100%, var(--about-photo-width));
+  justify-self: center;
+
+  @media (min-width: $bp-md) {
+    // Stesso ingombro di due ritratti accostati con il gap delle colonne.
+    width: min(100%, calc(2 * var(--about-photo-width) + var(--about-column-gap)));
+  }
 
   li {
     aspect-ratio: 3 / 4;
