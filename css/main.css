@@ -2699,6 +2699,11 @@ body.case-study .skip-link {
     row-gap: clamp(6rem, 9vw, 7.5rem);
   }
 }
+@media (min-width: 992px) {
+  .about-stories {
+    --about-column-width: 26rem;
+  }
+}
 .about-stories h1,
 .about-stories h2 {
   margin-block-end: clamp(1.25rem, 2.5vw, 1.75rem);
@@ -2829,6 +2834,9 @@ body.case-study .skip-link {
 .about-story__copy {
   max-width: var(--about-column-width);
 }
+.about-story__copy p {
+  max-width: 25rem;
+}
 
 .about-next {
   width: min(100%, 37.5rem);
@@ -2864,16 +2872,16 @@ body.case-study .skip-link {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  padding: 0.5rem 1rem 0.5rem 0.625rem;
   border-radius: 10px;
   background: var(--porcelain);
   color: var(--about-panel-ink);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 .about-interests img {
   flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
+  width: clamp(40px, 3.5vw, 44px);
+  aspect-ratio: 1;
   border-radius: 6px;
   object-fit: cover;
 }

@@ -48,6 +48,10 @@
     row-gap: clamp(#{$space-7}, 9vw, 7.5rem);
   }
 
+  @media (min-width: $bp-lg) {
+    --about-column-width: 26rem;
+  }
+
   h1,
   h2 {
     margin-block-end: clamp(1.25rem, 2.5vw, 1.75rem);
@@ -195,6 +199,10 @@
 
 .about-story__copy {
   max-width: var(--about-column-width);
+
+  p {
+    max-width: 25rem;
+  }
 }
 
 .about-next {
@@ -234,17 +242,17 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: $space-2 $space-3 $space-2 $space-2;
+    padding: $space-2 $space-3 $space-2 0.625rem;
     border-radius: $radius-s;
     background: var(--porcelain);
     color: var(--about-panel-ink);
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
 
   img {
     flex: 0 0 auto;
-    width: 36px;
-    height: 36px;
+    width: clamp(40px, 3.5vw, 44px);
+    aspect-ratio: 1;
     border-radius: 6px;
     object-fit: cover;
   }
