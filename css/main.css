@@ -2654,62 +2654,83 @@ body.case-study .skip-link {
 }
 
 .about-page {
-  --about-heading: var(--cherry);
-  --about-placeholder: var(--porcelain);
-  --about-panel-ink: #282929;
+  --surface: #ffffff;
+  --muted: #625f78;
+  --line: #e7e4ee;
+  --accent: var(--cherry);
+  --accent-ink: var(--surface);
+  --about-ink: #282929;
+  --about-column-width: 23rem;
+  --about-column-gap: clamp(3rem, 6vw, 5rem);
+  --about-available-width: calc(100% - 2 * clamp(1.5rem, 7vw, 6rem));
+  --about-container-width: min(var(--about-available-width), var(--about-column-width));
   background: var(--surface);
+  color: var(--about-ink);
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   .about-page {
-    --about-heading: var(--dusty-rose);
-    --about-placeholder: var(--line);
+    --about-container-width: min(var(--about-available-width), calc(2 * var(--about-column-width) + var(--about-column-gap)));
+  }
+}
+@media (min-width: 992px) {
+  .about-page {
+    --about-column-width: 26rem;
   }
 }
 .about-page .mini-bento * {
   box-sizing: border-box;
 }
-@media (max-width: 767px) {
-  .about-page .mini-bento {
-    position: sticky;
-    z-index: 100;
-    top: 0;
-    min-height: 60px;
-    background: var(--surface);
-  }
-  .about-page .mini-bento__trigger,
-  .about-page .cs-pill {
-    position: absolute;
-  }
+.about-page .mini-bento {
+  --menu-surface: var(--porcelain);
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  min-height: 60px;
+  background: var(--surface);
+}
+.about-page .mini-bento .mini-bento__trigger,
+.about-page .mini-bento .cs-pill {
+  position: absolute;
+}
+.about-page .mini-bento .mini-bento__about {
+  background: var(--dusty-rose);
+}
+.about-page .mini-bento .mini-bento__star {
+  fill: var(--surface);
+}
+.about-page .mini-bento .mini-bento__contacts {
+  color: var(--surface);
+}
+.about-page .mini-bento .mini-bento__panel .mini-bento__contacts a:focus-visible {
+  outline-color: var(--surface);
+}
+
+:is(.about-stories, .about-footer) {
+  width: var(--about-container-width);
+  margin-inline: auto;
 }
 
 .about-stories {
-  --about-column-width: 23rem;
-  --about-column-gap: clamp(3rem, 6vw, 5rem);
-  --about-available-width: calc(100% - 2 * clamp(1.5rem, 7vw, 6rem));
+  --about-section-gap: clamp(4rem, 9vw, 7.5rem);
+  --about-closing-gap: clamp(5rem, 11.2vw, 10rem);
+  --about-heading-size: clamp(1.75rem, 3vw, 2.25rem);
   display: grid;
-  width: min(var(--about-available-width), var(--about-column-width));
-  margin-inline: auto;
-  gap: clamp(4rem, 9vw, 7.5rem);
+  gap: var(--about-section-gap);
   padding-block: 1.5rem clamp(4rem, 9vw, 7.5rem);
 }
 @media (min-width: 768px) {
   .about-stories {
-    width: min(var(--about-available-width), 2 * var(--about-column-width) + var(--about-column-gap));
-    padding-block-start: clamp(5rem, 9vw, 7.5rem);
-    row-gap: clamp(6rem, 9vw, 7.5rem);
-  }
-}
-@media (min-width: 992px) {
-  .about-stories {
-    --about-column-width: 26rem;
+    --about-section-gap: clamp(6rem, 9vw, 7.5rem);
+    padding-block-start: calc(clamp(5rem, 9vw, 7.5rem) - 60px);
   }
 }
 .about-stories h1,
 .about-stories h2 {
   margin-block-end: clamp(1.25rem, 2.5vw, 1.75rem);
-  color: var(--about-heading);
+  color: var(--cherry);
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: var(--about-heading-size);
   font-weight: 700;
   line-height: 1.13;
   letter-spacing: -0.035em;
@@ -2717,6 +2738,7 @@ body.case-study .skip-link {
 }
 .about-stories .about-collection h2 {
   margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
+  font-size: calc(var(--about-heading-size) * 0.9);
 }
 .about-stories p + p {
   margin-block-start: 1.125rem;
@@ -2735,7 +2757,7 @@ body.case-study .skip-link {
   aspect-ratio: 4/5;
   justify-self: center;
   border-radius: 18px;
-  background: var(--about-placeholder);
+  background: var(--porcelain);
   object-fit: cover;
   object-position: center 40%;
 }
@@ -2743,7 +2765,10 @@ body.case-study .skip-link {
   object-position: center 10%;
 }
 .about-story__photo--figma {
-  object-position: center 29%;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  object-fit: contain;
+  object-position: center;
 }
 .about-story--with-gallery {
   row-gap: clamp(1.5rem, 3.2vw, 2.5rem);
@@ -2797,8 +2822,8 @@ body.case-study .skip-link {
 }
 .about-gallery__house {
   object-position: center top;
-  transform: scale(1.32);
-  transform-origin: 53% 17%;
+  transform: scale(1.35);
+  transform-origin: 53% 25%;
 }
 .about-gallery__lemon {
   object-position: center bottom;
@@ -2808,8 +2833,8 @@ body.case-study .skip-link {
 .about-gallery__window {
   object-position: center 76%;
   transform: scale(1.06);
-  transform-origin: 72% 70%;
-  filter: brightness(1.14);
+  transform-origin: 66% 70%;
+  filter: brightness(1.16);
 }
 .about-gallery figcaption {
   display: grid;
@@ -2819,8 +2844,8 @@ body.case-study .skip-link {
   margin-block-start: 12px;
   padding: 0.25rem 1rem;
   border-radius: 10px;
-  background: var(--porcelain);
-  color: var(--about-panel-ink);
+  background: var(--dusty-rose);
+  color: var(--cherry);
   font: 400 0.875rem/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   text-align: center;
 }
@@ -2843,12 +2868,18 @@ body.case-study .skip-link {
   margin-inline: auto;
   text-align: center;
 }
+.about-next h2 {
+  margin-block-end: clamp(1.5rem, 3vw, 2rem);
+}
+.about-next p + p {
+  margin-block-start: 1.5rem;
+}
 .about-next__contact {
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
   min-height: 44px;
-  margin-block-start: 2rem;
+  margin-block-start: clamp(2rem, 3vw, 2.5rem);
   padding: 0.5rem 1.5rem;
   border-radius: 18px;
   background: var(--cherry);
@@ -2863,6 +2894,11 @@ body.case-study .skip-link {
   border-radius: 18px;
 }
 
+.about-next,
+.about-next + .about-collection {
+  margin-block-start: max(0px, var(--about-closing-gap) - var(--about-section-gap));
+}
+
 .about-interests {
   display: flex;
   flex-wrap: wrap;
@@ -2874,8 +2910,8 @@ body.case-study .skip-link {
   gap: 0.75rem;
   padding: 0.5rem 1rem 0.5rem 0.625rem;
   border-radius: 10px;
-  background: var(--porcelain);
-  color: var(--about-panel-ink);
+  background: var(--dusty-rose);
+  color: var(--cherry);
   font-size: 1rem;
 }
 .about-interests img {
@@ -2902,6 +2938,8 @@ body.case-study .skip-link {
   height: 100%;
   margin-inline: auto;
   border-radius: 8px;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
   object-fit: contain;
 }
 @media (min-width: 768px) {
@@ -2920,15 +2958,6 @@ body.case-study .skip-link {
 }
 
 .about-footer {
-  padding: 0 1.5rem 2.5rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  text-align: center;
-}
-.about-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-block-end: 0.5rem;
-  color: var(--about-heading);
+  --cs-muted: var(--muted);
+  padding-block-start: 0;
 }

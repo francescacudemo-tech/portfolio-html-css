@@ -1,63 +1,87 @@
 @use 'variables' as *;
 
 .about-page {
-  --about-heading: var(--cherry);
-  --about-placeholder: var(--porcelain);
-  --about-panel-ink: #282929;
-  background: var(--surface);
-
-  @media (prefers-color-scheme: dark) {
-    --about-heading: var(--dusty-rose);
-    --about-placeholder: var(--line);
-  }
-
-  // Le pagine dei progetti ricevono questo reset da Bootstrap.
-  .mini-bento * {
-    box-sizing: border-box;
-  }
-
-  @media (max-width: $bp-md - 1px) {
-    .mini-bento {
-      position: sticky;
-      z-index: 100;
-      top: 0;
-      min-height: 60px;
-      background: var(--surface);
-    }
-
-    .mini-bento__trigger,
-    .cs-pill {
-      position: absolute;
-    }
-  }
-}
-
-.about-stories {
+  --surface: #{$c-surface};
+  --muted: #{$c-muted};
+  --line: #{$c-line};
+  --accent: var(--cherry);
+  --accent-ink: var(--surface);
+  --about-ink: #282929;
   --about-column-width: 23rem;
   --about-column-gap: clamp(3rem, 6vw, 5rem);
   --about-available-width: calc(100% - 2 * clamp(#{$space-4}, 7vw, #{$space-7}));
-  display: grid;
-  width: min(var(--about-available-width), var(--about-column-width));
-  margin-inline: auto;
-  gap: clamp(#{$space-6}, 9vw, 7.5rem);
-  padding-block: $space-4 clamp(#{$space-6}, 9vw, 7.5rem);
+  --about-container-width: min(var(--about-available-width), var(--about-column-width));
+  background: var(--surface);
+  color: var(--about-ink);
+  color-scheme: light;
 
   @media (min-width: $bp-md) {
-    width: min(var(--about-available-width), calc(2 * var(--about-column-width) + var(--about-column-gap)));
-    padding-block-start: clamp(5rem, 9vw, 7.5rem);
-    row-gap: clamp(#{$space-7}, 9vw, 7.5rem);
+    --about-container-width: min(var(--about-available-width), calc(2 * var(--about-column-width) + var(--about-column-gap)));
   }
 
   @media (min-width: $bp-lg) {
     --about-column-width: 26rem;
   }
 
+  .mini-bento * {
+    box-sizing: border-box;
+  }
+
+  .mini-bento {
+    --menu-surface: var(--porcelain);
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    min-height: 60px;
+    background: var(--surface);
+
+    .mini-bento__trigger,
+    .cs-pill {
+      position: absolute;
+    }
+
+    .mini-bento__about {
+      background: var(--dusty-rose);
+    }
+
+    .mini-bento__star {
+      fill: var(--surface);
+    }
+
+    .mini-bento__contacts {
+      color: var(--surface);
+    }
+
+    .mini-bento__panel .mini-bento__contacts a:focus-visible {
+      outline-color: var(--surface);
+    }
+  }
+}
+
+:is(.about-stories, .about-footer) {
+  width: var(--about-container-width);
+  margin-inline: auto;
+}
+
+.about-stories {
+  --about-section-gap: clamp(#{$space-6}, 9vw, 7.5rem);
+  --about-closing-gap: clamp(5rem, 11.2vw, 10rem);
+  --about-heading-size: clamp(1.75rem, 3vw, 2.25rem);
+  display: grid;
+  gap: var(--about-section-gap);
+  padding-block: $space-4 clamp(#{$space-6}, 9vw, 7.5rem);
+
+  @media (min-width: $bp-md) {
+    --about-section-gap: clamp(#{$space-7}, 9vw, 7.5rem);
+    padding-block-start: calc(clamp(5rem, 9vw, 7.5rem) - 60px);
+  }
+
   h1,
   h2 {
     margin-block-end: clamp(1.25rem, 2.5vw, 1.75rem);
-    color: var(--about-heading);
+    color: var(--cherry);
     font-family: $font-display;
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-size: var(--about-heading-size);
     font-weight: 700;
     line-height: 1.13;
     letter-spacing: -0.035em;
@@ -66,6 +90,7 @@
 
   .about-collection h2 {
     margin-block-end: clamp(#{$space-4}, 4vw, #{$space-5});
+    font-size: calc(var(--about-heading-size) * 0.9);
   }
 
   p + p {
@@ -86,7 +111,7 @@
     aspect-ratio: 4 / 5;
     justify-self: center;
     border-radius: $radius-m;
-    background: var(--about-placeholder);
+    background: var(--porcelain);
     object-fit: cover;
     object-position: center 40%;
 
@@ -95,7 +120,10 @@
     }
 
     &--figma {
-      object-position: center 29%;
+      box-sizing: border-box;
+      padding: $space-2;
+      object-fit: contain;
+      object-position: center;
     }
   }
 
@@ -159,8 +187,8 @@
 
   &__house {
     object-position: center top;
-    transform: scale(1.32);
-    transform-origin: 53% 17%;
+    transform: scale(1.35);
+    transform-origin: 53% 25%;
   }
 
   &__lemon {
@@ -172,8 +200,8 @@
   &__window {
     object-position: center 76%;
     transform: scale(1.06);
-    transform-origin: 72% 70%;
-    filter: brightness(1.14);
+    transform-origin: 66% 70%;
+    filter: brightness(1.16);
   }
 
   figcaption {
@@ -184,8 +212,8 @@
     margin-block-start: 12px;
     padding: $space-1 $space-3;
     border-radius: $radius-s;
-    background: var(--porcelain);
-    color: var(--about-panel-ink);
+    background: var(--dusty-rose);
+    color: var(--cherry);
     font: 400 0.875rem / 1.4 $font-sans;
     text-align: center;
   }
@@ -210,12 +238,20 @@
   margin-inline: auto;
   text-align: center;
 
+  h2 {
+    margin-block-end: clamp(#{$space-4}, 3vw, 2rem);
+  }
+
+  p + p {
+    margin-block-start: $space-4;
+  }
+
   &__contact {
     display: inline-grid;
     place-items: center;
     box-sizing: border-box;
     min-height: 44px;
-    margin-block-start: 2rem;
+    margin-block-start: clamp(2rem, 3vw, 2.5rem);
     padding: $space-2 $space-4;
     border-radius: $radius-m;
     background: var(--cherry);
@@ -233,6 +269,11 @@
   }
 }
 
+.about-next,
+.about-next + .about-collection {
+  margin-block-start: max(0px, calc(var(--about-closing-gap) - var(--about-section-gap)));
+}
+
 .about-interests {
   display: flex;
   flex-wrap: wrap;
@@ -244,8 +285,8 @@
     gap: 0.75rem;
     padding: $space-2 $space-3 $space-2 0.625rem;
     border-radius: $radius-s;
-    background: var(--porcelain);
-    color: var(--about-panel-ink);
+    background: var(--dusty-rose);
+    color: var(--cherry);
     font-size: 1rem;
   }
 
@@ -275,6 +316,8 @@
     height: 100%;
     margin-inline: auto;
     border-radius: 8px;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
     object-fit: contain;
   }
 
@@ -296,16 +339,6 @@
 }
 
 .about-footer {
-  padding: 0 $space-4 $space-5;
-  color: var(--muted);
-  font-size: 0.875rem;
-  text-align: center;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-block-end: $space-2;
-    color: var(--about-heading);
-  }
+  --cs-muted: var(--muted);
+  padding-block-start: 0;
 }
