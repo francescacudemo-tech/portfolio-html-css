@@ -4,92 +4,76 @@
   --about-heading: var(--cherry);
   --about-placeholder: var(--porcelain);
   background: var(--surface);
-  font-family: $font-display;
 
   @media (prefers-color-scheme: dark) {
     --about-heading: var(--dusty-rose);
     --about-placeholder: var(--line);
   }
+
+  // Le pagine dei progetti ricevono questo reset da Bootstrap.
+  .mini-bento * {
+    box-sizing: border-box;
+  }
 }
 
 .about-shell {
-  width: min(65rem, calc(100% - 2 * clamp(#{$space-4}, 7vw, #{$space-7})));
+  width: min(70rem, calc(100% - 2 * clamp(#{$space-4}, 7vw, #{$space-7})));
   margin-inline: auto;
-}
-
-.about-header {
-  padding-block: $space-3;
-  border-bottom: 1px solid var(--line);
-
-  nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: $space-4;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--about-heading);
-  }
-
-  nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: inherit;
-  }
 }
 
 .about-stories {
   display: grid;
-  gap: clamp(#{$space-6}, 9vw, 8rem);
-  padding-block: clamp(#{$space-5}, 7vw, #{$space-7});
+  gap: clamp(#{$space-6}, 9vw, 7.5rem);
+  padding-block: clamp(5rem, 9vw, 7.5rem) clamp(#{$space-6}, 9vw, 7.5rem);
 }
 
 .about-story {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: clamp(#{$space-4}, 6vw, 5rem);
+  gap: $space-4;
 
   &__copy {
-    max-width: 42ch;
-    font-size: clamp(1rem, 1.4vw, 1.1875rem);
+    max-width: 54ch;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
     line-height: 1.6;
   }
 
   h1,
   h2 {
-    margin-block-end: $space-3;
+    margin-block-end: clamp(#{$space-3}, 3vw, #{$space-4});
     color: var(--about-heading);
     font-family: $font-display;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
     font-weight: 700;
     line-height: 1.13;
     letter-spacing: -0.035em;
     text-wrap: balance;
   }
 
-  h1 {
-    font-size: clamp(2rem, 4.2vw, 3.125rem);
-  }
-
-  h2 {
-    font-size: clamp(1.75rem, 3.6vw, 2.625rem);
-  }
-
   p + p {
-    margin-block-start: $space-3;
+    margin-block-start: 1.125rem;
   }
 
   &__photo {
     display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
+    width: min(100%, 28rem);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    justify-self: center;
     border-radius: $radius-m;
     background: var(--about-placeholder);
     object-fit: cover;
+    object-position: center 40%;
+  }
+
+  &--with-gallery {
+    row-gap: clamp($space-4, 3.2vw, $space-5);
   }
 
   @media (min-width: $bp-md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 6vw, 5rem);
 
     &__copy {
       grid-area: 1 / 2;
@@ -98,17 +82,59 @@
 
     &__photo {
       grid-area: 1 / 1;
-      aspect-ratio: 5 / 6;
+      justify-self: end;
     }
 
     &--reversed {
       .about-story__copy {
         grid-column: 1;
+        justify-self: end;
       }
 
       .about-story__photo {
         grid-column: 2;
+        justify-self: start;
       }
     }
+  }
+}
+
+.about-gallery {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.625rem, 2vw, $space-4);
+  width: 100%;
+  margin-inline: auto;
+
+  @media (min-width: $bp-md) {
+    width: 70%;
+  }
+
+  li {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: $radius-m;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__house {
+    transform: scale(1.23);
+    transform-origin: 50% 7%;
+  }
+
+  &__lemon {
+    transform: scale(1.12);
+    transform-origin: 50% 85%;
+  }
+
+  &__window {
+    transform: scale(1.10);
+    transform-origin: 75% 65%;
   }
 }

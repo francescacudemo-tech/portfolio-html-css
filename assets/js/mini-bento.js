@@ -1,6 +1,7 @@
 const portfolio = new URL('../../', import.meta.url);
 const home = new URL('index.html', portfolio);
 const guide = new URL('case-studies/buddhify-guide.html', portfolio);
+const about = new URL('about.html', portfolio);
 const curriculum = new URL('cv.html', portfolio);
 
 const hamburger = '<path d="M3 6h18M3 12h18M3 18h18"/>';
@@ -29,7 +30,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
               <li><a href="${new URL('case-studies/meditactive.html', portfolio)}" data-project="meditactive"><span>Meditactive</span></a></li>
             </ul>
           </section>
-          <a class="mini-bento__about" href="https://francesca-cudemo.framer.website/about">
+          <a class="mini-bento__about" href="${about}">
             <span>Sbircia nel mio mondo</span>
             <svg class="mini-bento__star" viewBox="0 -12 440 244" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
               <defs>
@@ -92,6 +93,9 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
   const currentProject = [...menu.querySelectorAll('[data-project]')]
     .find(link => link.dataset.project === menu.dataset.currentProject);
   currentProject?.setAttribute('aria-current', 'page');
+  if (menu.dataset.currentPage === 'about') {
+    panel.querySelector('.mini-bento__about').setAttribute('aria-current', 'page');
+  }
 
   function spreadStack() {
     // Il contorno parte dalle dimensioni reali dell’hamburger.

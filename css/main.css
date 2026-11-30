@@ -2657,7 +2657,6 @@ body.case-study .skip-link {
   --about-heading: var(--cherry);
   --about-placeholder: var(--porcelain);
   background: var(--surface);
-  font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   .about-page {
@@ -2665,78 +2664,64 @@ body.case-study .skip-link {
     --about-placeholder: var(--line);
   }
 }
+.about-page .mini-bento * {
+  box-sizing: border-box;
+}
 
 .about-shell {
-  width: min(65rem, 100% - 2 * clamp(1.5rem, 7vw, 6rem));
+  width: min(70rem, 100% - 2 * clamp(1.5rem, 7vw, 6rem));
   margin-inline: auto;
-}
-
-.about-header {
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--line);
-}
-.about-header nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--about-heading);
-}
-.about-header nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: inherit;
 }
 
 .about-stories {
   display: grid;
-  gap: clamp(4rem, 9vw, 8rem);
-  padding-block: clamp(2.5rem, 7vw, 6rem);
+  gap: clamp(4rem, 9vw, 7.5rem);
+  padding-block: clamp(5rem, 9vw, 7.5rem) clamp(4rem, 9vw, 7.5rem);
 }
 
 .about-story {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: clamp(1.5rem, 6vw, 5rem);
+  gap: 1.5rem;
 }
 .about-story__copy {
-  max-width: 42ch;
-  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  max-width: 54ch;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   line-height: 1.6;
 }
 .about-story h1,
 .about-story h2 {
-  margin-block-end: 1rem;
+  margin-block-end: clamp(1rem, 3vw, 1.5rem);
   color: var(--about-heading);
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
   line-height: 1.13;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.about-story h1 {
-  font-size: clamp(2rem, 4.2vw, 3.125rem);
-}
-.about-story h2 {
-  font-size: clamp(1.75rem, 3.6vw, 2.625rem);
-}
 .about-story p + p {
-  margin-block-start: 1rem;
+  margin-block-start: 1.125rem;
 }
 .about-story__photo {
   display: block;
-  width: 100%;
-  aspect-ratio: 4/3;
+  width: min(100%, 28rem);
+  height: auto;
+  aspect-ratio: 4/5;
+  justify-self: center;
   border-radius: 18px;
   background: var(--about-placeholder);
   object-fit: cover;
+  object-position: center 40%;
+}
+.about-story--with-gallery {
+  row-gap: clamp(1.5rem, 3.2vw, 2.5rem);
 }
 @media (min-width: 768px) {
   .about-story {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 6vw, 5rem);
   }
   .about-story__copy {
     grid-area: 1/2;
@@ -2744,12 +2729,50 @@ body.case-study .skip-link {
   }
   .about-story__photo {
     grid-area: 1/1;
-    aspect-ratio: 5/6;
+    justify-self: end;
   }
   .about-story--reversed .about-story__copy {
     grid-column: 1;
+    justify-self: end;
   }
   .about-story--reversed .about-story__photo {
     grid-column: 2;
+    justify-self: start;
   }
+}
+
+.about-gallery {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.625rem, 2vw, 1.5rem);
+  width: 100%;
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .about-gallery {
+    width: 70%;
+  }
+}
+.about-gallery li {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.about-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-gallery__house {
+  transform: scale(1.23);
+  transform-origin: 50% 7%;
+}
+.about-gallery__lemon {
+  transform: scale(1.12);
+  transform-origin: 50% 85%;
+}
+.about-gallery__window {
+  transform: scale(1.1);
+  transform-origin: 75% 65%;
 }

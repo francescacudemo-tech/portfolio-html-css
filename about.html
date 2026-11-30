@@ -8,25 +8,31 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&amp;display=swap" rel="stylesheet">
-  <link href="css/main.css?v=55" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;family=Syne:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="css/main.css?v=56" rel="stylesheet">
+  <link href="css/mini-bento.css?v=5" rel="stylesheet">
+  <script type="module" src="assets/js/mini-bento.js?v=7"></script>
 </head>
 <body class="about-page">
   <a class="skip-link" href="#main">Vai al contenuto</a>
-  <header class="about-shell about-header">
-    <nav aria-label="Principale">
-      <a href="index.html">Portfolio</a>
-      <span aria-current="page">About</span>
+  <div class="mini-bento" data-current-page="about">
+    <nav class="cs-pill" aria-label="Navigazione del portfolio">
+      <a href="index.html">Home</a>
     </nav>
-  </header>
+  </div>
 
   <main class="about-shell about-stories" id="main" tabindex="-1">
-    <section class="about-story" aria-labelledby="about-observation">
+    <section class="about-story about-story--with-gallery" aria-labelledby="about-observation">
       <div class="about-story__copy">
         <h1 id="about-observation">Ho un'opinione anche sulle lattine.</h1>
         <p>Durante le passeggiate osservo i colori delle case, i giardini e gli oggetti sui davanzali. Al supermercato mi soffermo sui packaging e a volte conservo una lattina solo per la grafica. Apprezzo l'eleganza di Apple quanto la fantasia delle mascotte giapponesi.</p>
       </div>
-      <div class="about-story__photo" aria-hidden="true"></div>
+      <img class="about-story__photo" src="assets/img/profile.jpg" width="1200" height="1600" alt="Ritratto di Francesca Cudemo" decoding="async">
+      <ul class="about-gallery">
+        <li><img class="about-gallery__house" src="assets/img/about/casa.jpg" width="675" height="900" alt="Casa gialla e rosso mattone con balconi verdi" loading="lazy" decoding="async"></li>
+        <li><img class="about-gallery__lemon" src="assets/img/about/lemon-soda.jpg" width="675" height="900" alt="Lattina di Lemon Soda illustrata, tenuta in mano" loading="lazy" decoding="async"></li>
+        <li><img class="about-gallery__window" src="assets/img/about/finestra.jpg" width="753" height="1000" alt="Finestra con adesivi di SpongeBob, persiane in legno e fiori sul davanzale" loading="lazy" decoding="async"></li>
+      </ul>
     </section>
 
     <section class="about-story about-story--reversed" aria-labelledby="about-path">
