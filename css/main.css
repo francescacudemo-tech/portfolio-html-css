@@ -2680,7 +2680,7 @@ body.case-study .skip-link {
 }
 
 .about-story {
-  --about-photo-width: 28rem;
+  --about-column-width: 23rem;
   --about-column-gap: clamp(3rem, 6vw, 5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2688,7 +2688,7 @@ body.case-study .skip-link {
   gap: 1.5rem;
 }
 .about-story__copy {
-  max-width: 54ch;
+  max-width: var(--about-column-width);
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   line-height: 1.6;
 }
@@ -2708,7 +2708,7 @@ body.case-study .skip-link {
 }
 .about-story__photo {
   display: block;
-  width: min(100%, var(--about-photo-width));
+  width: min(100%, var(--about-column-width));
   height: auto;
   aspect-ratio: 4/5;
   justify-self: center;
@@ -2748,12 +2748,12 @@ body.case-study .skip-link {
   grid-column: 1/-1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.625rem, 2vw, 1.5rem);
-  width: min(100%, var(--about-photo-width));
+  width: min(100%, var(--about-column-width));
   justify-self: center;
 }
 @media (min-width: 768px) {
   .about-gallery {
-    width: min(100%, 2 * var(--about-photo-width) + var(--about-column-gap));
+    width: min(100%, 2 * var(--about-column-width) + var(--about-column-gap));
   }
 }
 .about-gallery li {
