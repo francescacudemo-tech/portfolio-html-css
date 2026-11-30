@@ -8,8 +8,8 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;family=Syne:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="css/main.css?v=59" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Syne:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="css/main.css?v=60" rel="stylesheet">
   <link href="css/mini-bento.css?v=5" rel="stylesheet">
   <script type="module" src="assets/js/mini-bento.js?v=7"></script>
 </head>
@@ -21,18 +21,21 @@
     </nav>
   </div>
 
-  <main class="about-shell about-stories" id="main" tabindex="-1">
+  <main class="about-stories" id="main" tabindex="-1">
     <section class="about-story about-story--with-gallery" aria-labelledby="about-observation">
       <div class="about-story__copy">
         <h1 id="about-observation">Ho un'opinione anche sulle lattine.</h1>
         <p>Durante le passeggiate osservo i colori delle case, i giardini e gli oggetti sui davanzali. Al supermercato mi soffermo sui packaging e a volte conservo una lattina solo per la grafica. Apprezzo l'eleganza di Apple quanto la fantasia delle mascotte giapponesi.</p>
       </div>
       <img class="about-story__photo" src="assets/img/profile.jpg" width="1200" height="1600" alt="Ritratto di Francesca Cudemo" decoding="async">
-      <ul class="about-gallery">
-        <li><img class="about-gallery__house" src="assets/img/about/casa.jpg" width="675" height="900" alt="Casa gialla e rosso mattone con balconi verdi" loading="lazy" decoding="async"></li>
-        <li><img class="about-gallery__lemon" src="assets/img/about/lemon-soda.jpg" width="675" height="900" alt="Lattina di Lemon Soda illustrata, tenuta in mano" loading="lazy" decoding="async"></li>
-        <li><img class="about-gallery__window" src="assets/img/about/finestra.jpg" width="753" height="1000" alt="Finestra con adesivi di SpongeBob, persiane in legno e fiori sul davanzale" loading="lazy" decoding="async"></li>
-      </ul>
+      <figure class="about-gallery">
+        <ul class="about-gallery__photos">
+          <li><img class="about-gallery__house" src="assets/img/about/casa.jpg" width="675" height="900" alt="Casa gialla e rosso mattone con balconi verdi" loading="lazy" decoding="async"></li>
+          <li><img class="about-gallery__lemon" src="assets/img/about/lemon-soda.jpg" width="675" height="900" alt="Lattina di Lemon Soda illustrata, tenuta in mano" loading="lazy" decoding="async"></li>
+          <li><img class="about-gallery__window" src="assets/img/about/finestra.jpg" width="753" height="1000" alt="Finestra con adesivi di SpongeBob, persiane in legno e fiori sul davanzale" loading="lazy" decoding="async"></li>
+        </ul>
+        <figcaption>Dettagli raccolti qua e là.</figcaption>
+      </figure>
     </section>
 
     <section class="about-story about-story--reversed" aria-labelledby="about-path">
@@ -41,7 +44,7 @@
         <p>L'interesse per l'arte mi ha portata a studiare Beni Culturali. Le poche opportunità del settore mi hanno poi indirizzata verso il recruiting e l'amministrazione. Mi piaceva lavorare in autonomia e per obiettivi, ma mi mancava la creatività.</p>
         <p>Quando ho scoperto la UX/UI, mi ha colpita il fatto che unisse due miei interessi: estetica e psicologia. Così ho deciso di provarci.</p>
       </div>
-      <div class="about-story__photo" aria-hidden="true"></div>
+      <img class="about-story__photo about-story__photo--road" src="assets/img/about/strada.jpg" width="768" height="1024" alt="Strada costiera che curva tra la collina e il mare" loading="lazy" decoding="async">
     </section>
 
     <section class="about-story" aria-labelledby="about-process">
@@ -50,7 +53,9 @@
         <p>Mi piace cercare riferimenti, sperimentare e vedere un progetto prendere forma. Poi magari riapro il file mesi dopo e trovo sempre qualcosa che cambierei.</p>
         <p>Uso l'AI per sperimentare e ho progettato un assistente conversazionale. Vorrei continuare a esplorarla, senza smettere di farmi domande e ragionare con la mia testa.</p>
       </div>
-      <div class="about-story__photo" aria-hidden="true"></div>
+      <div class="about-story__photo about-story__photo--figma">
+        <img src="assets/img/about/figma.png" width="1280" height="897" alt="Dettaglio di Figma del componente Anywhere Zen, con le guide viola dell’Auto Layout e la misura 186 × 88 Hug" loading="lazy" decoding="async">
+      </div>
     </section>
   </main>
 </body>

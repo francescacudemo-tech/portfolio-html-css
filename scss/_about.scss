@@ -14,22 +14,41 @@
   .mini-bento * {
     box-sizing: border-box;
   }
-}
 
-.about-shell {
-  width: min(70rem, calc(100% - 2 * clamp(#{$space-4}, 7vw, #{$space-7})));
-  margin-inline: auto;
+  @media (max-width: $bp-md - 1px) {
+    .mini-bento {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+      min-height: 60px;
+      background: var(--surface);
+    }
+
+    .mini-bento__trigger,
+    .cs-pill {
+      position: absolute;
+    }
+  }
 }
 
 .about-stories {
+  --about-column-width: 23rem;
+  --about-column-gap: clamp(3rem, 6vw, 5rem);
+  --about-available-width: calc(100% - 2 * clamp(#{$space-4}, 7vw, #{$space-7}));
   display: grid;
+  width: min(var(--about-available-width), var(--about-column-width));
+  margin-inline: auto;
   gap: clamp(#{$space-6}, 9vw, 7.5rem);
-  padding-block: clamp(5rem, 9vw, 7.5rem) clamp(#{$space-6}, 9vw, 7.5rem);
+  padding-block: $space-4 clamp(#{$space-6}, 9vw, 7.5rem);
+
+  @media (min-width: $bp-md) {
+    width: min(var(--about-available-width), calc(2 * var(--about-column-width) + var(--about-column-gap)));
+    padding-block-start: clamp(5rem, 9vw, 7.5rem);
+    row-gap: clamp(#{$space-7}, 9vw, 7.5rem);
+  }
 }
 
 .about-story {
-  --about-column-width: 23rem;
-  --about-column-gap: clamp(3rem, 6vw, 5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
@@ -67,6 +86,26 @@
     background: var(--about-placeholder);
     object-fit: cover;
     object-position: center 40%;
+
+    &--road {
+      object-position: center 65%;
+    }
+
+    &--figma {
+      position: relative;
+      overflow: hidden;
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 3% center;
+        transform: scale(1.12);
+        transform-origin: center bottom;
+      }
+    }
   }
 
   &--with-gallery {
@@ -102,20 +141,21 @@
 }
 
 .about-gallery {
-  display: grid;
   grid-column: 1 / -1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.625rem, 2vw, $space-4);
-  width: min(100%, var(--about-column-width));
-  justify-self: center;
+  margin: 0;
 
-  @media (min-width: $bp-md) {
-    // Stesso ingombro di due ritratti accostati con il gap delle colonne.
-    width: min(100%, calc(2 * var(--about-column-width) + var(--about-column-gap)));
+  &__photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.625rem, 2vw, $space-4);
+
+    @media (min-width: $bp-lg) {
+      gap: $space-4;
+    }
   }
 
   li {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     border-radius: $radius-m;
   }
@@ -127,17 +167,35 @@
   }
 
   &__house {
-    transform: scale(1.23);
-    transform-origin: 50% 7%;
+    object-position: center top;
+    transform: scale(1.28);
+    transform-origin: 50% 13%;
   }
 
   &__lemon {
-    transform: scale(1.12);
-    transform-origin: 50% 85%;
+    object-position: center bottom;
+    transform: scale(1.16);
+    transform-origin: 52% 85%;
   }
 
   &__window {
-    transform: scale(1.10);
-    transform-origin: 75% 65%;
+    object-position: center 66%;
+    transform: scale(1.06);
+    transform-origin: 68% 70%;
+    filter: brightness(1.1);
+  }
+
+  figcaption {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-height: 38px;
+    margin-block-start: 12px;
+    padding: $space-2 $space-3;
+    border-radius: 12px;
+    background: var(--porcelain);
+    color: var(--cherry);
+    font: 500 0.875rem / 1.4 $font-sans;
+    text-align: center;
   }
 }
