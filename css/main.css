@@ -435,6 +435,20 @@ ul {
   grid-area: space;
 }
 
+.footer-credit {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  color: var(--footer-credit-color, inherit);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--footer-credit-size, inherit);
+  font-weight: 400;
+  text-align: center;
+}
+.footer-credit__note {
+  font-size: calc(1em - 2px);
+}
+
 .site-footer {
   margin-top: 4rem;
   border-top: 1px solid var(--line);
@@ -450,18 +464,13 @@ ul {
 .site-footer__inner {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 1rem;
-}
-@media (min-width: 768px) {
-  .site-footer__inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
 }
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
 }
 .site-footer__links a {
@@ -2303,7 +2312,7 @@ body.case-study .skip-link {
 .cs-hero {
   width: min(760px, 100% - 2 * clamp(20px, 6vw, 64px));
   margin-inline: auto;
-  padding-top: clamp(80px, 8.4vw, 120px);
+  padding-top: calc(clamp(80px, 8.4vw, 120px) - 60px);
 }
 
 .cs-eyebrow {
@@ -2342,6 +2351,18 @@ body.case-study .skip-link {
   width: 100%;
   height: auto;
   border-radius: 18px;
+}
+.cs-cover--contain {
+  aspect-ratio: var(--cs-cover-ratio, 2048/1365);
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--cs-cover-background, var(--cs-surface));
+}
+.cs-cover--contain img {
+  height: 100%;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center;
 }
 
 .cs-meta {
@@ -2565,33 +2586,25 @@ body.case-study .skip-link {
 .cs-footer .cs-button {
   margin: 0 0 clamp(40px, 5vw, 64px);
 }
-.cs-footer p {
-  margin: 0;
-  color: var(--cs-muted);
-  font-size: 14px;
-  font-weight: 400;
+.cs-footer {
+  --footer-credit-color: var(--cs-muted);
+  --footer-credit-size: 14px;
 }
 
 body.case-study--buddhify-guide {
-  --cs-nav-height: 60px;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-body.case-study--buddhify-guide > .mini-bento {
-  position: sticky;
-  z-index: 100;
-  top: 0;
-  height: var(--cs-nav-height);
-  background: var(--cs-bg);
-}
-body.case-study--buddhify-guide .cs-hero {
-  padding-top: calc(clamp(80px, 8.4vw, 120px) - var(--cs-nav-height));
-}
 body.case-study--buddhify-guide .cs-cover {
-  width: min(100%, 21rem);
-  aspect-ratio: 1218/1568;
-  margin-inline: auto;
-  overflow: hidden;
-  border-radius: 18px;
+  --cs-cover-background: #faf8ff;
+}
+@media (min-width: 768px) {
+  body.case-study--buddhify-guide .cs-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+  body.case-study--buddhify-guide .cs-meta > :nth-child(4) {
+    grid-column: span 2;
+  }
 }
 body.case-study--buddhify-guide .cs-eyebrow,
 body.case-study--buddhify-guide .reflection-accordion summary {
@@ -2629,16 +2642,19 @@ body.case-study--buddhify-guide .reflection-accordion__item {
 body.case-study--buddhify-guide .reflection-accordion__item[open] {
   color: var(--cherry);
 }
+body.case-study--buddhify-guide .reflection-accordion__group + .reflection-accordion__group {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
 body.case-study--buddhify-guide .cs-footer {
   padding-block-start: clamp(24px, 3vw, 32px);
 }
 
 .cs-screen-gallery {
-  --gallery-gap: clamp(16px, 2vw, 24px);
-  --gallery-columns: 5;
+  --gallery-gap: 1rem;
+  --gallery-columns: 3;
 }
 .cs-screen-gallery--figma {
-  --gallery-columns: 4;
+  --gallery-columns: 2;
 }
 .cs-screen-gallery__items {
   display: flex;
@@ -2652,18 +2668,9 @@ body.case-study--buddhify-guide .cs-footer {
   width: calc((100% + var(--gallery-gap)) / var(--gallery-columns) - var(--gallery-gap));
   height: auto;
 }
-@media (max-width: 767px) {
-  .cs-screen-gallery--stitch {
-    --gallery-columns: 3;
-  }
-}
 @media (max-width: 575px) {
-  .cs-screen-gallery--stitch, .cs-screen-gallery--figma {
+  .cs-screen-gallery {
     --gallery-columns: 2;
-  }
-  .cs-screen-gallery__items {
-    width: min(100%, 23.5rem);
-    margin-inline: auto;
   }
 }
 
@@ -2855,33 +2862,6 @@ body.case-study--buddhify-guide .cs-footer {
   .about-page {
     --about-column-width: 26rem;
   }
-}
-.about-page .mini-bento * {
-  box-sizing: border-box;
-}
-.about-page .mini-bento {
-  --menu-surface: var(--porcelain);
-  position: sticky;
-  z-index: 100;
-  top: 0;
-  min-height: 60px;
-  background: var(--surface);
-}
-.about-page .mini-bento .mini-bento__trigger,
-.about-page .mini-bento .cs-pill {
-  position: absolute;
-}
-.about-page .mini-bento .mini-bento__about {
-  background: var(--dusty-rose);
-}
-.about-page .mini-bento .mini-bento__star {
-  fill: var(--surface);
-}
-.about-page .mini-bento .mini-bento__contacts {
-  color: var(--surface);
-}
-.about-page .mini-bento .mini-bento__panel .mini-bento__contacts a:focus-visible {
-  outline-color: var(--surface);
 }
 
 :is(.about-stories, .about-footer) {

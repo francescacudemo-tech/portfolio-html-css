@@ -25,12 +25,12 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
           <section class="mini-bento__projects" aria-labelledby="mini-bento-projects">
             <h2 id="mini-bento-projects">Progetti</h2>
             <ul>
-              <li><a href="${guide}" data-project="buddhify-guide"><span>Buddhify Guide</span></a></li>
-              <li><a href="${new URL('case-studies/buddhify-redesign.html', portfolio)}" data-project="buddhify"><span>Buddhify</span></a></li>
-              <li><a href="${new URL('case-studies/meditactive.html', portfolio)}" data-project="meditactive"><span>Meditactive</span></a></li>
+              <li><a href="${guide}" data-page="buddhify-guide"><span>Buddhify Guide</span></a></li>
+              <li><a href="${new URL('case-studies/buddhify-redesign.html', portfolio)}" data-page="buddhify"><span>Buddhify</span></a></li>
+              <li><a href="${new URL('case-studies/meditactive.html', portfolio)}" data-page="meditactive"><span>Meditactive</span></a></li>
             </ul>
           </section>
-          <a class="mini-bento__about" href="${about}">
+          <a class="mini-bento__about" href="${about}" data-page="about">
             <span>Sbircia nel mio mondo</span>
             <svg class="mini-bento__star" viewBox="0 -12 440 244" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
               <defs>
@@ -41,8 +41,8 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
                 <path d="M-50 285 C-14 239 34 209 103 174 C53 130 17 89 29 74 C42 55 131 80 192 104 C215 42 233 0 248 0 C274 -2 280 66 287 108 C332 76 398 36 412 49 C437 72 388 132 338 177 C410 198 455 224 490 285 Z"/>
                 <ellipse cx="190" cy="168" rx="25" ry="31" transform="rotate(10 190 168)" class="mini-bento__eye"/>
                 <ellipse cx="255" cy="158" rx="25" ry="31" transform="rotate(10 255 158)" class="mini-bento__eye"/>
-                <ellipse cx="201" cy="149" rx="19" ry="21" class="mini-bento__pupil" clip-path="url(#mini-bento-eye-a)"/>
-                <ellipse cx="266" cy="139" rx="19" ry="21" class="mini-bento__pupil" clip-path="url(#mini-bento-eye-b)"/>
+                <g clip-path="url(#mini-bento-eye-a)"><ellipse cx="201" cy="149" rx="19" ry="21" class="mini-bento__pupil"/></g>
+                <g clip-path="url(#mini-bento-eye-b)"><ellipse cx="266" cy="139" rx="19" ry="21" class="mini-bento__pupil"/></g>
                 <path class="mini-bento__smile" d="M216 199 Q229 225 242 197" stroke-width="5.4" stroke-linecap="round"/>
               </g>
             </svg>
@@ -90,12 +90,9 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
   const timing = { duration: 540, fill: 'both' };
   let animations = [];
   let closing = false;
-  const currentProject = [...menu.querySelectorAll('[data-project]')]
-    .find(link => link.dataset.project === menu.dataset.currentProject);
-  currentProject?.setAttribute('aria-current', 'page');
-  if (menu.dataset.currentPage === 'about') {
-    panel.querySelector('.mini-bento__about').setAttribute('aria-current', 'page');
-  }
+  const currentPage = [...panel.querySelectorAll('[data-page]')]
+    .find(link => link.dataset.page === menu.dataset.currentPage);
+  currentPage?.setAttribute('aria-current', 'page');
 
   function spreadStack() {
     // Il contorno parte dalle dimensioni reali dell’hamburger.
@@ -177,13 +174,18 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
       await Promise.allSettled(animations.map(animation => animation.finished));
     }
     dialog.close();
+  }
+
+  dialog.addEventListener('close', () => {
     animations.forEach(animation => animation.cancel());
     animations = [];
     shell.style.removeProperty('--menu-scroll-shift');
     closing = false;
     trigger.setAttribute('aria-expanded', 'false');
-    trigger.focus({ preventScroll: true });
-  }
+    requestAnimationFrame(() => {
+      if (!dialog.open) trigger.focus({ preventScroll: true });
+    });
+  });
 
   closeButton.addEventListener('click', closeMenu);
   dialog.addEventListener('cancel', event => {
@@ -195,6 +197,12 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
   const outsideMenu = target => !panel.contains(target) && !closeButton.contains(target);
   dialog.addEventListener('pointerdown', event => {
     pressedOutside = outsideMenu(event.target);
+  });
+  dialog.addEventListener('pointerup', event => {
+    pressedOutside = pressedOutside && outsideMenu(event.target);
+  });
+  dialog.addEventListener('pointercancel', () => {
+    pressedOutside = false;
   });
   dialog.addEventListener('click', event => {
     if (pressedOutside && outsideMenu(event.target)) closeMenu();

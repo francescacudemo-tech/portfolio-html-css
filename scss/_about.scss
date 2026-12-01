@@ -26,39 +26,6 @@ $about-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --about-column-width: 26rem;
   }
 
-  .mini-bento * {
-    box-sizing: border-box;
-  }
-
-  .mini-bento {
-    --menu-surface: var(--porcelain);
-    position: sticky;
-    z-index: 100;
-    top: 0;
-    min-height: 60px;
-    background: var(--surface);
-
-    .mini-bento__trigger,
-    .cs-pill {
-      position: absolute;
-    }
-
-    .mini-bento__about {
-      background: var(--dusty-rose);
-    }
-
-    .mini-bento__star {
-      fill: var(--surface);
-    }
-
-    .mini-bento__contacts {
-      color: var(--surface);
-    }
-
-    .mini-bento__panel .mini-bento__contacts a:focus-visible {
-      outline-color: var(--surface);
-    }
-  }
 }
 
 :is(.about-stories, .about-footer) {

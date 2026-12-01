@@ -1,15 +1,28 @@
 @use 'variables' as *;
 
+html:has(.mini-bento__dialog[open]) {
+  overflow: hidden;
+}
+
 .mini-bento {
   --menu-surface: var(--porcelain);
   --menu-neutral: #{$home-bg};
-  --menu-glide: 300ms cubic-bezier(.22, .85, .25, 1);
   --menu-stack: cubic-bezier(.2, .8, .3, 1.045);
   --menu-backdrop: color-mix(in srgb, #{$d-home-bg} 10%, transparent);
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  min-height: $mini-bento-bar-height;
+  background: var(--cs-bg, var(--surface));
   color: var(--cherry);
   font-family: $font-display;
   font-weight: 400;
   line-height: 1.2;
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
 
   @media (prefers-color-scheme: dark) {
     --menu-surface: var(--dusty-rose);
@@ -25,6 +38,7 @@
     border-radius: 999px;
     background: var(--menu-surface);
     color: inherit;
+    font: inherit;
     cursor: pointer;
   }
 
@@ -32,6 +46,13 @@
   a:hover {
     color: inherit;
     text-decoration: none;
+  }
+
+  & :is(button, .mini-bento__panel a) {
+    transition:
+      background-color 350ms $ease-out,
+      color 350ms $ease-out,
+      scale 120ms $ease-out;
   }
 
   & button:focus-visible,
@@ -71,14 +92,14 @@
     height: 100%;
     max-height: none;
     margin: 0;
-    padding: clamp(10px, 3vw, 24px);
+    padding: 0 clamp(10px, 3vw, 24px) 16px;
     border: 0;
     overflow: auto;
     background: var(--menu-backdrop);
     color: inherit;
     overscroll-behavior: contain;
 
-    &[open] { display: grid; }
+    &[open] { display: block; }
 
     &::backdrop {
       background: transparent;
@@ -90,7 +111,7 @@
     justify-items: center;
     gap: 10px;
     width: min(100%, 520px);
-    margin: auto;
+    margin: 0 auto;
   }
 
   &__panel {
@@ -100,7 +121,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(132px, .68fr);
     grid-template-areas: 'home home' 'projects about' 'projects contacts' 'cv cv';
-    grid-template-rows: 36px auto var(--menu-band) var(--menu-band);
+    grid-template-rows: 44px auto var(--menu-band) var(--menu-band);
     gap: 8px;
     width: 100%;
     padding: 16px;
@@ -114,7 +135,7 @@
     @media (max-width: 310px) {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: 'home' 'projects' 'about' 'contacts' 'cv';
-      grid-template-rows: 36px auto auto var(--menu-band) var(--menu-band);
+      grid-template-rows: 44px auto 116px var(--menu-band) var(--menu-band);
     }
   }
 
@@ -136,24 +157,14 @@
     border-radius: 12px;
   }
 
-  & .mini-bento__panel .mini-bento__home:focus-visible {
-    outline: none;
-
-    svg {
-      outline: 1px solid currentColor;
-      outline-offset: 2px;
-      border-radius: 3px;
-    }
-  }
-
   &__projects {
     grid-area: projects;
-    padding: 16px;
+    padding: 16px 16px 4px;
     border-radius: 12px;
     background: var(--menu-neutral);
 
     h2 {
-      margin: 0 0 12px;
+      margin: 0 0 4px;
       color: inherit;
       font: inherit;
       font-size: 12px;
@@ -173,7 +184,10 @@
     a {
       display: flex;
       align-items: center;
-      min-height: 46px;
+      min-height: 44px;
+      margin-inline: -8px;
+      padding-inline: 8px;
+      border-radius: 8px;
       font-size: 16px;
     }
 
@@ -182,16 +196,15 @@
     }
 
     @media (max-width: 420px) {
-      a { min-height: 44px; font-size: 14px; }
+      a { font-size: 14px; }
     }
   }
 
   &__about {
     grid-area: about;
+    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 4px;
     overflow: hidden;
     padding: 12px 0 0;
     border-radius: 12px;
@@ -199,6 +212,8 @@
     font-size: 16px;
 
     > span {
+      position: relative;
+      z-index: 1;
       padding-inline: 12px;
     }
 
@@ -208,18 +223,22 @@
   }
 
   &__star {
+    position: absolute;
+    inset: auto 0 -1px;
     display: block;
-    align-self: center;
     width: 100%;
-    height: auto;
-    flex: none;
+    height: calc(100% - 34px);
+    overflow: visible;
+    pointer-events: none;
     transform: scaleX(-1);
     fill: var(--matcha);
-    transition: translate var(--menu-glide);
   }
 
   &__eye { fill: var(--porcelain); }
-  &__pupil { fill: var(--cherry); }
+  &__pupil {
+    fill: var(--cherry);
+    transition: translate 400ms $ease-out;
+  }
   &__smile {
     fill: none;
     stroke: var(--cherry);
@@ -229,6 +248,7 @@
     grid-area: contacts;
     display: grid;
     grid-template-columns: repeat(3, 44px);
+    align-items: center;
     justify-content: center;
     background: var(--cherry);
     color: var(--matcha);
@@ -238,7 +258,11 @@
       display: grid;
       place-items: center;
       min-height: 44px;
-      border-radius: inherit;
+      border-radius: 50%;
+    }
+
+    @media (min-width: 421px) {
+      column-gap: 4px;
     }
   }
 
@@ -255,22 +279,32 @@
     font-size: 16px;
   }
 
-  &__projects a > span,
-  &__cv > span,
-  svg:not(.mini-bento__star) {
-    transition: translate var(--menu-glide);
+  @media (hover: hover) and (pointer: fine) {
+    & button:hover,
+    &__home:hover,
+    &__projects a:hover,
+    &__cv:hover {
+      background-color: var(--dusty-rose);
+    }
+
+    &__about:hover .mini-bento__pupil {
+      translate: 0 -8px;
+    }
+
+    &__contacts a:hover {
+      background-color: var(--matcha);
+      color: var(--cherry);
+    }
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    &__projects a:hover > span { translate: 4px 0; }
-    &__cv:hover > span { translate: 0 -2px; }
-
-    & :is(a, button):hover svg:not(.mini-bento__star) { translate: 0 -2px; }
-    &__about:hover .mini-bento__star { translate: -2px 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    & :is(button, .mini-bento__panel a):active {
+      scale: .98;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     & * { transition: none; }
-    & :is(span, svg) { translate: none !important; }
+    &__pupil { translate: none !important; }
   }
 }

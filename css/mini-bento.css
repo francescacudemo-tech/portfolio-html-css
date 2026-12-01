@@ -1,13 +1,24 @@
+html:has(.mini-bento__dialog[open]) {
+  overflow: hidden;
+}
+
 .mini-bento {
   --menu-surface: var(--porcelain);
   --menu-neutral: #ffffff;
-  --menu-glide: 300ms cubic-bezier(.22, .85, .25, 1);
   --menu-stack: cubic-bezier(.2, .8, .3, 1.045);
   --menu-backdrop: color-mix(in srgb, #0e0d14 10%, transparent);
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  min-height: 60px;
+  background: var(--cs-bg, var(--surface));
   color: var(--cherry);
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-weight: 400;
   line-height: 1.2;
+}
+.mini-bento, .mini-bento * {
+  box-sizing: border-box;
 }
 @media (prefers-color-scheme: dark) {
   .mini-bento {
@@ -24,12 +35,16 @@
   border-radius: 999px;
   background: var(--menu-surface);
   color: inherit;
+  font: inherit;
   cursor: pointer;
 }
 .mini-bento a,
 .mini-bento a:hover {
   color: inherit;
   text-decoration: none;
+}
+.mini-bento :is(button, .mini-bento__panel a) {
+  transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1), color 350ms cubic-bezier(0.22, 1, 0.36, 1), scale 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .mini-bento button:focus-visible, .mini-bento .mini-bento__panel a:focus-visible {
   outline: 2px solid var(--cherry);
@@ -63,7 +78,7 @@
   height: 100%;
   max-height: none;
   margin: 0;
-  padding: clamp(10px, 3vw, 24px);
+  padding: 0 clamp(10px, 3vw, 24px) 16px;
   border: 0;
   overflow: auto;
   background: var(--menu-backdrop);
@@ -71,7 +86,7 @@
   overscroll-behavior: contain;
 }
 .mini-bento__dialog[open] {
-  display: grid;
+  display: block;
 }
 .mini-bento__dialog::backdrop {
   background: transparent;
@@ -81,7 +96,7 @@
   justify-items: center;
   gap: 10px;
   width: min(100%, 520px);
-  margin: auto;
+  margin: 0 auto;
 }
 .mini-bento__panel {
   --menu-band: 48px;
@@ -90,7 +105,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(132px, 0.68fr);
   grid-template-areas: "home home" "projects about" "projects contacts" "cv cv";
-  grid-template-rows: 36px auto var(--menu-band) var(--menu-band);
+  grid-template-rows: 44px auto var(--menu-band) var(--menu-band);
   gap: 8px;
   width: 100%;
   padding: 16px;
@@ -106,7 +121,7 @@
   .mini-bento__panel {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "home" "projects" "about" "contacts" "cv";
-    grid-template-rows: 36px auto auto var(--menu-band) var(--menu-band);
+    grid-template-rows: 44px auto 116px var(--menu-band) var(--menu-band);
   }
 }
 .mini-bento__surface {
@@ -125,22 +140,14 @@
   width: 44px;
   border-radius: 12px;
 }
-.mini-bento .mini-bento__panel .mini-bento__home:focus-visible {
-  outline: none;
-}
-.mini-bento .mini-bento__panel .mini-bento__home:focus-visible svg {
-  outline: 1px solid currentColor;
-  outline-offset: 2px;
-  border-radius: 3px;
-}
 .mini-bento__projects {
   grid-area: projects;
-  padding: 16px;
+  padding: 16px 16px 4px;
   border-radius: 12px;
   background: var(--menu-neutral);
 }
 .mini-bento__projects h2 {
-  margin: 0 0 12px;
+  margin: 0 0 4px;
   color: inherit;
   font: inherit;
   font-size: 12px;
@@ -157,7 +164,10 @@
 .mini-bento__projects a {
   display: flex;
   align-items: center;
-  min-height: 46px;
+  min-height: 44px;
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: 8px;
   font-size: 16px;
 }
 .mini-bento__projects [aria-current=page] {
@@ -165,16 +175,14 @@
 }
 @media (max-width: 420px) {
   .mini-bento__projects a {
-    min-height: 44px;
     font-size: 14px;
   }
 }
 .mini-bento__about {
   grid-area: about;
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 4px;
   overflow: hidden;
   padding: 12px 0 0;
   border-radius: 12px;
@@ -182,6 +190,8 @@
   font-size: 16px;
 }
 .mini-bento__about > span {
+  position: relative;
+  z-index: 1;
   padding-inline: 12px;
 }
 @media (max-width: 420px) {
@@ -190,20 +200,22 @@
   }
 }
 .mini-bento__star {
+  position: absolute;
+  inset: auto 0 -1px;
   display: block;
-  align-self: center;
   width: 100%;
-  height: auto;
-  flex: none;
+  height: calc(100% - 34px);
+  overflow: visible;
+  pointer-events: none;
   transform: scaleX(-1);
   fill: var(--matcha);
-  transition: translate var(--menu-glide);
 }
 .mini-bento__eye {
   fill: var(--porcelain);
 }
 .mini-bento__pupil {
   fill: var(--cherry);
+  transition: translate 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .mini-bento__smile {
   fill: none;
@@ -213,6 +225,7 @@
   grid-area: contacts;
   display: grid;
   grid-template-columns: repeat(3, 44px);
+  align-items: center;
   justify-content: center;
   background: var(--cherry);
   color: var(--matcha);
@@ -222,7 +235,12 @@
   display: grid;
   place-items: center;
   min-height: 44px;
-  border-radius: inherit;
+  border-radius: 50%;
+}
+@media (min-width: 421px) {
+  .mini-bento__contacts {
+    column-gap: 4px;
+  }
 }
 .mini-bento .mini-bento__panel .mini-bento__contacts a:focus-visible {
   outline-color: var(--matcha);
@@ -235,29 +253,28 @@
   background: var(--menu-neutral);
   font-size: 16px;
 }
-.mini-bento__projects a > span, .mini-bento__cv > span,
-.mini-bento svg:not(.mini-bento__star) {
-  transition: translate var(--menu-glide);
-}
 @media (hover: hover) and (pointer: fine) {
-  .mini-bento__projects a:hover > span {
-    translate: 4px 0;
+  .mini-bento button:hover, .mini-bento__home:hover, .mini-bento__projects a:hover, .mini-bento__cv:hover {
+    background-color: var(--dusty-rose);
   }
-  .mini-bento__cv:hover > span {
-    translate: 0 -2px;
+  .mini-bento__about:hover .mini-bento__pupil {
+    translate: 0 -8px;
   }
-  .mini-bento :is(a, button):hover svg:not(.mini-bento__star) {
-    translate: 0 -2px;
+  .mini-bento__contacts a:hover {
+    background-color: var(--matcha);
+    color: var(--cherry);
   }
-  .mini-bento__about:hover .mini-bento__star {
-    translate: -2px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-bento :is(button, .mini-bento__panel a):active {
+    scale: 0.98;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .mini-bento * {
     transition: none;
   }
-  .mini-bento :is(span, svg) {
+  .mini-bento__pupil {
     translate: none !important;
   }
 }

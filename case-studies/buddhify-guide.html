@@ -30,15 +30,15 @@
 
   <!-- Bootstrap 5 (solo CSS) + stili del sito compilati da Sass -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../css/main.css?v=80" rel="stylesheet">
-  <link href="../css/mini-bento.css?v=5" rel="stylesheet">
-  <script type="module" src="../assets/js/mini-bento.js?v=6"></script>
+  <link href="../css/main.css?v=84" rel="stylesheet">
+  <link href="../css/mini-bento.css?v=10" rel="stylesheet">
+  <script type="module" src="../assets/js/mini-bento.js?v=10"></script>
 </head>
 <body class="case-study case-study--buddhify-guide">
   <a class="skip-link" href="#main">Vai al contenuto</a>
 
-  <div class="mini-bento" data-current-project="buddhify-guide">
-    <nav class="cs-pill" aria-label="Navigazione del case study">
+  <div class="mini-bento" data-current-page="buddhify-guide">
+    <nav class="cs-pill" aria-label="Navigazione del portfolio">
       <a href="../index.html">Home</a>
     </nav>
   </div>
@@ -48,7 +48,7 @@
     <h1 class="cs-title">Buddhify Guide</h1>
     <p class="cs-lead">Un assistente AI pensato per chi usa Buddhify per la prima volta. Un modo per fare domande sulla meditazione, scoprire cosa offre l'app e trovare una pratica da cui iniziare, senza dover sapere già cosa cercare.</p>
 
-    <figure class="cs-cover">
+    <figure class="cs-cover cs-cover--contain">
       <img src="../assets/img/case-studies/buddhify-guide/cover-schermata.png" width="1218" height="2553" alt="Schermata iniziale di Buddhify Guide con la domanda «What brings you here today?» e tre possibilità per iniziare.">
     </figure>
   </header>
@@ -71,6 +71,10 @@
         <dt>Tipo di progetto</dt>
         <dd>Conversational AI · UX/UI Design</dd>
       </div>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Progetto formativo · start2impact</dd>
+      </div>
     </dl>
 
     <section class="cs-section" aria-labelledby="brand">
@@ -83,17 +87,17 @@
     <section class="cs-section" aria-labelledby="problema">
       <p class="cs-eyebrow">Problema</p>
       <h2 class="cs-h2" id="problema">Quando non sai da dove iniziare</h2>
-      <p>Buddhify offre tante meditazioni diverse, ma non è detto che chi apre l'app sappia già cosa cercare.</p>
-      <p>Magari hai sentito parlare di meditazione e vuoi provare, ma non sai bene come funziona. Oppure vuoi rilassarti, prenderti una pausa o semplicemente capire cosa puoi trovare nell'app.</p>
-      <p>Mi sono concentrata proprio su questo primo momento. Prima ancora di scegliere una meditazione, una persona potrebbe aver bisogno di fare qualche domanda.</p>
+      <p>Buddhify offre tante meditazioni diverse, ma per orientarsi tra le pratiche bisogna avere almeno un'idea di cosa si sta cercando.</p>
+      <p>Mi sono chiesta come potesse vivere questa esperienza una persona che non ha mai meditato. Magari vuole rilassarsi, prendersi una pausa o semplicemente capire come funziona la meditazione.</p>
+      <p>Ho scelto quindi di concentrarmi sul primo approccio all'app, quando una persona potrebbe avere più domande che risposte.</p>
     </section>
 
     <section class="cs-section" aria-labelledby="soluzione">
       <p class="cs-eyebrow">Soluzione</p>
       <h2 class="cs-h2" id="soluzione">Prima capire, poi suggerire</h2>
       <p>Da qui è nata l'idea di Buddhify Guide: un assistente a cui puoi fare domande sulla meditazione, chiedere cosa trovi nell'app oppure farti aiutare a scegliere una pratica.</p>
-      <p>Non volevo che fosse necessario conoscere già Buddhify per usare l'assistente. Per questo la conversazione parte da tre possibilità: scoprire la meditazione, trovare una pratica oppure esplorare l'app.</p>
-      <p>Da lì puoi continuare a parlare con l'assistente, che ti fa qualche domanda quando serve e ti accompagna verso quello che stai cercando.</p>
+      <p>Volevo che fosse una guida, non semplicemente uno strumento di ricerca. Per questo ho scelto un tono accogliente e un linguaggio semplice, adatto anche a chi non ha familiarità con la meditazione.</p>
+      <p>La conversazione parte da tre possibilità: scoprire la meditazione, trovare una pratica oppure esplorare l'app. Le domande suggerite offrono un punto di partenza, mentre la possibilità di scrivere liberamente lascia spazio a esigenze diverse.</p>
 
       <figure class="cs-media">
         <a class="cs-media__zoom" href="../assets/img/case-studies/buddhify-guide/soluzione-percorsi.png">
@@ -235,7 +239,10 @@
 
   <footer class="cs-footer">
     <a class="cs-button cs-button--home" href="../index.html"><span class="cs-button__label">Torna alla home</span></a>
-    <p>© Francesca Cudemo 2026</p>
+    <p class="footer-credit">
+      <span>© 2026 Francesca Cudemo</span>
+      <span class="footer-credit__note" lang="en">Made with AI</span>
+    </p>
   </footer>
 
 </body>

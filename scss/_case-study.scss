@@ -109,7 +109,7 @@ body.case-study {
 // ---------- Copertina ----------
 .cs-hero {
   @include cs-col;
-  padding-top: clamp(80px, 8.4vw, 120px);
+  padding-top: calc(clamp(80px, 8.4vw, 120px) - #{$mini-bento-bar-height});
 }
 
 .cs-eyebrow {
@@ -148,6 +148,20 @@ body.case-study {
     width: 100%;
     height: auto;
     border-radius: $cs-radius;
+  }
+
+  &--contain {
+    aspect-ratio: var(--cs-cover-ratio, 2048 / 1365);
+    overflow: hidden;
+    border-radius: $cs-radius;
+    background: var(--cs-cover-background, var(--cs-surface));
+
+    img {
+      height: 100%;
+      border-radius: 0;
+      object-fit: contain;
+      object-position: center;
+    }
   }
 }
 
@@ -397,36 +411,26 @@ body.case-study {
     margin: 0 0 clamp(40px, 5vw, 64px);
   }
 
-  p {
-    margin: 0;
-    color: var(--cs-muted);
-    font-size: 14px;
-    font-weight: 400;
-  }
+  --footer-credit-color: var(--cs-muted);
+  --footer-credit-size: 14px;
 }
 
 body.case-study--buddhify-guide {
-  --cs-nav-height: 60px;
   font-family: $font-sans;
 
-  > .mini-bento {
-    position: sticky;
-    z-index: 100;
-    top: 0;
-    height: var(--cs-nav-height);
-    background: var(--cs-bg);
-  }
-
-  .cs-hero {
-    padding-top: calc(clamp(80px, 8.4vw, 120px) - var(--cs-nav-height));
-  }
-
   .cs-cover {
-    width: min(100%, 21rem);
-    aspect-ratio: 1218 / 1568;
-    margin-inline: auto;
-    overflow: hidden;
-    border-radius: $cs-radius;
+    --cs-cover-background: #faf8ff;
+  }
+
+  @media (min-width: $bp-md) {
+    .cs-meta {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: $space-5;
+
+      > :nth-child(4) {
+        grid-column: span 2;
+      }
+    }
   }
 
   .cs-eyebrow,
@@ -470,17 +474,21 @@ body.case-study--buddhify-guide {
     }
   }
 
+  .reflection-accordion__group + .reflection-accordion__group {
+    margin-top: clamp(#{$space-3 * 2}, 5vw, #{$space-4 * 2});
+  }
+
   .cs-footer {
     padding-block-start: clamp(24px, 3vw, 32px);
   }
 }
 
 .cs-screen-gallery {
-  --gallery-gap: clamp(16px, 2vw, 24px);
-  --gallery-columns: 5;
+  --gallery-gap: #{$space-3};
+  --gallery-columns: 3;
 
   &--figma {
-    --gallery-columns: 4;
+    --gallery-columns: 2;
   }
 
   &__items {
@@ -497,22 +505,8 @@ body.case-study--buddhify-guide {
     }
   }
 
-  @media (max-width: $bp-md - 1px) {
-    &--stitch {
-      --gallery-columns: 3;
-    }
-  }
-
   @media (max-width: $bp-sm - 1px) {
-    &--stitch,
-    &--figma {
-      --gallery-columns: 2;
-    }
-
-    &__items {
-      width: min(100%, 23.5rem);
-      margin-inline: auto;
-    }
+    --gallery-columns: 2;
   }
 }
 
