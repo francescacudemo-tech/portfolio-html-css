@@ -8,19 +8,25 @@
 //  - "Curriculum" sale e sfuma, "Ti lascio curiosare" entra dal basso (450ms)
 //  - foglio intermedio e documento scorrono in diagonale verso
 //    sinistra e verso l'alto (550ms, il documento parte 35ms dopo)
-//  - il gruppo si allinea al margine sinistro del titolo
+//  - il gruppo si allinea a sinistra con la tangenza del raggio esterno
+// Geometria fedele al prototipo (cv-warm-editorial-finale.html):
+// posizioni in % della card, misure interne in cqw (larghezza card).
 // Classi "cv-cover" per non toccare .cv-card della pagina CV.
 // ============================================================
 @use 'variables' as *;
-@use 'mixins' as *;
 
+$cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
 $cv-text-duration: 450ms;
 $cv-text-fade: 260ms;
 $cv-sheet-duration: 550ms;
 $cv-front-delay: 35ms;
+$cv-radius: 20px;
+$cv-back-inset: 7.57cqw;
 
 // Stato "aperto"
 @mixin cv-open {
+  --cv-sheet-shift: calc(#{$cv-radius} - #{$cv-back-inset});
+
   .cv-cover__first {
     transform: translateY(-110%);
     opacity: 0;
@@ -31,30 +37,30 @@ $cv-front-delay: 35ms;
     opacity: 1;
   }
 
+  .cv-cover__sheet--back {
+    transform: none;
+  }
+
   .cv-cover__sheet--middle {
-    transform: translate(calc(-1 * var(--cv-sheet-step-x)), calc(-.5 * var(--cv-sheet-step-y)));
+    transform: translate(calc(var(--cv-sheet-shift) - 4.66cqw), -2.33cqw);
   }
 
   .cv-cover__sheet--front {
-    transform: translate(calc(-2 * var(--cv-sheet-step-x)), calc(-1 * var(--cv-sheet-step-y)));
+    transform: translate(calc(var(--cv-sheet-shift) - 9.32cqw), -4.66cqw);
     transition-delay: $cv-front-delay;
   }
 }
 
 .cv-cover {
-  --cv-sheet-step-x: clamp(24px, 11cqw, 40px);
-  --cv-sheet-step-y: #{$space-3};
-  display: flex;
-  flex-direction: column;
-  gap: $space-3 * .75;
-  padding-block-start: $project-card-inset;
+  display: block;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: $project-card-radius;
-  container-type: size;
+  border-radius: $cv-radius;
+  container-type: inline-size;     // le misure interne seguono la larghezza della card
   background-color: var(--porcelain);        // sostituisce il grigio della card vuota
   color: var(--cherry);
+  text-align: center;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 
@@ -68,6 +74,7 @@ $cv-front-delay: 35ms;
   }
 
   &:focus-visible {
+    border-radius: $cv-radius;
     outline: 2px solid var(--cherry);     // contrasto ≥ 3:1 sul fondo bianco
     outline-offset: 4px;
 
@@ -78,22 +85,31 @@ $cv-front-delay: 35ms;
 
   // ---------- Titolo ----------
   &__heading {
-    @include project-card-title;
-    position: relative;
+    position: absolute;
+    inset: 0 0 auto;
     z-index: 2;
-    margin-inline: $project-card-inset;
+    display: grid;
+    place-items: center;
+    height: 22.17%;
+    font-family: $font-display;
+    font-size: clamp(15px, 5.1cqw, 22px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
 
   &__swap {
     display: grid;
+    place-items: center;
     overflow: hidden;
+    line-height: 1.32;
 
     > span {
       grid-area: 1 / 1;
       white-space: nowrap;
       transition:
-        transform $cv-text-duration $ease-out,
-        opacity $cv-text-fade $ease-out;
+        transform $cv-text-duration $cv-ease,
+        opacity $cv-text-fade $cv-ease;
     }
   }
 
@@ -103,38 +119,33 @@ $cv-front-delay: 35ms;
   }
 
   // ---------- Fogli ----------
-  &__stack {
-    position: relative;
-    flex: 1;
-    margin-inline-start: $project-card-inset;
-  }
-
   &__sheet {
     position: absolute;
     display: block;
     width: 100%;
     height: 145%;
-    border-radius: 14px 14px 0 0;
+    border-radius: 3.5cqw 3.5cqw 0 0;
     text-align: left;
     pointer-events: none;
-    transition: transform $cv-sheet-duration $ease-out;
+    transition: transform $cv-sheet-duration $cv-ease;
 
     &--back {
-      top: 0;
-      left: 0;
+      left: $cv-radius;
+      top: 22.17%;
       background-color: var(--cherry);
+      transform: translateX(calc(#{$cv-back-inset} - #{$cv-radius}));
     }
 
     &--middle {
-      left: var(--cv-sheet-step-x);
-      top: var(--cv-sheet-step-y);
+      left: 21.54%;
+      top: 29.72%;
       background-color: var(--iris);
     }
 
     &--front {
-      left: calc(2 * var(--cv-sheet-step-x));
-      top: calc(2 * var(--cv-sheet-step-y));
-      padding: clamp(16px, 7cqw, 28px) clamp(12px, 5cqw, 24px);
+      left: 35.52%;
+      top: 37.26%;
+      padding: 12.45cqw 8.73cqw 6cqw;
       background-color: var(--porcelain);
     }
   }
