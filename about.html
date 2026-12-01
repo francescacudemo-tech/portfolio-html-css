@@ -4,6 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101017" media="(prefers-color-scheme: dark)">
+  <style>
+    html { background-color: #ffffff; }
+    .about-portrait-pending .about-portrait { visibility: hidden; }
+    @media (prefers-color-scheme: dark) {
+      html { background-color: #101017; }
+    }
+  </style>
+  <script>
+    if (typeof HTMLImageElement.prototype.decode === 'function') {
+      document.documentElement.classList.add('about-portrait-pending');
+    }
+  </script>
   <title>About · Francesca Cudemo</title>
   <meta name="description" content="Francesca Cudemo, Junior UX/UI Designer.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -11,6 +25,8 @@
   <script>if (window.HTMLDialogElement && 'showModal' in HTMLDialogElement.prototype) document.documentElement.classList.add('has-mini-bento');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9G78HEY.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Syne:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="css/main.css?v=111" rel="stylesheet">
   <link href="css/mini-bento.css?v=15" rel="stylesheet">
@@ -30,7 +46,13 @@
         <h1 id="about-observation">Ho un'opinione anche sulle lattine.</h1>
         <p>Durante le passeggiate osservo i colori delle case, i giardini e gli oggetti sui davanzali. Al supermercato mi soffermo sui packaging e a volte conservo una lattina solo per la grafica. Apprezzo l'eleganza di Apple quanto la fantasia delle mascotte giapponesi.</p>
       </div>
-      <img class="about-story__photo" src="assets/img/about/ritratto.png?v=2" width="810" height="1080" alt="Ritratto di Francesca Cudemo" decoding="async">
+      <img id="about-portrait" class="about-story__photo about-portrait" src="assets/img/about/ritratto.webp" width="810" height="1080" alt="Ritratto di Francesca Cudemo" fetchpriority="high">
+      <script>
+        if (document.documentElement.classList.contains('about-portrait-pending')) {
+          const showPortrait = () => document.documentElement.classList.remove('about-portrait-pending');
+          document.getElementById('about-portrait').decode().then(showPortrait, showPortrait);
+        }
+      </script>
       <figure class="about-gallery">
         <ul class="about-gallery__photos">
           <li><img class="about-gallery__house" src="assets/img/about/casa.jpg?v=2" width="360" height="600" alt="Facciata gialla e rosso mattone con finestre e balconi" loading="lazy" decoding="async"></li>
