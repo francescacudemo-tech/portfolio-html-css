@@ -22,10 +22,10 @@
 $meditactive-pair-stack: 599px;
 
 .case-study--meditactive {
-  // <picture> per le varianti chiara/scura: l'immagine resta l'elemento
-  // impaginato, con gli stessi stili delle altre immagini
+  // <picture> per le varianti chiara/scura: un solo blocco impaginato
+  // (con display: contents il <source> finirebbe nella griglia)
   .cs-media > picture {
-    display: contents;
+    display: block;
 
     > img {
       display: block;
@@ -49,7 +49,7 @@ $meditactive-pair-stack: 599px;
       margin: 0;
 
       > img,
-      > picture > img {
+      > picture {
         align-self: center;
       }
 
@@ -72,6 +72,12 @@ $meditactive-pair-stack: 599px;
         }
       }
     }
+  }
+
+  // Tavola di costruzione: fondo bianco sotto i bordi trasparenti, in
+  // entrambi i temi, con l'angolo da 18px delle altre immagini
+  .cs-figure-pair > .cs-media:first-child > img {
+    background-color: #ffffff;
   }
 
   // ---------- Sistema visivo ----------
