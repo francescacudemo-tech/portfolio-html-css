@@ -52,3 +52,11 @@
   font: 400 0.875rem / 1.4 $font-sans;
   text-align: center;
 }
+
+@mixin project-card-title {
+  font-family: $font-display;
+  font-size: max(14px, min(5.2cqw, 10cqh));
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}

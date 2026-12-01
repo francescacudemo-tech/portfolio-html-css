@@ -73,6 +73,9 @@ $bento-row: 17rem;        // altezza riga su desktop: card quasi quadrate
 $bp-home: 810px;          // sotto questa larghezza le colonne si impilano
 $home-gap: 24px;          // margine esterno e spazio tra colonne e card
 $home-radius: 18px;       // angolo delle card
+$project-card-inset: 20px;
+$project-card-radius: 20px;
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 $home-bg: #ffffff;        // sfondo pagina
 $home-card: #f2f2f2;      // grigio neutro delle card
 $d-home-bg: #0e0d14;      // tema scuro: sfondo pagina

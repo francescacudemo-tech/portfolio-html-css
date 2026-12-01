@@ -15,11 +15,11 @@
 // Movimento ridotto: stessi stati, senza transizioni.
 // ============================================================
 @use 'variables' as *;
+@use 'mixins' as *;
 
 $offset-ease: cubic-bezier(0.22, 1, 0.36, 1);
 $offset-duration: 650ms;
 $offset-title-delay: 90ms;
-$offset-radius: 20px;            // angolo esterno delle card (invariato)
 $offset-corner: 14px;            // angolo in alto a sinistra della cover all'hover
 
 @mixin offset-open {
@@ -30,7 +30,7 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
 
   .offset__art {
     border-top-left-radius: $offset-corner;
-    transform: translate($offset-radius, 19%);
+    transform: translate($project-card-inset, 19%);
   }
 
   .offset__title {
@@ -42,7 +42,7 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
 
 .offset {
   position: relative;
-  border-radius: $offset-radius;
+  border-radius: $project-card-radius;
   background-color: transparent;
 
   // Sotto 810px le card si impilano: proporzione compatta (335 × 200)
@@ -112,7 +112,7 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
   // ---------- Titolo ----------
   &__title {
     position: absolute;
-    left: $offset-radius;            // stesso asse della cover aperta
+    left: $project-card-inset;       // stesso asse della cover aperta
     right: 5%;
     top: 0;
     display: flex;
@@ -120,11 +120,7 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
     height: 19%;                     // la fascia scoperta dalla cover
     margin: 0;
     color: var(--matcha);
-    font-family: $font-display;
-    font-size: max(14px, min(5.2cqw, 10cqh));
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    @include project-card-title;
     white-space: nowrap;
     opacity: 0;
     transform: translateY(-35%);     // scende dall'alto

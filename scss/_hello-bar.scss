@@ -5,7 +5,7 @@ $hello-duration: 500ms;
 $hello-ease: cubic-bezier(0.22, 1, 0.36, 1);
 $hello-fade: 280ms;
 $hello-hit: 44px;
-$hello-icon-gap: 6px;
+$hello-icon-gap: $space-2;
 $hello-return: 120ms;
 
 @mixin hello-open {
@@ -64,13 +64,13 @@ $hello-return: 120ms;
   }
 
   &__reveal {
-    gap: 24px;
+    gap: $space-4;
     padding-inline: 12px;
     pointer-events: none;
 
-    @container (max-width: 410px) {
+    @container (max-width: 320px) {
       flex-direction: column;
-      gap: 2px;
+      gap: $space-1;
       text-align: center;
     }
   }
@@ -109,8 +109,8 @@ $hello-return: 120ms;
       opacity: 0;
       transform: translateY(10px) scale(0.8);
 
-      &:first-child { transform: translateX($hello-hit + $hello-icon-gap) scale(0.8); }
-      &:last-child { transform: translateX(-($hello-hit + $hello-icon-gap)) scale(0.8); }
+      &:first-child { transform: translateX(calc($hello-hit + $hello-icon-gap)) scale(0.8); }
+      &:last-child { transform: translateX(calc(-1 * ($hello-hit + $hello-icon-gap))) scale(0.8); }
     }
   }
 

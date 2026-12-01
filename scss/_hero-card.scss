@@ -2,9 +2,7 @@
 // Hero (colonna 1, in alto): presentazione editoriale, statica
 // (riferimento: hero-janelle-senza-italia.html)
 //
-// Ruolo in alto (10%), nome al 32% dell'altezza, descrizione sotto.
-// Margini e corpi in proporzione alla card: % per le posizioni,
-// cqw (larghezza della card) per i testi. Ampio spazio vuoto in basso.
+// Ruolo in alto, nome e descrizione centrati verticalmente.
 // ============================================================
 @use 'variables' as *;
 
@@ -34,7 +32,8 @@
   // Nome + descrizione
   &__intro {
     position: absolute;
-    top: 32%;
+    top: 50%;
+    transform: translateY(-50%);
     left: 9.4%;
     right: 9.4%;
   }
@@ -58,24 +57,4 @@
     letter-spacing: -0.01em;
   }
 
-  &__hint {
-    position: absolute;
-    inset-inline: 9.4%;
-    bottom: 0;
-    margin: 0;
-    color: inherit;
-    font-family: $font-display;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: 0;
-
-    @media (min-width: 480px) {
-      bottom: 10%;
-    }
-
-    @media (min-width: $bp-home) {
-      font-size: 20px;
-    }
-  }
 }

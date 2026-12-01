@@ -61,6 +61,32 @@ a:hover .arrow-icon,
   transform: rotate(45deg);
 }
 
+.cta--invert {
+  background-color: var(--cta-background, var(--cherry));
+  color: var(--cta-foreground, var(--matcha));
+  transition:
+    background-color 350ms $ease-out,
+    color 350ms $ease-out,
+    transform 120ms $ease-out;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--cta-foreground, var(--matcha));
+      color: var(--cta-background, var(--cherry));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 // ---------- Tag ----------
 .tag {
   @include pill;
