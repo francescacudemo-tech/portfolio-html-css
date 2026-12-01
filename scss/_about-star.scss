@@ -19,8 +19,7 @@
 // il ritaglio arrotondato lo fanno border-radius e overflow della card.
 // Card molto larghe (576–809px): la stellina si ferma al 52% dell'altezza,
 // centrata e appoggiata al fondo.
-// Touch: stato di default. Al tap parte la stessa apertura del desktop
-// e la pagina About si apre dopo 320ms (assets/js/home-tap.js).
+// Touch: il link è già visibile nello spazio tra titolo e stellina.
 // Movimento ridotto: stessi stati, senza transizioni.
 // ============================================================
 @use 'variables' as *;
@@ -41,6 +40,22 @@ $star-duration: 650ms;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
     transition-delay: 100ms;
+  }
+
+  .about-star__link {
+    pointer-events: auto;
+  }
+}
+
+@mixin star-touch {
+  .about-star__cta {
+    top: 39%;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    transition: none;
+  }
+
+  .about-star__link {
     pointer-events: auto;
   }
 }
@@ -49,26 +64,13 @@ $star-duration: 650ms;
   --u: min(100cqw / 357, 100cqh / 481);
   display: block;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
   container-type: size;            // cqw e cqh riferiti alla card
   background-color: var(--iris);      // sostituisce il grigio della card vuota
   color: var(--cherry);
-  text-decoration: none;
+  cursor: default;
   -webkit-tap-highlight-color: transparent;
-
-  &:hover {
-    color: var(--cherry);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--cherry);
-    outline-offset: 5px;
-
-    @media (prefers-color-scheme: dark) {
-      outline-color: var(--iris);       // su fondo scuro serve un colore chiaro
-    }
-  }
 
   // ---------- Titolo ----------
   &__heading {
@@ -148,30 +150,41 @@ $star-duration: 650ms;
     transition:
       opacity 300ms ease,
       transform 550ms $ease-out;
+  }
 
-    .cta--invert {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: calc(49 * var(--u));
-      padding: calc(7 * var(--u));
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(49 * var(--u));
+    padding: calc(7 * var(--u));
+    border-radius: 999px;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--cherry);
+      outline-offset: 4px;
       border-radius: 999px;
     }
   }
 
   // ---------- Apertura ----------
+  @media (hover: none), (any-pointer: coarse) {
+    @include star-touch;
+  }
+
+  :root.touch-input & {
+    @include star-touch;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     :root:not(.touch-input) &:hover {
       @include star-open;
     }
   }
 
-  // Tap con il dito (home-tap.js)
-  &.is-tapped {
-    @include star-open;
-  }
-
-  &:focus-visible {
+  &:focus-within {
     @include star-open;
   }
 

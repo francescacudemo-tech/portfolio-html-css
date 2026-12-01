@@ -1,10 +1,9 @@
 // Homepage: microinterazione al tap sulle card che aprono una pagina
-// (progetti, About, Curriculum).
+// (progetti e Curriculum).
 // Vale solo quando l'ultimo input è un dito: mouse, trackpad e tastiera
 // restano come sono (hover e focus nei CSS).
 //  - Progetti: la card riceve .is-tapped, la cover scivola e il titolo
 //    compare; il progetto si apre dopo 450ms, con il titolo già visibile.
-//  - About: stessa logica, la pagina si apre dopo 320ms.
 //  Un solo tap, nessun doppio tocco.
 //  - Curriculum: il PDF si apre subito in una nuova scheda (ritardarlo
 //    farebbe bloccare l'apertura dal browser); l'animazione parte
@@ -13,7 +12,6 @@
 // Tornando indietro (cache del browser) le card ripartono da riposo.
 {
   const PROJECT_DELAY = 450;   // titolo: +90ms di ritardo, 400ms di dissolvenza
-  const ABOUT_DELAY = 320;
   const CV_RESET = 900;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
@@ -37,7 +35,7 @@
     document.querySelectorAll('.is-tapped').forEach((card) => card.classList.remove('is-tapped'));
   }
 
-  document.querySelectorAll('.offset__link, .about-star, .cv-cover').forEach((link) => {
+  document.querySelectorAll('.offset__link, .cv-cover').forEach((link) => {
     const card = link.closest('.offset') || link;
 
     link.addEventListener('click', (event) => {
@@ -55,8 +53,7 @@
       event.preventDefault();
       if (card.classList.contains('is-tapped')) return;   // tap ripetuto
       card.classList.add('is-tapped');
-      const delay = card.classList.contains('offset') ? PROJECT_DELAY : ABOUT_DELAY;
-      timers.push(setTimeout(() => window.location.assign(link.href), delay));
+      timers.push(setTimeout(() => window.location.assign(link.href), PROJECT_DELAY));
     });
   });
 

@@ -2050,25 +2050,13 @@ textarea.form-control {
   --u: min(100cqw / 357, 100cqh / 481);
   display: block;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
   container-type: size;
   background-color: var(--iris);
   color: var(--cherry);
-  text-decoration: none;
+  cursor: default;
   -webkit-tap-highlight-color: transparent;
-}
-.about-star:hover {
-  color: var(--cherry);
-}
-.about-star:focus-visible {
-  outline: 2px solid var(--cherry);
-  outline-offset: 5px;
-}
-@media (prefers-color-scheme: dark) {
-  .about-star:focus-visible {
-    outline-color: var(--iris);
-  }
 }
 .about-star__heading {
   position: absolute;
@@ -2134,13 +2122,40 @@ textarea.form-control {
   pointer-events: none;
   transition: opacity 300ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.about-star__cta .cta--invert {
+.about-star__link {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: calc(49 * var(--u));
   padding: calc(7 * var(--u));
   border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.about-star__link:focus-visible {
+  outline: 2px solid var(--cherry);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+@media (hover: none), (any-pointer: coarse) {
+  .about-star .about-star__cta {
+    top: 39%;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    transition: none;
+  }
+  .about-star .about-star__link {
+    pointer-events: auto;
+  }
+}
+:root.touch-input .about-star .about-star__cta {
+  top: 39%;
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  transition: none;
+}
+:root.touch-input .about-star .about-star__link {
+  pointer-events: auto;
 }
 @media (hover: hover) and (pointer: fine) {
   :root:not(.touch-input) .about-star:hover .about-star__heading {
@@ -2154,33 +2169,24 @@ textarea.form-control {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
     transition-delay: 100ms;
+  }
+  :root:not(.touch-input) .about-star:hover .about-star__link {
     pointer-events: auto;
   }
 }
-.about-star.is-tapped .about-star__heading {
+.about-star:focus-within .about-star__heading {
   opacity: 0;
   transform: translateY(-15%);
 }
-.about-star.is-tapped .about-star__art {
+.about-star:focus-within .about-star__art {
   transform: translateY(135%);
 }
-.about-star.is-tapped .about-star__cta {
+.about-star:focus-within .about-star__cta {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
   transition-delay: 100ms;
-  pointer-events: auto;
 }
-.about-star:focus-visible .about-star__heading {
-  opacity: 0;
-  transform: translateY(-15%);
-}
-.about-star:focus-visible .about-star__art {
-  transform: translateY(135%);
-}
-.about-star:focus-visible .about-star__cta {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-  transition-delay: 100ms;
+.about-star:focus-within .about-star__link {
   pointer-events: auto;
 }
 @media (prefers-reduced-motion: reduce) {
