@@ -116,6 +116,9 @@ html:has(.mini-bento__dialog[open]) {
   width: min(100%, 520px);
   margin: 0 auto;
 }
+.mini-bento__shell:focus {
+  outline: none;
+}
 .mini-bento__panel {
   --menu-band: 48px;
   position: relative;
@@ -126,7 +129,7 @@ html:has(.mini-bento__dialog[open]) {
   grid-template-rows: 44px auto var(--menu-band) var(--menu-band);
   gap: 8px;
   width: 100%;
-  padding: 16px;
+  padding: 48px 16px 16px;
   border-radius: 28px;
 }
 @media (max-width: 420px) {

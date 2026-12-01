@@ -137,6 +137,8 @@ html:has(.mini-bento__dialog[open]) {
     gap: 10px;
     width: min(100%, 520px);
     margin: 0 auto;
+
+    &:focus { outline: none; }
   }
 
   &__panel {
@@ -149,7 +151,8 @@ html:has(.mini-bento__dialog[open]) {
     grid-template-rows: 44px auto var(--menu-band) var(--menu-band);
     gap: 8px;
     width: 100%;
-    padding: 16px;
+    // La Home inizia 4px sotto il bordo inferiore della pillola chiusa.
+    padding: 48px 16px 16px;
     border-radius: 28px;
 
     @media (max-width: 420px) {

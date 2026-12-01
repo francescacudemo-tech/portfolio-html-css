@@ -18,10 +18,10 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     <button class="mini-bento__trigger" type="button" aria-label="Apri la navigazione"
       aria-haspopup="dialog" aria-expanded="false" aria-controls="mini-bento-dialog">${icon(hamburger)}</button>
     <dialog id="mini-bento-dialog" class="mini-bento__dialog" aria-label="Navigazione del portfolio">
-      <div class="mini-bento__shell">
+      <div class="mini-bento__shell" tabindex="-1" autofocus>
         <nav class="mini-bento__panel" aria-label="Portfolio">
           <div class="mini-bento__surface" aria-hidden="true"></div>
-          <a class="mini-bento__home" href="${home}" aria-label="Home" autofocus>${icon(house)}</a>
+          <a class="mini-bento__home" href="${home}" aria-label="Home">${icon(house)}</a>
           <section class="mini-bento__projects" aria-labelledby="mini-bento-projects">
             <h2 id="mini-bento-projects">Progetti</h2>
             <ul>
@@ -161,13 +161,13 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     return animations;
   }
 
-  trigger.addEventListener('click', () => {
+  trigger.addEventListener('click', event => {
     dialog.showModal();
     dialog.scrollTop = 0;
     trigger.setAttribute('aria-expanded', 'true');
     setPupilShift();
     if (!reduceMotion.matches && typeof shell.animate === 'function') animations = spreadStack();
-    homeLink.focus({ preventScroll: true });
+    if (event.detail === 0) homeLink.focus({ preventScroll: true });
   });
 
   async function closeMenu() {
@@ -206,18 +206,30 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
   });
 
   let pressedOutside = false;
+  let pressedOnClosedTrigger = false;
   const outsideMenu = target => !panel.contains(target) && !closeButton.contains(target);
   dialog.addEventListener('pointerdown', event => {
     pressedOutside = outsideMenu(event.target);
+    const { left, right, top, bottom } = trigger.getBoundingClientRect();
+    pressedOnClosedTrigger = dialog.scrollTop === 0
+      && event.clientX >= left && event.clientX <= right
+      && event.clientY >= top && event.clientY <= bottom;
   });
   dialog.addEventListener('pointerup', event => {
     pressedOutside = pressedOutside && outsideMenu(event.target);
   });
   dialog.addEventListener('pointercancel', () => {
     pressedOutside = false;
+    pressedOnClosedTrigger = false;
   });
   dialog.addEventListener('click', event => {
+    // Il browser può indirizzare il tap a un link vicino mentre le card si aprono.
+    if (pressedOnClosedTrigger && event.detail > 0) {
+      event.preventDefault();
+      shell.focus({ preventScroll: true });
+    }
     if (pressedOutside && outsideMenu(event.target)) closeMenu();
     pressedOutside = false;
+    pressedOnClosedTrigger = false;
   });
 }
