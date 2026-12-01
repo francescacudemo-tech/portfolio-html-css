@@ -94,13 +94,13 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     .find(link => link.dataset.page === menu.dataset.currentPage);
   currentPage?.setAttribute('aria-current', 'page');
 
-  // Curious Eyes: spostamento delle pupille di circa 3,5px sullo schermo,
-  // in alto e verso il testo. La stellina è specchiata (scaleX(-1)),
+  // Curious Eyes: spostamento delle pupille di circa 2,2px sullo schermo
+  // (circa 1,8px in alto), verso il testo. La stellina è specchiata (scaleX(-1)),
   // quindi nell'SVG lo spostamento verso sinistra è una x positiva.
   function setPupilShift() {
     const scale = Math.abs(star.getScreenCTM()?.d || 0);
     if (!scale) return;
-    const units = 3.5 / scale;
+    const units = 2.2 / scale;
     panel.style.setProperty('--pupil-x', `${(units * .6).toFixed(2)}px`);
     panel.style.setProperty('--pupil-y', `${(-units * .8).toFixed(2)}px`);
   }

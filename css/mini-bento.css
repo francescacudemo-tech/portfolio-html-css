@@ -267,7 +267,7 @@ html:has(.mini-bento__dialog[open]) {
     color: var(--cherry);
   }
   .mini-bento__about:hover .mini-bento__pupil {
-    translate: var(--pupil-x, 6px) var(--pupil-y, -6px);
+    translate: var(--pupil-x, 4px) var(--pupil-y, -5px);
   }
   .mini-bento__contacts a:hover {
     background-color: var(--matcha);
@@ -275,7 +275,7 @@ html:has(.mini-bento__dialog[open]) {
   }
 }
 .mini-bento__about:focus-visible .mini-bento__pupil {
-  translate: var(--pupil-x, 6px) var(--pupil-y, -6px);
+  translate: var(--pupil-x, 4px) var(--pupil-y, -5px);
 }
 @media (prefers-reduced-motion: no-preference) {
   .mini-bento :is(button, .mini-bento__panel a):active {
