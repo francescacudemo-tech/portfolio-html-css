@@ -2,7 +2,7 @@ const portfolio = new URL('../../', import.meta.url);
 const home = new URL('index.html', portfolio);
 const guide = new URL('case-studies/buddhify-guide.html', portfolio);
 const about = new URL('about.html', portfolio);
-const curriculum = new URL('cv.html', portfolio);
+const curriculum = new URL('assets/docs/Francesca-Cudemo-CV.pdf', portfolio);
 
 const hamburger = '<path d="M3 6h18M3 12h18M3 18h18"/>';
 const house = '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>';
@@ -66,7 +66,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
               </svg>
             </a>
           </div>
-          <a class="mini-bento__cv" href="${curriculum}"><span>Curriculum</span></a>
+          <a class="mini-bento__cv" href="${curriculum}" target="_blank" rel="noopener noreferrer" aria-label="Curriculum (PDF, si apre in una nuova scheda)"><span>Curriculum</span></a>
         </nav>
         <button class="mini-bento__close" type="button" aria-label="Chiudi la navigazione">${icon(cross)}</button>
       </div>
