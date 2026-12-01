@@ -2685,13 +2685,13 @@ body.case-study .skip-link {
 .cs-panel {
   display: flex;
   justify-content: center;
-  padding: clamp(10px, 1.8vw, 20px);
+  padding: 32px 16px;
   border-radius: 18px;
-  background: var(--cs-surface);
+  background: var(--porcelain);
 }
 .cs-panel video {
   display: block;
-  width: min(300px, 100%);
+  width: min(260px, 100%);
   height: auto;
   border-radius: 28px;
   background: #ffffff;
@@ -2854,32 +2854,6 @@ body.case-study--buddhify-guide .cs-media__zoom img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.cs-screen-gallery {
-  --gallery-gap: clamp(16px, 2vw, 24px);
-  --gallery-columns: 4;
-}
-.cs-screen-gallery__items {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: center;
-  gap: var(--gallery-gap);
-}
-.cs-screen-gallery__items > img {
-  display: block;
-  width: calc((100% + var(--gallery-gap)) / var(--gallery-columns) - var(--gallery-gap));
-  height: auto;
-}
-@media (max-width: 575px) {
-  .cs-screen-gallery--stitch, .cs-screen-gallery--figma {
-    --gallery-columns: 2;
-  }
-  .cs-screen-gallery__items {
-    width: min(100%, 23.5rem);
-    margin-inline: auto;
-  }
 }
 
 .cs-button--prototype {
