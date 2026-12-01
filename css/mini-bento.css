@@ -7,10 +7,12 @@ html:has(.mini-bento__dialog[open]) {
   --menu-neutral: #ffffff;
   --menu-stack: cubic-bezier(.2, .8, .3, 1.045);
   --menu-backdrop: color-mix(in srgb, #0e0d14 10%, transparent);
+  --menu-top: 24px;
+  --menu-hover: var(--dusty-rose);
   position: sticky;
   z-index: 100;
   top: 0;
-  min-height: 60px;
+  min-height: 68px;
   background: var(--cs-bg, var(--surface));
   color: var(--cherry);
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -23,6 +25,7 @@ html:has(.mini-bento__dialog[open]) {
 @media (prefers-color-scheme: dark) {
   .mini-bento {
     --menu-surface: var(--dusty-rose);
+    --menu-hover: var(--porcelain);
   }
 }
 .mini-bento button {
@@ -62,7 +65,7 @@ html:has(.mini-bento__dialog[open]) {
 .mini-bento__trigger {
   position: fixed;
   z-index: 100;
-  top: 8px;
+  top: var(--menu-top);
   left: 50%;
   width: 72px;
   transform: translateX(-50%);
@@ -78,7 +81,7 @@ html:has(.mini-bento__dialog[open]) {
   height: 100%;
   max-height: none;
   margin: 0;
-  padding: 0 clamp(10px, 3vw, 24px) 16px;
+  padding: var(--menu-top) clamp(10px, 3vw, 24px) 16px;
   border: 0;
   overflow: auto;
   background: var(--menu-backdrop);
@@ -235,7 +238,9 @@ html:has(.mini-bento__dialog[open]) {
   display: grid;
   place-items: center;
   min-height: 44px;
+  padding: 5px;
   border-radius: 50%;
+  background-clip: content-box;
 }
 @media (min-width: 421px) {
   .mini-bento__contacts {
@@ -254,16 +259,23 @@ html:has(.mini-bento__dialog[open]) {
   font-size: 16px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .mini-bento button:hover, .mini-bento__home:hover, .mini-bento__projects a:hover, .mini-bento__cv:hover {
+  .mini-bento button:hover, .mini-bento__home:hover {
+    background-color: var(--menu-hover);
+  }
+  .mini-bento__projects a:hover, .mini-bento__cv:hover {
     background-color: var(--dusty-rose);
+    color: var(--cherry);
   }
   .mini-bento__about:hover .mini-bento__pupil {
-    translate: 0 -8px;
+    translate: var(--pupil-x, 6px) var(--pupil-y, -6px);
   }
   .mini-bento__contacts a:hover {
     background-color: var(--matcha);
     color: var(--cherry);
   }
+}
+.mini-bento__about:focus-visible .mini-bento__pupil {
+  translate: var(--pupil-x, 6px) var(--pupil-y, -6px);
 }
 @media (prefers-reduced-motion: no-preference) {
   .mini-bento :is(button, .mini-bento__panel a):active {

@@ -643,8 +643,8 @@ a:hover .arrow-icon,
 }
 @media (hover: hover) and (pointer: fine) {
   .cta--invert:hover {
-    background-color: var(--cta-foreground, var(--matcha));
-    color: var(--cta-background, var(--cherry));
+    background-color: var(--cta-hover-background, var(--cta-foreground, var(--matcha)));
+    color: var(--cta-hover-foreground, var(--cta-background, var(--cherry)));
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -2312,7 +2312,7 @@ body.case-study .skip-link {
 .cs-hero {
   width: min(760px, 100% - 2 * clamp(20px, 6vw, 64px));
   margin-inline: auto;
-  padding-top: calc(clamp(80px, 8.4vw, 120px) - 60px);
+  padding-top: calc(clamp(80px, 8.4vw, 120px) - 68px);
 }
 
 .cs-eyebrow {
@@ -2856,6 +2856,36 @@ body.case-study--buddhify-guide .cs-media__zoom img {
   height: auto;
 }
 
+.cs-screen-gallery {
+  --gallery-gap: 8px;
+  --gallery-columns: 2;
+}
+.cs-screen-gallery__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--gallery-gap);
+}
+.cs-screen-gallery__items > img {
+  display: block;
+  width: calc((100% + var(--gallery-gap)) / var(--gallery-columns) - var(--gallery-gap));
+  height: auto;
+}
+@media (min-width: 576px) {
+  .cs-screen-gallery--stitch {
+    --gallery-columns: 3;
+  }
+}
+@media (min-width: 768px) {
+  .cs-screen-gallery--stitch {
+    --gallery-columns: 5;
+  }
+  .cs-screen-gallery--figma {
+    --gallery-columns: 4;
+  }
+}
+
 .cs-button--prototype {
   --cs-default-offset: 0%;
   --cs-hover-offset: -100%;
@@ -3112,7 +3142,7 @@ body.case-study--buddhify-guide .cs-media__zoom img {
 @media (min-width: 768px) {
   .about-stories {
     --about-section-gap: clamp(6rem, 9vw, 7.5rem);
-    padding-block-start: calc(clamp(5rem, 9vw, 7.5rem) - 60px);
+    padding-block-start: calc(clamp(5rem, 9vw, 7.5rem) - 68px);
   }
 }
 .about-stories h1,
@@ -3257,19 +3287,12 @@ body.case-study--buddhify-guide .cs-media__zoom img {
   margin-block-start: clamp(2rem, 3vw, 2.5rem);
   padding: 0.5rem 1.5rem;
   border-radius: 18px;
-  background: var(--cherry);
-  color: #ffffff;
+  --cta-background: var(--cherry);
+  --cta-foreground: #ffffff;
+  --cta-hover-background: var(--matcha);
+  --cta-hover-foreground: var(--cherry);
   font-size: 1rem;
   text-decoration: none;
-}
-.about-next__contact::before {
-  background: linear-gradient(115deg, transparent 20%, color-mix(in srgb, var(--dusty-rose) 22%, transparent) 50%, transparent 80%);
-  transform: translateX(-100%);
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .about-next__contact:hover::before {
-    animation: about-shine 680ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
 }
 .about-next__contact:focus-visible {
   border-radius: 18px;
@@ -3342,32 +3365,4 @@ body.case-study--buddhify-guide .cs-media__zoom img {
 .about-footer {
   --cs-muted: var(--muted);
   padding-block-start: 0;
-}
-
-.about-next__contact {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.about-next__contact::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  content: "";
-}
-@media (prefers-reduced-motion: no-preference) {
-  .about-next__contact {
-    transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .about-next__contact:active {
-    transform: scale(0.98);
-  }
-}
-
-@keyframes about-shine {
-  to {
-    transform: translateX(100%);
-  }
 }

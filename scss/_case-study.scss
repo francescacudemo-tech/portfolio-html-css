@@ -724,6 +724,38 @@ body.case-study--buddhify-guide {
   }
 }
 
+// Gallerie di schermate (Buddhify Guide): colonne uguali, gap stretto,
+// schermate allineate in alto con le proporzioni originali.
+// Stitch: 5 colonne da 768px, 3 tra 576 e 767px, 2 su mobile.
+// Figma: 4 colonne da 768px, 2 sotto (per non comprimere le schermate).
+.cs-screen-gallery {
+  --gallery-gap: 8px;
+  --gallery-columns: 2;
+
+  &__items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;          // l'ultima riga incompleta resta centrata
+    gap: var(--gallery-gap);
+
+    > img {
+      display: block;
+      width: calc((100% + var(--gallery-gap)) / var(--gallery-columns) - var(--gallery-gap));
+      height: auto;
+    }
+  }
+
+  @media (min-width: $bp-sm) {
+    &--stitch { --gallery-columns: 3; }
+  }
+
+  @media (min-width: $bp-md) {
+    &--stitch { --gallery-columns: 5; }
+    &--figma { --gallery-columns: 4; }
+  }
+}
+
 .cs-button--prototype {
   --cs-default-offset: 0%;
   --cs-hover-offset: -100%;

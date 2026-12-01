@@ -9,6 +9,8 @@ html:has(.mini-bento__dialog[open]) {
   --menu-neutral: #{$home-bg};
   --menu-stack: cubic-bezier(.2, .8, .3, 1.045);
   --menu-backdrop: color-mix(in srgb, #{$d-home-bg} 10%, transparent);
+  --menu-top: 24px;                   // hamburger e menu aperto alla stessa distanza
+  --menu-hover: var(--dusty-rose);
   position: sticky;
   z-index: 100;
   top: 0;
@@ -26,6 +28,8 @@ html:has(.mini-bento__dialog[open]) {
 
   @media (prefers-color-scheme: dark) {
     --menu-surface: var(--dusty-rose);
+    // Su fondo dusty rose l'hover dusty rose non si vedrebbe
+    --menu-hover: var(--porcelain);
   }
 
   button {
@@ -74,7 +78,7 @@ html:has(.mini-bento__dialog[open]) {
   &__trigger {
     position: fixed;
     z-index: 100;
-    top: 8px;
+    top: var(--menu-top);
     left: 50%;
     width: 72px;
     transform: translateX(-50%);
@@ -92,7 +96,7 @@ html:has(.mini-bento__dialog[open]) {
     height: 100%;
     max-height: none;
     margin: 0;
-    padding: 0 clamp(10px, 3vw, 24px) 16px;
+    padding: var(--menu-top) clamp(10px, 3vw, 24px) 16px;
     border: 0;
     overflow: auto;
     background: var(--menu-backdrop);
@@ -254,11 +258,14 @@ html:has(.mini-bento__dialog[open]) {
     color: var(--matcha);
     border-radius: 12px;
 
+    // Cerchio visibile da 34px dentro un'area cliccabile di 44 × 44px
     a {
       display: grid;
       place-items: center;
       min-height: 44px;
+      padding: 5px;
       border-radius: 50%;
+      background-clip: content-box;
     }
 
     @media (min-width: 421px) {
@@ -281,20 +288,29 @@ html:has(.mini-bento__dialog[open]) {
 
   @media (hover: hover) and (pointer: fine) {
     & button:hover,
-    &__home:hover,
+    &__home:hover {
+      background-color: var(--menu-hover);
+    }
+
     &__projects a:hover,
     &__cv:hover {
       background-color: var(--dusty-rose);
+      color: var(--cherry);
     }
 
+    // Curious Eyes: solo le pupille guardano verso «Sbircia nel mio mondo»
     &__about:hover .mini-bento__pupil {
-      translate: 0 -8px;
+      translate: var(--pupil-x, 6px) var(--pupil-y, -6px);
     }
 
     &__contacts a:hover {
       background-color: var(--matcha);
       color: var(--cherry);
     }
+  }
+
+  &__about:focus-visible .mini-bento__pupil {
+    translate: var(--pupil-x, 6px) var(--pupil-y, -6px);
   }
 
   @media (prefers-reduced-motion: no-preference) {

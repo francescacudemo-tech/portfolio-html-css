@@ -1,8 +1,6 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-$about-ease: cubic-bezier(0.22, 1, 0.36, 1);
-
 .about-page {
   --surface: #{$c-surface};
   --muted: #{$c-muted};
@@ -43,7 +41,7 @@ $about-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   @media (min-width: $bp-md) {
     --about-section-gap: clamp(#{$space-7}, 9vw, 7.5rem);
-    padding-block-start: calc(clamp(5rem, 9vw, 7.5rem) - 60px);
+    padding-block-start: calc(clamp(5rem, 9vw, 7.5rem) - #{$mini-bento-bar-height});
   }
 
   h1,
@@ -206,21 +204,13 @@ $about-ease: cubic-bezier(0.22, 1, 0.36, 1);
     margin-block-start: clamp(2rem, 3vw, 2.5rem);
     padding: $space-2 $space-4;
     border-radius: $radius-m;
-    background: var(--cherry);
-    color: $c-surface;
+    // Colori per .cta--invert: cherry/bianco, all'hover matcha/cherry
+    --cta-background: var(--cherry);
+    --cta-foreground: #ffffff;
+    --cta-hover-background: var(--matcha);
+    --cta-hover-foreground: var(--cherry);
     font-size: 1rem;
     text-decoration: none;
-
-    &::before {
-      background: linear-gradient(115deg, transparent 20%, color-mix(in srgb, var(--dusty-rose) 22%, transparent) 50%, transparent 80%);
-      transform: translateX(-100%);
-    }
-
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      &:hover::before {
-        animation: about-shine 680ms $about-ease;
-      }
-    }
 
     &:focus-visible {
       border-radius: $radius-m;
@@ -303,29 +293,4 @@ $about-ease: cubic-bezier(0.22, 1, 0.36, 1);
   padding-block-start: 0;
 }
 
-.about-next__contact {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
 
-  &::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    content: '';
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition: transform 120ms $about-ease;
-
-    &:active {
-      transform: scale(0.98);
-    }
-  }
-}
-
-@keyframes about-shine {
-  to { transform: translateX(100%); }
-}

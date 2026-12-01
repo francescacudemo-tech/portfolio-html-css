@@ -70,9 +70,11 @@ a:hover .arrow-icon,
     transform 120ms $ease-out;
 
   @media (hover: hover) and (pointer: fine) {
+    // Di default i due colori si scambiano; --cta-hover-* permette
+    // un hover diverso (usato dalla CTA della pagina About)
     &:hover {
-      background-color: var(--cta-foreground, var(--matcha));
-      color: var(--cta-background, var(--cherry));
+      background-color: var(--cta-hover-background, var(--cta-foreground, var(--matcha)));
+      color: var(--cta-hover-foreground, var(--cta-background, var(--cherry)));
     }
   }
 

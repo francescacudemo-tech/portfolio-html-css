@@ -94,6 +94,17 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     .find(link => link.dataset.page === menu.dataset.currentPage);
   currentPage?.setAttribute('aria-current', 'page');
 
+  // Curious Eyes: spostamento delle pupille di circa 3,5px sullo schermo,
+  // in alto e verso il testo. La stellina è specchiata (scaleX(-1)),
+  // quindi nell'SVG lo spostamento verso sinistra è una x positiva.
+  function setPupilShift() {
+    const scale = Math.abs(star.getScreenCTM()?.d || 0);
+    if (!scale) return;
+    const units = 3.5 / scale;
+    panel.style.setProperty('--pupil-x', `${(units * .6).toFixed(2)}px`);
+    panel.style.setProperty('--pupil-y', `${(-units * .8).toFixed(2)}px`);
+  }
+
   function spreadStack() {
     // Il contorno parte dalle dimensioni reali dell’hamburger.
     const center = panel.clientWidth / 2;
@@ -154,6 +165,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     dialog.showModal();
     dialog.scrollTop = 0;
     trigger.setAttribute('aria-expanded', 'true');
+    setPupilShift();
     if (!reduceMotion.matches && typeof shell.animate === 'function') animations = spreadStack();
     homeLink.focus({ preventScroll: true });
   });
