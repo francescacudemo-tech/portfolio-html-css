@@ -71,6 +71,11 @@ $bento-row: 17rem;        // altezza riga su desktop: card quasi quadrate
 
 // Homepage a tre colonne (misure del layout di riferimento)
 $bp-home: 810px;          // sotto questa larghezza le colonne si impilano
+$bp-home-height: 640px;   // sotto questa altezza la griglia a schermo intero si schiaccia
+// Griglia a tre colonne alta quanto la finestra: serve larghezza e altezza
+$home-bento: '(min-width: #{$bp-home}) and (min-height: #{$bp-home-height})';
+// Tutti gli altri casi: colonna unica che scorre
+$home-stacked: 'not all and (min-width: #{$bp-home}) and (min-height: #{$bp-home-height})';
 $home-gap: 24px;          // margine esterno e spazio tra colonne e card
 $home-radius: 18px;       // angolo delle card
 $project-card-inset: 20px;

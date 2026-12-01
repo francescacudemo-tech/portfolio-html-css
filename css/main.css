@@ -1446,11 +1446,18 @@ textarea.form-control {
   gap: 24px;
   padding: 24px;
 }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 640px) {
   .home-grid {
     flex-direction: row;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
+  }
+}
+@media (min-width: 810px) and (max-height: 639px) {
+  .home-grid {
+    max-width: 640px;
+    margin-inline: auto;
   }
 }
 
@@ -1460,7 +1467,7 @@ textarea.form-control {
   gap: 24px;
   min-width: 0;
 }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 640px) {
   .home-col {
     flex: 1 1 0;
   }
@@ -1468,7 +1475,7 @@ textarea.form-control {
 .home-col--projects {
   gap: 16px;
 }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 640px) {
   .home-col--wide {
     flex: 2 1 0;
   }
@@ -1482,11 +1489,14 @@ textarea.form-control {
 }
 
 .card-1-1 {
-  height: 160px;
+  height: auto;
+  min-height: 160px;
+  aspect-ratio: 327/160;
 }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 640px) {
   .card-1-1 {
-    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
     flex: 1 1 0;
   }
 }
@@ -1494,7 +1504,7 @@ textarea.form-control {
 .card-1-2 {
   height: 99px;
 }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 640px) {
   .card-1-2 {
     height: 106px;
   }
@@ -1505,7 +1515,7 @@ textarea.form-control {
 .card-2-3 {
   height: 132px;
 }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 640px) {
   .card-2-1,
   .card-2-2,
   .card-2-3 {
@@ -1517,7 +1527,7 @@ textarea.form-control {
 .card-3-1 {
   height: 504px;
 }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 640px) {
   .card-3-1 {
     height: auto;
     flex: 1 1 0;
@@ -1893,7 +1903,7 @@ textarea.form-control {
   border-radius: 20px;
   background-color: transparent;
 }
-@media (max-width: 809px) {
+@media not all and (min-width: 810px) and (min-height: 640px) {
   .offset {
     height: auto;
     aspect-ratio: 335/200;
@@ -1995,15 +2005,15 @@ textarea.form-control {
   transition-delay: 90ms;
 }
 @media (hover: none), (pointer: coarse) {
-  .offset:has(.offset__link:active) .offset__link {
+  .offset .offset__link {
     background-color: var(--cherry);
     transition-delay: 0s;
   }
-  .offset:has(.offset__link:active) .offset__art {
+  .offset .offset__art {
     border-top-left-radius: 14px;
     transform: translate(20px, 19%);
   }
-  .offset:has(.offset__link:active) .offset__title {
+  .offset .offset__title {
     opacity: 1;
     transform: none;
     transition-delay: 90ms;
@@ -3285,6 +3295,10 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   object-position: center 10%;
 }
 .about-story__photo--figma {
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
   object-position: center;
 }
 .about-story--with-gallery {

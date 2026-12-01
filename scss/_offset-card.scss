@@ -11,7 +11,7 @@
 //  - sopra si scopre il fondo Cherry; il titolo è Matcha
 //  - il nome del progetto compare in alto a sinistra (+90ms)
 // Al mouse out tutto torna fluido nella posizione iniziale.
-// Touch: cover a filo a riposo, un solo tap apre il progetto.
+// Touch: card sempre aperte con il titolo visibile, un tap apre il progetto.
 // Movimento ridotto: stessi stati, senza transizioni.
 // ============================================================
 @use 'variables' as *;
@@ -45,8 +45,8 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
   border-radius: $project-card-radius;
   background-color: transparent;
 
-  // Sotto 810px le card si impilano: proporzione compatta (335 × 200)
-  @media (max-width: $bp-home - 1px) {
+  // Colonna unica: proporzione compatta (335 × 200)
+  @media #{$home-stacked} {
     height: auto;
     aspect-ratio: 335 / 200;
   }
@@ -141,11 +141,9 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
     @include offset-open;
   }
 
-  // Touch: l'effetto si attiva solo durante la pressione.
+  // Touch: senza hover i titoli restano sempre visibili
   @media (hover: none), (pointer: coarse) {
-    &:has(.offset__link:active) {
-      @include offset-open;
-    }
+    @include offset-open;
   }
 
   // Movimento ridotto: stessi stati, senza animazione

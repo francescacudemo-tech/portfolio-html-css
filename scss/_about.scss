@@ -100,8 +100,13 @@
       object-position: center 10%;
     }
 
-    // Composizione già definita in Figma, già in 4:5: immagine intera
+    // Composizione già definita in Figma, già in 4:5: immagine intera.
+    // Niente fondo Porcelain: lungo il bordo arrotondato non deve affiorare
     &--figma {
+      border: none;
+      border-radius: $radius-m;
+      background: transparent;
+      box-shadow: none;
       object-position: center;
     }
   }
