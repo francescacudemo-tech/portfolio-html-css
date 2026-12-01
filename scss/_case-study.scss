@@ -725,20 +725,27 @@ body.case-study--buddhify-guide {
 }
 
 // Gallerie di schermate a scorrimento orizzontale (Buddhify Guide, Stitch e Figma).
-// Schermate da 230px con 16px di spazio: nella colonna da 760px se ne vedono
-// tre intere e un margine della quarta. Scorrimento manuale (trackpad, touch,
-// tastiera, frecce) con scroll-snap; nessun autoplay né loop.
-// Sotto: didascalia centrata sulla colonna e frecce a destra (stessa riga);
-// sotto i 576px le frecce vanno sotto la didascalia.
+// Schermate da 230px con 16px di spazio e angoli da 18px: nella colonna da
+// 760px se ne vedono tre intere e un margine della quarta. Scorrimento manuale
+// (trackpad, touch, tastiera) con scroll-snap; nessun autoplay né loop.
+// Sotto, nell'ordine: indicatori a pallini (uno per posizione raggiungibile,
+// generati da screen-gallery.js) e didascalia, entrambi centrati, a 16px.
 .cs-screen-gallery {
   --screen-width: min(230px, 78%);
   --screen-gap: 16px;
+  --dot-active: var(--cherry);
+  --dot-idle: var(--dusty-rose);
+  --dot-idle-hover: color-mix(in srgb, var(--dusty-rose), var(--cherry) 30%);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   row-gap: $space-3;
 
+  @media (prefers-color-scheme: dark) {
+    --dot-active: var(--dusty-rose);
+    --dot-idle: color-mix(in srgb, var(--dusty-rose) 35%, transparent);
+    --dot-idle-hover: color-mix(in srgb, var(--dusty-rose) 60%, transparent);
+  }
+
   &__items {
-    grid-column: 1 / -1;
     display: flex;
     align-items: flex-start;
     gap: var(--screen-gap);
@@ -757,6 +764,7 @@ body.case-study--buddhify-guide {
       display: block;
       width: var(--screen-width);
       height: auto;
+      border-radius: $cs-radius;
       scroll-snap-align: start;
     }
 
@@ -766,48 +774,45 @@ body.case-study--buddhify-guide {
     }
   }
 
-  // La distanza di 16px dalla galleria la dà il row-gap
-  body.case-study--editorial & > .cs-note {
-    grid-column: 2;
-    grid-row: 2;
-    margin-block-start: 0;
-  }
-
-  &__controls:not([hidden]) {
-    grid-column: 3;
-    grid-row: 2;
-    justify-self: end;
-    align-self: start;
+  // Indicatori: pallino 6 × 6px, attivo 22 × 6px, 8px di spazio visivo.
+  // Ogni pulsante è alto 24px e largo quanto il pallino più 8px.
+  &__dots:not([hidden]) {
     display: flex;
-    gap: 4px;
-    margin-block-start: -4px;       // cerchio visibile in linea con la didascalia
+    justify-content: center;
   }
 
-  // Cerchio visibile da 36px dentro un'area cliccabile di 44 × 44px
-  &__button {
+  &__dot {
     display: grid;
-    width: 44px;
-    height: 44px;
     place-items: center;
-    padding: 4px;
+    height: 24px;
+    padding: 0 4px;
     border: 0;
-    border-radius: 50%;
-    background-color: var(--porcelain);
-    background-clip: content-box;
-    color: var(--cherry);
+    border-radius: 999px;
+    background: transparent;
     cursor: pointer;
 
-    svg {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    &::before {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--dot-idle);
+      content: '';
     }
 
-    &:disabled {
-      opacity: .35;
+    &[aria-current='true'] {
       cursor: default;
+
+      &::before {
+        width: 22px;
+        background-color: var(--dot-active);
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:not([aria-current='true']):hover::before {
+        background-color: var(--dot-idle-hover);
+      }
     }
 
     &:focus-visible {
@@ -815,33 +820,18 @@ body.case-study--buddhify-guide {
       outline-offset: 0;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover:not(:disabled) {
-        background-color: var(--dusty-rose);
-      }
-    }
-
     @media (prefers-reduced-motion: no-preference) {
-      transition:
-        background-color 350ms $ease-out,
-        transform 120ms $ease-out;
-
-      &:active:not(:disabled) {
-        transform: scale(.98);
+      &::before {
+        transition:
+          width 350ms $ease-out,
+          background-color 350ms $ease-out;
       }
     }
   }
 
-  @media (max-width: $bp-sm - 1px) {
-    body.case-study--editorial & > .cs-note {
-      grid-column: 1 / -1;
-    }
-
-    &__controls:not([hidden]) {
-      grid-column: 1 / -1;
-      grid-row: 3;
-      margin-block-start: -8px;
-    }
+  // Didascalia centrata, a 16px dagli indicatori (row-gap)
+  body.case-study--editorial & > .cs-note {
+    margin-block-start: 0;
   }
 }
 

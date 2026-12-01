@@ -2859,12 +2859,20 @@ body.case-study--buddhify-guide .cs-media__zoom img {
 .cs-screen-gallery {
   --screen-width: min(230px, 78%);
   --screen-gap: 16px;
+  --dot-active: var(--cherry);
+  --dot-idle: var(--dusty-rose);
+  --dot-idle-hover: color-mix(in srgb, var(--dusty-rose), var(--cherry) 30%);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   row-gap: 1rem;
 }
+@media (prefers-color-scheme: dark) {
+  .cs-screen-gallery {
+    --dot-active: var(--dusty-rose);
+    --dot-idle: color-mix(in srgb, var(--dusty-rose) 35%, transparent);
+    --dot-idle-hover: color-mix(in srgb, var(--dusty-rose) 60%, transparent);
+  }
+}
 .cs-screen-gallery__items {
-  grid-column: 1/-1;
   display: flex;
   align-items: flex-start;
   gap: var(--screen-gap);
@@ -2882,76 +2890,58 @@ body.case-study--buddhify-guide .cs-media__zoom img {
   display: block;
   width: var(--screen-width);
   height: auto;
+  border-radius: 18px;
   scroll-snap-align: start;
 }
 .cs-screen-gallery__items:focus-visible {
   outline: 2px solid var(--cs-heading);
   outline-offset: 4px;
 }
-body.case-study--editorial .cs-screen-gallery > .cs-note {
-  grid-column: 2;
-  grid-row: 2;
-  margin-block-start: 0;
-}
-.cs-screen-gallery__controls:not([hidden]) {
-  grid-column: 3;
-  grid-row: 2;
-  justify-self: end;
-  align-self: start;
+.cs-screen-gallery__dots:not([hidden]) {
   display: flex;
-  gap: 4px;
-  margin-block-start: -4px;
+  justify-content: center;
 }
-.cs-screen-gallery__button {
+.cs-screen-gallery__dot {
   display: grid;
-  width: 44px;
-  height: 44px;
   place-items: center;
-  padding: 4px;
+  height: 24px;
+  padding: 0 4px;
   border: 0;
-  border-radius: 50%;
-  background-color: var(--porcelain);
-  background-clip: content-box;
-  color: var(--cherry);
+  border-radius: 999px;
+  background: transparent;
   cursor: pointer;
 }
-.cs-screen-gallery__button svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.cs-screen-gallery__dot::before {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--dot-idle);
+  content: "";
 }
-.cs-screen-gallery__button:disabled {
-  opacity: 0.35;
+.cs-screen-gallery__dot[aria-current=true] {
   cursor: default;
 }
-.cs-screen-gallery__button:focus-visible {
+.cs-screen-gallery__dot[aria-current=true]::before {
+  width: 22px;
+  background-color: var(--dot-active);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cs-screen-gallery__dot:not([aria-current=true]):hover::before {
+    background-color: var(--dot-idle-hover);
+  }
+}
+.cs-screen-gallery__dot:focus-visible {
   outline: 2px solid var(--cs-heading);
   outline-offset: 0;
 }
-@media (hover: hover) and (pointer: fine) {
-  .cs-screen-gallery__button:hover:not(:disabled) {
-    background-color: var(--dusty-rose);
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
-  .cs-screen-gallery__button {
-    transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .cs-screen-gallery__button:active:not(:disabled) {
-    transform: scale(0.98);
+  .cs-screen-gallery__dot::before {
+    transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1), background-color 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
-@media (max-width: 575px) {
-  body.case-study--editorial .cs-screen-gallery > .cs-note {
-    grid-column: 1/-1;
-  }
-  .cs-screen-gallery__controls:not([hidden]) {
-    grid-column: 1/-1;
-    grid-row: 3;
-    margin-block-start: -8px;
-  }
+body.case-study--editorial .cs-screen-gallery > .cs-note {
+  margin-block-start: 0;
 }
 
 .cs-button--prototype {
