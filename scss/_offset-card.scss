@@ -11,7 +11,10 @@
 //  - sopra si scopre il fondo Cherry; il titolo è Matcha
 //  - il nome del progetto compare in alto a sinistra (+90ms)
 // Al mouse out tutto torna fluido nella posizione iniziale.
-// Touch: card sempre aperte con il titolo visibile, un tap apre il progetto.
+// Touch: a riposo la cover occupa tutta la card, come sul desktop.
+// Al tap parte la stessa apertura dell'hover (cover in diagonale e
+// titolo) e il progetto si apre dopo 450ms, con il titolo già
+// visibile mentre la pagina carica (assets/js/home-tap.js).
 // Movimento ridotto: stessi stati, senza transizioni.
 // ============================================================
 @use 'variables' as *;
@@ -131,8 +134,10 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
   }
 
   // ---------- Apertura ----------
+  // .touch-input (home-tap.js): l'ultimo input è stato un dito, così
+  // il tocco non lascia l'hover attivo dopo il ritorno alla pagina
   @media (hover: hover) and (pointer: fine) {
-    &:hover {
+    :root:not(.touch-input) &:hover {
       @include offset-open;
     }
   }
@@ -141,8 +146,8 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
     @include offset-open;
   }
 
-  // Touch: senza hover i titoli restano sempre visibili
-  @media (hover: none), (pointer: coarse) {
+  // Tap con il dito (home-tap.js)
+  &.is-tapped {
     @include offset-open;
   }
 

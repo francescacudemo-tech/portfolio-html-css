@@ -1848,27 +1848,48 @@ textarea.form-control {
   width: 95%;
 }
 @media (hover: hover) and (pointer: fine) {
-  .cv-cover:hover {
+  :root:not(.touch-input) .cv-cover:hover {
     --cv-sheet-shift: calc(20px - 7.57cqw);
   }
-  .cv-cover:hover .cv-cover__first {
+  :root:not(.touch-input) .cv-cover:hover .cv-cover__first {
     transform: translateY(-110%);
     opacity: 0;
   }
-  .cv-cover:hover .cv-cover__next {
+  :root:not(.touch-input) .cv-cover:hover .cv-cover__next {
     transform: translateY(0);
     opacity: 1;
   }
-  .cv-cover:hover .cv-cover__sheet--back {
+  :root:not(.touch-input) .cv-cover:hover .cv-cover__sheet--back {
     transform: none;
   }
-  .cv-cover:hover .cv-cover__sheet--middle {
+  :root:not(.touch-input) .cv-cover:hover .cv-cover__sheet--middle {
     transform: translate(calc(var(--cv-sheet-shift) - 4.66cqw), -2.33cqw);
   }
-  .cv-cover:hover .cv-cover__sheet--front {
+  :root:not(.touch-input) .cv-cover:hover .cv-cover__sheet--front {
     transform: translate(calc(var(--cv-sheet-shift) - 9.32cqw), -4.66cqw);
     transition-delay: 35ms;
   }
+}
+.cv-cover.is-tapped {
+  --cv-sheet-shift: calc(20px - 7.57cqw);
+}
+.cv-cover.is-tapped .cv-cover__first {
+  transform: translateY(-110%);
+  opacity: 0;
+}
+.cv-cover.is-tapped .cv-cover__next {
+  transform: translateY(0);
+  opacity: 1;
+}
+.cv-cover.is-tapped .cv-cover__sheet--back {
+  transform: none;
+}
+.cv-cover.is-tapped .cv-cover__sheet--middle {
+  transform: translate(calc(var(--cv-sheet-shift) - 4.66cqw), -2.33cqw);
+}
+.cv-cover.is-tapped .cv-cover__sheet--front {
+  transform: translate(calc(var(--cv-sheet-shift) - 9.32cqw), -4.66cqw);
+  transition-delay: 35ms;
 }
 .cv-cover:focus-visible {
   --cv-sheet-shift: calc(20px - 7.57cqw);
@@ -1977,15 +1998,15 @@ textarea.form-control {
   transition: opacity 400ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) and (pointer: fine) {
-  .offset:hover .offset__link {
+  :root:not(.touch-input) .offset:hover .offset__link {
     background-color: var(--cherry);
     transition-delay: 0s;
   }
-  .offset:hover .offset__art {
+  :root:not(.touch-input) .offset:hover .offset__art {
     border-top-left-radius: 14px;
     transform: translate(20px, 19%);
   }
-  .offset:hover .offset__title {
+  :root:not(.touch-input) .offset:hover .offset__title {
     opacity: 1;
     transform: none;
     transition-delay: 90ms;
@@ -2004,20 +2025,18 @@ textarea.form-control {
   transform: none;
   transition-delay: 90ms;
 }
-@media (hover: none), (pointer: coarse) {
-  .offset .offset__link {
-    background-color: var(--cherry);
-    transition-delay: 0s;
-  }
-  .offset .offset__art {
-    border-top-left-radius: 14px;
-    transform: translate(20px, 19%);
-  }
-  .offset .offset__title {
-    opacity: 1;
-    transform: none;
-    transition-delay: 90ms;
-  }
+.offset.is-tapped .offset__link {
+  background-color: var(--cherry);
+  transition-delay: 0s;
+}
+.offset.is-tapped .offset__art {
+  border-top-left-radius: 14px;
+  transform: translate(20px, 19%);
+}
+.offset.is-tapped .offset__title {
+  opacity: 1;
+  transform: none;
+  transition-delay: 90ms;
 }
 @media (prefers-reduced-motion: reduce) {
   .offset .offset__link,
@@ -2124,19 +2143,32 @@ textarea.form-control {
   border-radius: 999px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .about-star:hover .about-star__heading {
+  :root:not(.touch-input) .about-star:hover .about-star__heading {
     opacity: 0;
     transform: translateY(-15%);
   }
-  .about-star:hover .about-star__art {
+  :root:not(.touch-input) .about-star:hover .about-star__art {
     transform: translateY(135%);
   }
-  .about-star:hover .about-star__cta {
+  :root:not(.touch-input) .about-star:hover .about-star__cta {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
     transition-delay: 100ms;
     pointer-events: auto;
   }
+}
+.about-star.is-tapped .about-star__heading {
+  opacity: 0;
+  transform: translateY(-15%);
+}
+.about-star.is-tapped .about-star__art {
+  transform: translateY(135%);
+}
+.about-star.is-tapped .about-star__cta {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 100ms;
+  pointer-events: auto;
 }
 .about-star:focus-visible .about-star__heading {
   opacity: 0;

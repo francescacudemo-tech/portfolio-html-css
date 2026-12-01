@@ -9,6 +9,8 @@
 //  - foglio intermedio e documento scorrono in diagonale verso
 //    sinistra e verso l'alto (550ms, il documento parte 35ms dopo)
 //  - il gruppo si allinea a sinistra con la tangenza del raggio esterno
+// Touch: al tap parte la stessa apertura; il PDF si apre subito in una
+// nuova scheda (un'apertura ritardata verrebbe bloccata dal browser).
 // Geometria fedele al prototipo (cv-warm-editorial-finale.html):
 // posizioni in % della card, misure interne in cqw (larghezza card).
 // Classi "cv-cover" per non toccare .cv-card della pagina CV.
@@ -214,11 +216,16 @@ $cv-back-inset: 7.57cqw;
   }
 
   // ---------- Apertura ----------
-  // Mouse: al passaggio. Su touch il tap apre direttamente il CV.
+  // Mouse: al passaggio. Su touch al tap (home-tap.js).
   @media (hover: hover) and (pointer: fine) {
-    &:hover {
+    :root:not(.touch-input) &:hover {
       @include cv-open;
     }
+  }
+
+  // Tap con il dito (home-tap.js)
+  &.is-tapped {
+    @include cv-open;
   }
 
   // Tastiera

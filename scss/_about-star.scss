@@ -19,7 +19,8 @@
 // il ritaglio arrotondato lo fanno border-radius e overflow della card.
 // Card molto larghe (576–809px): la stellina si ferma al 52% dell'altezza,
 // centrata e appoggiata al fondo.
-// Touch: stato di default, un tocco apre la pagina About.
+// Touch: stato di default. Al tap parte la stessa apertura del desktop
+// e la pagina About si apre dopo 320ms (assets/js/home-tap.js).
 // Movimento ridotto: stessi stati, senza transizioni.
 // ============================================================
 @use 'variables' as *;
@@ -160,9 +161,14 @@ $star-duration: 650ms;
 
   // ---------- Apertura ----------
   @media (hover: hover) and (pointer: fine) {
-    &:hover {
+    :root:not(.touch-input) &:hover {
       @include star-open;
     }
+  }
+
+  // Tap con il dito (home-tap.js)
+  &.is-tapped {
+    @include star-open;
   }
 
   &:focus-visible {
