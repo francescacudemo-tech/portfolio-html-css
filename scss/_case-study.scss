@@ -701,6 +701,34 @@ body.case-study--editorial {
     --cs-cover-background: #f7f3ee;
   }
 
+  // Video «Un'offerta più chiara» (618 × 1334): il file ha un contorno scuro
+  // incorporato (3 colonne a sinistra, 1 a destra, 2 righe in basso) e
+  // frammenti di testo nelle prime 8 righe. Il riquadro ha le stesse misure
+  // e lo stesso raggio degli altri video; dentro, il video è posizionato in
+  // modo che quelle righe e colonne restino fuori. Contenuto centrato.
+  .cs-carousel__frame {
+    position: relative;
+    display: block;
+    width: min(100%, var(--cs-video-width));
+    aspect-ratio: 610 / 1322;
+    overflow: hidden;
+    border-radius: $cs-radius;
+
+    > video {
+      position: absolute;
+      top: calc(-8 / 1324 * 100%);
+      left: 50%;
+      width: auto;
+      max-width: none;
+      height: calc(1334 / 1324 * 100%);
+      aspect-ratio: 618 / 1334;
+      border-radius: 0;
+      background: none;
+      object-fit: fill;
+      transform: translateX(calc(-310 / 618 * 100%));
+    }
+  }
+
   [aria-labelledby="iterazione"] .cs-media + .cs-media {
     margin-block-start: 64px;
   }

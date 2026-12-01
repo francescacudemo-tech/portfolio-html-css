@@ -2838,6 +2838,27 @@ body.case-study--editorial .cs-footer {
 .case-study--buddhify-redesign .cs-cover {
   --cs-cover-background: #f7f3ee;
 }
+.case-study--buddhify-redesign .cs-carousel__frame {
+  position: relative;
+  display: block;
+  width: min(100%, var(--cs-video-width));
+  aspect-ratio: 610/1322;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.case-study--buddhify-redesign .cs-carousel__frame > video {
+  position: absolute;
+  top: -0.6042296073%;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 100.7552870091%;
+  aspect-ratio: 618/1334;
+  border-radius: 0;
+  background: none;
+  object-fit: fill;
+  transform: translateX(-50.1618122977%);
+}
 .case-study--buddhify-redesign [aria-labelledby=iterazione] .cs-media + .cs-media {
   margin-block-start: 64px;
 }
