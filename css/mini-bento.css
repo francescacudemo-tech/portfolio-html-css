@@ -1,6 +1,9 @@
 html:has(.mini-bento__dialog[open]) {
   overflow: hidden;
 }
+html:has(.mini-bento__dialog[open]) > body {
+  padding-inline-end: var(--mini-bento-scrollbar, 0px);
+}
 
 .mini-bento {
   --menu-surface: var(--porcelain);

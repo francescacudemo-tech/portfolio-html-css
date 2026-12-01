@@ -71,6 +71,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
       </div>
     </dialog>`;
 
+  const root = document.documentElement;
   const trigger = menu.querySelector('.mini-bento__trigger');
   const dialog = menu.querySelector('dialog');
   const viewport = menu.querySelector('.mini-bento__viewport');
@@ -165,6 +166,8 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
   }
 
   async function openMenu(fromKeyboard) {
+    // Conserva lo spazio della barra classica anche quando il dialog blocca lo scroll.
+    root.style.setProperty('--mini-bento-scrollbar', `${window.innerWidth - root.clientWidth}px`);
     // Lo stesso pulsante entra nel dialog per restare interattivo nel livello modale.
     dialog.prepend(trigger);
     dialog.showModal();
@@ -198,6 +201,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     }
 
     dialog.close();
+    root.style.removeProperty('--mini-bento-scrollbar');
     dialog.before(trigger);
     setExpanded(false);
     animations.forEach(animation => animation.cancel());

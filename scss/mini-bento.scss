@@ -2,6 +2,10 @@
 
 html:has(.mini-bento__dialog[open]) {
   overflow: hidden;
+
+  > body {
+    padding-inline-end: var(--mini-bento-scrollbar, 0px);
+  }
 }
 
 .mini-bento {
