@@ -87,11 +87,8 @@
       object-position: center 10%;
     }
 
-    // Composizione già definita in Figma: immagine intera nella card 4:5,
-    // con il verde scuro dell'immagine sopra e sotto
+    // Composizione già definita in Figma, già in 4:5: immagine intera
     &--figma {
-      background: #2c3129;
-      object-fit: contain;
       object-position: center;
     }
   }
