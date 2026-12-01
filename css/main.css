@@ -2545,8 +2545,14 @@ body.case-study .skip-link {
   color: var(--cs-text);
   font: 400 16px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-.cs-carousel__controls:not([hidden]) {
+.cs-carousel__nav {
   order: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.cs-carousel__controls:not([hidden]) {
   display: flex;
   align-items: center;
   padding: 2px;
@@ -2579,17 +2585,38 @@ body.case-study .skip-link {
   background: currentColor;
 }
 .cs-carousel__playback:not([hidden]) {
-  order: 2;
-  justify-self: center;
-  min-height: 28px;
-  padding: 2px 8px;
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 4px;
   border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--cs-heading);
-  font: 400 14px/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  border-radius: 50%;
+  background-color: var(--porcelain);
+  background-clip: content-box;
+  color: var(--cherry);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cs-carousel__playback:not([hidden]):hover {
+    background-color: var(--dusty-rose);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-carousel__playback:not([hidden]) {
+    transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1), transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cs-carousel__playback:not([hidden]):active {
+    transform: scale(0.98);
+  }
+}
+.cs-carousel__icon {
+  grid-area: 1/1;
+  display: block;
+}
+.cs-carousel__playback[data-state=playing] .cs-carousel__icon--play, .cs-carousel__playback[data-state=paused] .cs-carousel__icon--pause {
+  display: none;
 }
 :is(.cs-carousel__track, .cs-carousel__controls button, .cs-carousel__playback):focus-visible {
   outline: 2px solid var(--cs-heading);
@@ -2603,7 +2630,7 @@ body.case-study .skip-link {
   .cs-carousel__track {
     width: 100%;
   }
-  .cs-carousel__controls:not([hidden]) {
+  .cs-carousel__nav {
     justify-self: center;
   }
   .cs-carousel figure {
@@ -2635,14 +2662,14 @@ body.case-study .skip-link {
     overflow: hidden auto;
     scroll-snap-type: y mandatory;
   }
-  .cs-carousel__controls:not([hidden]) {
+  .cs-carousel__nav {
     order: 0;
     grid-column: 1;
     grid-row: 1;
     flex-direction: column;
   }
-  .cs-carousel__playback:not([hidden]) {
-    grid-column: 2;
+  .cs-carousel__controls:not([hidden]) {
+    flex-direction: column;
   }
   .cs-carousel figure {
     gap: clamp(1.5rem, 3vw, 40px);

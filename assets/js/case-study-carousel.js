@@ -61,7 +61,9 @@ function updateCarousel() {
 
 function setAutoPlay(enabled) {
   autoPlay = enabled;
-  playback.textContent = enabled ? 'Metti in pausa la sequenza' : 'Avvia riproduzione automatica';
+  // Solo icona: lo stato è comunicato dall'etichetta accessibile
+  playback.dataset.state = enabled ? 'playing' : 'paused';
+  playback.setAttribute('aria-label', enabled ? 'Metti in pausa la sequenza dei video' : 'Avvia la sequenza dei video');
   updateCarousel();
 }
 
