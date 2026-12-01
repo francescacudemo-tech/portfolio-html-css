@@ -3171,6 +3171,7 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   --accent: var(--cherry);
   --accent-ink: var(--surface);
   --about-ink: #282929;
+  --about-heading: var(--cherry);
   --about-column-width: 23rem;
   --about-column-gap: clamp(3rem, 6vw, 5rem);
   --about-available-width: calc(100% - 2 * clamp(1.5rem, 7vw, 6rem));
@@ -3178,6 +3179,17 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   background: var(--surface);
   color: var(--about-ink);
   color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  .about-page {
+    --surface: #101017;
+    --muted: #b8b8bf;
+    --line: #2a2738;
+    --accent: var(--dusty-rose);
+    --about-ink: var(--porcelain);
+    --about-heading: var(--dusty-rose);
+    color-scheme: dark;
+  }
 }
 @media (min-width: 768px) {
   .about-page {
@@ -3212,7 +3224,7 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
 .about-stories h1,
 .about-stories h2 {
   margin-block-end: clamp(1.25rem, 2.5vw, 1.75rem);
-  color: var(--cherry);
+  color: var(--about-heading);
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: var(--about-heading-size);
   font-weight: 700;
@@ -3314,7 +3326,7 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
 }
 .about-gallery figcaption {
   margin-block-start: 1rem;
-  color: var(--cherry);
+  color: var(--about-heading);
   font: 400 0.875rem/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   text-align: center;
 }

@@ -8,6 +8,7 @@
   --accent: var(--cherry);
   --accent-ink: var(--surface);
   --about-ink: #282929;
+  --about-heading: var(--cherry);     // titoli Syne e didascalie
   --about-column-width: 23rem;
   --about-column-gap: clamp(3rem, 6vw, 5rem);
   --about-available-width: calc(100% - 2 * clamp(#{$space-4}, 7vw, #{$space-7}));
@@ -15,6 +16,18 @@
   background: var(--surface);
   color: var(--about-ink);
   color-scheme: light;
+
+  // Tema scuro: stessi valori dei case study (body.case-study),
+  // segue l'impostazione del dispositivo come il resto del portfolio
+  @media (prefers-color-scheme: dark) {
+    --surface: #101017;
+    --muted: #b8b8bf;
+    --line: #{$d-line};
+    --accent: var(--dusty-rose);
+    --about-ink: var(--porcelain);
+    --about-heading: var(--dusty-rose);
+    color-scheme: dark;
+  }
 
   @media (min-width: $bp-md) {
     --about-container-width: min(var(--about-available-width), calc(2 * var(--about-column-width) + var(--about-column-gap)));
@@ -47,7 +60,7 @@
   h1,
   h2 {
     margin-block-end: clamp(1.25rem, 2.5vw, 1.75rem);
-    color: var(--cherry);
+    color: var(--about-heading);
     font-family: $font-display;
     font-size: var(--about-heading-size);
     font-weight: 700;
@@ -166,7 +179,7 @@
   }
 
   figcaption {
-    @include editorial-caption(var(--cherry));
+    @include editorial-caption(var(--about-heading));
   }
 }
 
