@@ -2369,9 +2369,19 @@ body.case-study .skip-link {
   width: min(760px, 100% - 2 * clamp(20px, 6vw, 64px));
   margin-inline: auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px 60px;
-  margin-block: clamp(24px, 4vw, 36px) 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-block: clamp(1.5rem, 5vw, 2.5rem) 0;
+}
+@media (min-width: 768px) {
+  .cs-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 992px) {
+  .cs-meta {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 .cs-meta dt {
   margin-bottom: 8px;
@@ -2384,15 +2394,10 @@ body.case-study .skip-link {
 .cs-meta dd {
   margin: 0;
   color: var(--cs-text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
-}
-@media (max-width: 767px) {
-  .cs-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
 }
 
 .cs-main {
@@ -2450,18 +2455,114 @@ body.case-study .skip-link {
   border-radius: 18px;
 }
 
-.cs-media-grid {
+.cs-carousel {
+  --cs-video-width: 260px;
+  --cs-slide-gap: 0px;
   display: grid;
-  gap: clamp(16px, 3vw, 24px);
-  margin-top: 24px;
+  justify-items: center;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
 }
-.cs-media-grid > figure {
+.cs-carousel__track {
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  gap: var(--cs-slide-gap);
+  width: min(100%, var(--cs-video-width));
   margin: 0;
-  min-width: 0;
+  padding: 0;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  list-style: none;
 }
-@media (min-width: 768px) {
-  .cs-media-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.cs-carousel__track > li {
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.cs-carousel figure {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+.cs-carousel video {
+  display: block;
+  width: min(100%, var(--cs-video-width));
+  height: auto;
+  aspect-ratio: 610/1322;
+  object-fit: contain;
+  border-radius: 18px;
+  background: var(--cs-surface);
+}
+.cs-carousel__controls:not([hidden]) {
+  order: 1;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--cs-surface);
+}
+.cs-carousel__controls button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cs-label);
+  cursor: pointer;
+}
+.cs-carousel__controls button::before {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+.cs-carousel__controls button[aria-current=true] {
+  color: var(--cs-heading);
+}
+.cs-carousel__controls button[aria-current=true]::before {
+  background: currentColor;
+}
+:is(.cs-carousel__track, .cs-carousel__controls button):focus-visible {
+  outline: 2px solid var(--cs-heading);
+  outline-offset: 3px;
+}
+@media (min-width: 900px) {
+  .cs-carousel {
+    --cs-video-width: 270px;
+    --cs-slide-gap: 10px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    justify-items: stretch;
+    gap: 1.5rem;
+  }
+  .cs-carousel__track {
+    width: 100%;
+    height: calc(var(--cs-video-width) * 1322 / 610);
+    grid-column: 2;
+    grid-row: 1;
+    grid-auto-columns: auto;
+    grid-auto-flow: row;
+    grid-auto-rows: 100%;
+    overflow: hidden auto;
+    scroll-snap-type: y mandatory;
+  }
+  .cs-carousel__controls:not([hidden]) {
+    order: 0;
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+  }
+  .cs-carousel figure {
+    grid-template-columns: var(--cs-video-width) minmax(0, 250px);
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 56px);
   }
 }
 
@@ -2484,9 +2585,6 @@ body.case-study .skip-link {
   height: auto;
   border-radius: 28px;
   background: #ffffff;
-}
-.cs-panel--wide video {
-  width: min(240px, 100%);
 }
 
 .cs-note {
@@ -2535,12 +2633,12 @@ body.case-study .skip-link {
   }
 }
 
-:is(.about-footer, .case-study--buddhify-guide) .cs-button--home {
+:is(.about-footer, .case-study--editorial) .cs-button--home {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
-:is(.about-footer, .case-study--buddhify-guide) .cs-button--home::before {
+:is(.about-footer, .case-study--editorial) .cs-button--home::before {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -2551,28 +2649,28 @@ body.case-study .skip-link {
   transform: rotate(180deg);
   opacity: 0;
 }
-:is(.about-footer, .case-study--buddhify-guide) .cs-button--home .cs-button__label {
+:is(.about-footer, .case-study--editorial) .cs-button--home .cs-button__label {
   transition: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home {
+  :is(.about-footer, .case-study--editorial) .cs-button--home {
     transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home:active {
+  :is(.about-footer, .case-study--editorial) .cs-button--home:active {
     transform: scale(0.98);
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home::before {
+  :is(.about-footer, .case-study--editorial) .cs-button--home::before {
     transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home .cs-button__label {
+  :is(.about-footer, .case-study--editorial) .cs-button--home .cs-button__label {
     transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home:hover::before {
+  :is(.about-footer, .case-study--editorial) .cs-button--home:hover::before {
     opacity: 1;
   }
-  :is(.about-footer, .case-study--buddhify-guide) .cs-button--home:hover .cs-button__label {
+  :is(.about-footer, .case-study--editorial) .cs-button--home:hover .cs-button__label {
     transform: scale(1.06);
   }
 }
@@ -2591,39 +2689,46 @@ body.case-study .skip-link {
   --footer-credit-size: 14px;
 }
 
-body.case-study--buddhify-guide {
+body.case-study--editorial {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-body.case-study--buddhify-guide .cs-cover {
-  --cs-cover-background: #faf8ff;
-}
-@media (min-width: 768px) {
-  body.case-study--buddhify-guide .cs-meta {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 2.5rem;
-  }
-  body.case-study--buddhify-guide .cs-meta > :nth-child(4) {
-    grid-column: span 2;
-  }
-}
-body.case-study--buddhify-guide .cs-eyebrow,
-body.case-study--buddhify-guide .reflection-accordion summary {
+body.case-study--editorial .cs-eyebrow,
+body.case-study--editorial .reflection-accordion summary {
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-weight: 600;
 }
-body.case-study--buddhify-guide .cs-h2,
-body.case-study--buddhify-guide .cs-h3 {
+body.case-study--editorial .cs-h2,
+body.case-study--editorial .cs-h3 {
   font-weight: 600;
 }
-body.case-study--buddhify-guide .cs-section > p:not(.cs-eyebrow),
-body.case-study--buddhify-guide .cs-lead {
+body.case-study--editorial .cs-section > p:not(.cs-eyebrow),
+body.case-study--editorial .cs-lead {
   line-height: 1.65;
 }
-body.case-study--buddhify-guide .cs-note {
+body.case-study--editorial .cs-note {
   margin-block-start: 1rem;
   color: var(--cs-heading);
   font: 400 0.875rem/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   text-align: center;
+}
+@media (min-width: 900px) {
+  body.case-study--editorial .cs-carousel .cs-note {
+    margin-block-start: 0;
+  }
+}
+body.case-study--editorial .cs-footer {
+  padding-block-start: clamp(24px, 3vw, 32px);
+}
+
+.case-study--buddhify-redesign .cs-cover {
+  --cs-cover-background: #f7f3ee;
+}
+.case-study--buddhify-redesign [aria-labelledby=iterazione] .cs-media + .cs-media {
+  margin-block-start: 2.5rem;
+}
+
+body.case-study--buddhify-guide .cs-cover {
+  --cs-cover-background: #faf8ff;
 }
 body.case-study--buddhify-guide .cs-media__zoom {
   display: block;
@@ -2644,9 +2749,6 @@ body.case-study--buddhify-guide .reflection-accordion__item[open] {
 }
 body.case-study--buddhify-guide .reflection-accordion__group + .reflection-accordion__group {
   margin-top: clamp(2rem, 5vw, 3rem);
-}
-body.case-study--buddhify-guide .cs-footer {
-  padding-block-start: clamp(24px, 3vw, 32px);
 }
 
 .cs-screen-gallery {

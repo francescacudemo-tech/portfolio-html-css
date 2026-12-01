@@ -19,7 +19,7 @@
   <meta property="og:description" content="Un redesign del sito web di Buddhify, un&#x27;app dedicata alla meditazione. Una nuova esperienza pensata per rendere più semplice esplorare i contenuti, capire cosa offre l&#x27;app e trovare le informazioni utili per iniziare.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://francescacudemo-tech.github.io/portfolio-html-css/case-studies/buddhify-redesign.html">
-  <meta property="og:image" content="https://francescacudemo-tech.github.io/portfolio-html-css/assets/img/case-studies/buddhify-redesign/cover.jpeg">
+  <meta property="og:image" content="https://francescacudemo-tech.github.io/portfolio-html-css/assets/img/case-studies/buddhify-redesign/homepage-redesign.png">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -30,11 +30,12 @@
 
   <!-- Bootstrap 5 (solo CSS) + stili del sito compilati da Sass -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../css/main.css?v=84" rel="stylesheet">
+  <link href="../css/main.css?v=85" rel="stylesheet">
   <link href="../css/mini-bento.css?v=10" rel="stylesheet">
   <script type="module" src="../assets/js/mini-bento.js?v=10"></script>
+  <script src="../assets/js/case-study-carousel.js" defer></script>
 </head>
-<body class="case-study">
+<body class="case-study case-study--editorial case-study--buddhify-redesign">
   <a class="skip-link" href="#main">Vai al contenuto</a>
 
   <div class="mini-bento" data-current-page="buddhify">
@@ -48,8 +49,8 @@
     <h1 class="cs-title">Buddhify</h1>
     <p class="cs-lead">Un redesign del sito web di Buddhify, un'app dedicata alla meditazione. Una nuova esperienza pensata per rendere più semplice esplorare i contenuti, capire cosa offre l'app e trovare le informazioni utili per iniziare.</p>
 
-    <figure class="cs-cover">
-      <img src="../assets/img/case-studies/buddhify-redesign/cover.jpeg" width="2048" height="1365" alt="Mockup del sito Buddhify su schermo.">
+    <figure class="cs-cover cs-cover--contain">
+      <img src="../assets/img/case-studies/buddhify-redesign/homepage-redesign.png" width="2511" height="2421" alt="Homepage riprogettata di Buddhify con navigazione, titolo Meditation done differently, illustrazione e loghi della stampa.">
     </figure>
   </header>
 
@@ -70,6 +71,10 @@
       <div>
         <dt>Tipo di progetto</dt>
         <dd>Redesign</dd>
+      </div>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Progetto formativo · start2impact</dd>
       </div>
     </dl>
 
@@ -98,43 +103,51 @@
       <p>Dalla survey è emerso che il 68% delle persone coinvolte utilizzava già siti simili. Tra le esigenze raccolte c'era anche quella di arrivare velocemente ai contenuti, senza passare da troppe spiegazioni.</p>
       <p>Nelle prime bozze avevo aggiunto sezioni e riquadri, pensando di rendere il sito più completo. Riguardando le schermate, però, mi sono accorta che c'erano troppi elementi a contendersi l'attenzione.</p>
       <p>Ho quindi iniziato a semplificare: meno riquadri, una navigazione più chiara e più spazio alle informazioni importanti.</p>
-      <div class="cs-media-grid">
-        <figure>
-          <div class="cs-panel cs-panel--wide">
-            <video src="../assets/img/case-studies/buddhify-redesign/menu.mp4" controls muted playsinline preload="metadata" width="610" height="1322" aria-label="Un menu più semplice"></video>
-          </div>
-          <figcaption class="cs-note">
-            <span>Un menu più semplice</span>
-            <span>Le sezioni principali, subito a portata di mano.</span>
-          </figcaption>
-        </figure>
-        <figure>
-          <div class="cs-panel cs-panel--wide">
-            <video src="../assets/img/case-studies/buddhify-redesign/quotidianita.mp4" controls muted playsinline preload="metadata" width="610" height="1318" aria-label="Meditare nella vita di tutti i giorni"></video>
-          </div>
-          <figcaption class="cs-note">
-            <span>Meditare nella vita di tutti i giorni</span>
-            <span>Le pratiche adatte ai diversi momenti della giornata.</span>
-          </figcaption>
-        </figure>
-        <figure>
-          <div class="cs-panel cs-panel--wide">
-            <video src="../assets/img/case-studies/buddhify-redesign/offerta.mp4" controls muted playsinline preload="metadata" width="618" height="1334" aria-label="Un&#x27;offerta più chiara"></video>
-          </div>
-          <figcaption class="cs-note">
-            <span>Un'offerta più chiara</span>
-            <span>Tutte le informazioni per capire cosa offre Buddhify.</span>
-          </figcaption>
-        </figure>
-        <figure>
-          <div class="cs-panel cs-panel--wide">
-            <video src="../assets/img/case-studies/buddhify-redesign/pratica.mp4" controls muted playsinline preload="metadata" width="610" height="1318" aria-label="Trovare la pratica giusta"></video>
-          </div>
-          <figcaption class="cs-note">
-            <span>Trovare la pratica giusta</span>
-            <span>Categorie organizzate per esplorare le meditazioni.</span>
-          </figcaption>
-        </figure>
+      <div class="cs-carousel" role="group" aria-label="Video della soluzione">
+        <div class="cs-carousel__controls" role="group" aria-label="Paginazione dei video" hidden>
+          <button type="button" aria-controls="buddhify-video-slides" aria-label="Vai al video 1 di 4" aria-current="true"></button>
+          <button type="button" aria-controls="buddhify-video-slides" aria-label="Vai al video 2 di 4"></button>
+          <button type="button" aria-controls="buddhify-video-slides" aria-label="Vai al video 3 di 4"></button>
+          <button type="button" aria-controls="buddhify-video-slides" aria-label="Vai al video 4 di 4"></button>
+        </div>
+        <ul class="cs-carousel__track" id="buddhify-video-slides" role="list" aria-label="Scorri i video della soluzione" tabindex="0">
+          <li aria-label="1 di 4">
+            <figure>
+              <video src="../assets/img/case-studies/buddhify-redesign/menu.mp4" controls muted playsinline preload="metadata" width="610" height="1322" aria-label="Un menu più semplice"></video>
+              <figcaption class="cs-note">
+                <span>Un menu più semplice</span>
+                <span>Le sezioni principali, subito a portata di mano.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li aria-label="2 di 4">
+            <figure>
+              <video src="../assets/img/case-studies/buddhify-redesign/quotidianita.mp4" controls muted playsinline preload="metadata" width="610" height="1318" aria-label="Meditare nella vita di tutti i giorni"></video>
+              <figcaption class="cs-note">
+                <span>Meditare nella vita di tutti i giorni</span>
+                <span>Le pratiche adatte ai diversi momenti della giornata.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li aria-label="3 di 4">
+            <figure>
+              <video src="../assets/img/case-studies/buddhify-redesign/offerta.mp4" controls muted playsinline preload="metadata" width="618" height="1334" aria-label="Un&#x27;offerta più chiara"></video>
+              <figcaption class="cs-note">
+                <span>Un'offerta più chiara</span>
+                <span>Tutte le informazioni per capire cosa offre Buddhify.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li aria-label="4 di 4">
+            <figure>
+              <video src="../assets/img/case-studies/buddhify-redesign/pratica.mp4" controls muted playsinline preload="metadata" width="610" height="1318" aria-label="Trovare la pratica giusta"></video>
+              <figcaption class="cs-note">
+                <span>Trovare la pratica giusta</span>
+                <span>Categorie organizzate per esplorare le meditazioni.</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -165,7 +178,7 @@
       <p>Ho utilizzato Instrument Sans per i testi e organizzato pulsanti, schede e altri elementi ricorrenti in componenti Figma.</p>
       <p>Avere questi elementi a disposizione mi ha aiutata a mantenere le schermate coerenti e a modificare più facilmente quello che non funzionava.</p>
       <figure class="cs-media">
-        <img src="../assets/img/case-studies/buddhify-redesign/design-system.png" width="2048" height="1102" loading="lazy" alt="Design system di Buddhify con colori, caratteri e componenti.">
+        <img src="../assets/img/case-studies/buddhify-redesign/design-system-components.png" width="4623" height="2487" loading="lazy" alt="Design system di Buddhify con barra dei filtri, card membership e meditazione, pulsanti, pesi di Instrument Sans e palette cromatica.">
       </figure>
     </section>
 
@@ -203,9 +216,11 @@
     </template>
 
     <div class="cs-section cs-section--closing">
-      <a class="cs-button" href="https://www.figma.com/design/6MFzn47GUPP7Na7gddbODw/Buddhify?node-id=2513-927&amp;t=2IogrsCCOIGJL1GM-1" target="_blank" rel="noopener">
-        <span class="cs-button__label">Fatti un giro nel prototipo su Figma</span>
-        <span class="visually-hidden">(si apre in una nuova scheda)</span>
+      <a class="cs-button cs-button--prototype" href="https://www.figma.com/design/6MFzn47GUPP7Na7gddbODw/Buddhify?node-id=2513-927&amp;t=2IogrsCCOIGJL1GM-1" target="_blank" rel="noopener" aria-label="Esplora il prototipo in Figma, Fatti un giro! (si apre in una nuova scheda)">
+        <span class="cs-button__swap" aria-hidden="true">
+          <span>Esplora il prototipo in Figma</span>
+          <span>Fatti un giro!</span>
+        </span>
       </a>
     </div>
   </main>

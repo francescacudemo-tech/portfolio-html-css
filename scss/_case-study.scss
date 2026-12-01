@@ -26,6 +26,7 @@ $cs-col: 760px;              // colonna unica (più aria ai lati)
 $cs-side: clamp(20px, 6vw, 64px);  // margine minimo ai lati
 $cs-radius: 18px;
 $cs-ease: cubic-bezier(.22, 1, .36, 1);
+$cs-carousel-vertical: 900px;
 
 @mixin cs-col {
   width: min(#{$cs-col}, 100% - 2 * #{$cs-side});
@@ -169,9 +170,17 @@ body.case-study {
 .cs-meta {
   @include cs-col;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px 60px;
-  margin-block: clamp(24px, 4vw, 36px) 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+  margin-block: clamp(#{$space-4}, 5vw, #{$space-5}) 0;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 
   dt {
     margin-bottom: 8px;
@@ -185,14 +194,10 @@ body.case-study {
   dd {
     margin: 0;
     color: var(--cs-text);
+    font-family: $font-sans;
     font-size: 16px;
     font-weight: 400;
     line-height: 1.6;
-  }
-
-  @media (max-width: $bp-md - 1px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
   }
 }
 
@@ -258,18 +263,126 @@ body.case-study {
   }
 }
 
-.cs-media-grid {
+.cs-carousel {
+  --cs-video-width: 260px;
+  --cs-slide-gap: 0px;
   display: grid;
-  gap: clamp(16px, 3vw, 24px);
-  margin-top: 24px;
+  justify-items: center;
+  gap: $space-3;
+  margin-block-start: $space-4;
 
-  > figure {
+  &__track {
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    gap: var(--cs-slide-gap);
+    width: min(100%, var(--cs-video-width));
     margin: 0;
-    min-width: 0;
+    padding: 0;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    list-style: none;
+
+    > li {
+      min-width: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
   }
 
-  @media (min-width: #{$bp-md}) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  figure {
+    display: grid;
+    justify-items: center;
+    margin: 0;
+  }
+
+  video {
+    display: block;
+    width: min(100%, var(--cs-video-width));
+    height: auto;
+    aspect-ratio: 610 / 1322;
+    object-fit: contain;
+    border-radius: $cs-radius;
+    background: var(--cs-surface);
+  }
+
+  &__controls:not([hidden]) {
+    order: 1;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 999px;
+    background: var(--cs-surface);
+  }
+
+  &__controls button {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cs-label);
+    cursor: pointer;
+
+    &::before {
+      width: 8px;
+      height: 8px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      content: '';
+    }
+
+    &[aria-current="true"] {
+      color: var(--cs-heading);
+
+      &::before {
+        background: currentColor;
+      }
+    }
+  }
+
+  :is(&__track, &__controls button):focus-visible {
+    outline: 2px solid var(--cs-heading);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: $cs-carousel-vertical) {
+    --cs-video-width: 270px;
+    --cs-slide-gap: 10px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    justify-items: stretch;
+    gap: $space-4;
+
+    &__track {
+      width: 100%;
+      height: calc(var(--cs-video-width) * 1322 / 610);
+      grid-column: 2;
+      grid-row: 1;
+      grid-auto-columns: auto;
+      grid-auto-flow: row;
+      grid-auto-rows: 100%;
+      overflow: hidden auto;
+      scroll-snap-type: y mandatory;
+    }
+
+    &__controls:not([hidden]) {
+      order: 0;
+      grid-column: 1;
+      grid-row: 1;
+      flex-direction: column;
+    }
+
+    figure {
+      grid-template-columns: var(--cs-video-width) minmax(0, 250px);
+      justify-content: center;
+      align-items: center;
+      gap: clamp(#{$space-4}, 4vw, 56px);
+    }
   }
 }
 
@@ -293,10 +406,6 @@ body.case-study {
     height: auto;
     border-radius: 28px;
     background: #ffffff;
-  }
-
-  &--wide video {
-    width: min(240px, 100%);
   }
 }
 
@@ -353,7 +462,7 @@ body.case-study {
   }
 }
 
-:is(.about-footer, .case-study--buddhify-guide) .cs-button--home {
+:is(.about-footer, .case-study--editorial) .cs-button--home {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -415,23 +524,8 @@ body.case-study {
   --footer-credit-size: 14px;
 }
 
-body.case-study--buddhify-guide {
+body.case-study--editorial {
   font-family: $font-sans;
-
-  .cs-cover {
-    --cs-cover-background: #faf8ff;
-  }
-
-  @media (min-width: $bp-md) {
-    .cs-meta {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: $space-5;
-
-      > :nth-child(4) {
-        grid-column: span 2;
-      }
-    }
-  }
 
   .cs-eyebrow,
   .reflection-accordion summary {
@@ -451,6 +545,32 @@ body.case-study--buddhify-guide {
 
   .cs-note {
     @include editorial-caption(var(--cs-heading));
+  }
+
+  @media (min-width: $cs-carousel-vertical) {
+    .cs-carousel .cs-note {
+      margin-block-start: 0;
+    }
+  }
+
+  .cs-footer {
+    padding-block-start: clamp(24px, 3vw, 32px);
+  }
+}
+
+.case-study--buddhify-redesign {
+  .cs-cover {
+    --cs-cover-background: #f7f3ee;
+  }
+
+  [aria-labelledby="iterazione"] .cs-media + .cs-media {
+    margin-block-start: $space-5;
+  }
+}
+
+body.case-study--buddhify-guide {
+  .cs-cover {
+    --cs-cover-background: #faf8ff;
   }
 
   .cs-media__zoom {
@@ -476,10 +596,6 @@ body.case-study--buddhify-guide {
 
   .reflection-accordion__group + .reflection-accordion__group {
     margin-top: clamp(#{$space-3 * 2}, 5vw, #{$space-4 * 2});
-  }
-
-  .cs-footer {
-    padding-block-start: clamp(24px, 3vw, 32px);
   }
 }
 
