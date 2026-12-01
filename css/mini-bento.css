@@ -9,6 +9,7 @@ html:has(.mini-bento__dialog[open]) {
   --menu-backdrop: color-mix(in srgb, #0e0d14 10%, transparent);
   --menu-top: 24px;
   --menu-hover: var(--dusty-rose);
+  --menu-item-hover: #f3e6e9;
   position: sticky;
   z-index: 100;
   top: 0;
@@ -263,7 +264,7 @@ html:has(.mini-bento__dialog[open]) {
     background-color: var(--menu-hover);
   }
   .mini-bento__projects a:hover, .mini-bento__cv:hover {
-    background-color: var(--dusty-rose);
+    background-color: var(--menu-item-hover);
     color: var(--cherry);
   }
   .mini-bento__about:hover .mini-bento__pupil {
