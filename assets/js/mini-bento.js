@@ -18,7 +18,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     <button class="mini-bento__trigger" type="button" aria-label="Apri la navigazione"
       aria-haspopup="dialog" aria-expanded="false" aria-controls="mini-bento-dialog">${icon(hamburger)}</button>
     <dialog id="mini-bento-dialog" class="mini-bento__dialog" aria-label="Navigazione del portfolio">
-      <div class="mini-bento__shell" tabindex="-1" autofocus>
+      <div class="mini-bento__viewport">
         <nav class="mini-bento__panel" aria-label="Portfolio">
           <div class="mini-bento__surface" aria-hidden="true"></div>
           <a class="mini-bento__home" href="${home}" aria-label="Home">${icon(house)}</a>
@@ -68,17 +68,15 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
           </div>
           <a class="mini-bento__cv" href="${curriculum}" target="_blank" rel="noopener noreferrer" aria-label="Curriculum (PDF, si apre in una nuova scheda)"><span>Curriculum</span></a>
         </nav>
-        <button class="mini-bento__close" type="button" aria-label="Chiudi la navigazione">${icon(cross)}</button>
       </div>
     </dialog>`;
 
   const trigger = menu.querySelector('.mini-bento__trigger');
   const dialog = menu.querySelector('dialog');
-  const shell = menu.querySelector('.mini-bento__shell');
+  const viewport = menu.querySelector('.mini-bento__viewport');
   const homeLink = menu.querySelector('.mini-bento__home');
-  const closeButton = menu.querySelector('.mini-bento__close');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const panel = shell.querySelector('.mini-bento__panel');
+  const panel = viewport.querySelector('.mini-bento__panel');
   const surface = panel.querySelector('.mini-bento__surface');
   const star = panel.querySelector('.mini-bento__star');
   const tiles = [
@@ -89,7 +87,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
   ];
   const timing = { duration: 540, fill: 'both' };
   let animations = [];
-  let closing = false;
+  let transitioning = false;
   const currentPage = [...panel.querySelectorAll('[data-page]')]
     .find(link => link.dataset.page === menu.dataset.currentPage);
   currentPage?.setAttribute('aria-current', 'page');
@@ -117,7 +115,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     const y = origin.top - destination.top;
     const radius = getComputedStyle(panel).borderRadius;
     const animations = [
-      shell.animate([
+      panel.animate([
         { transform: `translate(${x}px, calc(${y}px + var(--menu-scroll-shift, 0px)))`, easing },
         { transform: 'none', offset: .78 },
         { transform: 'none' }
@@ -149,8 +147,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     ], timing));
     for (const [element, offset, from, to] of [
       [homeLink, .52, 'translateY(0)', 'translateY(0)'],
-      [star, .65, 'translateY(12px) scaleX(-1)', 'translateY(0) scaleX(-1)'],
-      [closeButton, .69, 'translateY(-8px)', 'translateY(0)']
+      [star, .65, 'translateY(12px) scaleX(-1)', 'translateY(0) scaleX(-1)']
     ]) {
       animations.push(element.animate([
         { opacity: 0, transform: from },
@@ -161,75 +158,80 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     return animations;
   }
 
-  trigger.addEventListener('click', event => {
+  function setExpanded(expanded) {
+    trigger.setAttribute('aria-expanded', String(expanded));
+    trigger.setAttribute('aria-label', expanded ? 'Chiudi la navigazione' : 'Apri la navigazione');
+    trigger.querySelector('svg').innerHTML = expanded ? cross : hamburger;
+  }
+
+  async function openMenu(fromKeyboard) {
+    // Lo stesso pulsante entra nel dialog per restare interattivo nel livello modale.
+    dialog.prepend(trigger);
     dialog.showModal();
-    dialog.scrollTop = 0;
-    trigger.setAttribute('aria-expanded', 'true');
+    viewport.scrollTop = 0;
+    setExpanded(true);
     setPupilShift();
-    if (!reduceMotion.matches && typeof shell.animate === 'function') animations = spreadStack();
-    if (event.detail === 0) homeLink.focus({ preventScroll: true });
-  });
+    if (fromKeyboard) homeLink.focus({ preventScroll: true });
+
+    if (reduceMotion.matches || typeof panel.animate !== 'function') return;
+    transitioning = true;
+    dialog.setAttribute('aria-busy', 'true');
+    animations = spreadStack();
+    await Promise.allSettled(animations.map(animation => animation.finished));
+    dialog.removeAttribute('aria-busy');
+    transitioning = false;
+  }
 
   async function closeMenu() {
-    if (!dialog.open || closing) return;
+    if (!dialog.open || transitioning) return;
 
-    closing = true;
-    if (!reduceMotion.matches) {
-      // Se la X ha richiesto uno scroll, il ritorno punta ancora alla pillola fissa.
-      if (animations[0]?.playState === 'finished') {
-        shell.style.setProperty('--menu-scroll-shift', `${dialog.scrollTop}px`);
-      }
+    transitioning = true;
+    dialog.setAttribute('aria-busy', 'true');
+    if (!reduceMotion.matches && animations.length) {
+      // Il pannello torna verso la pillola anche dopo averlo fatto scorrere.
+      panel.style.setProperty('--menu-scroll-shift', `${viewport.scrollTop}px`);
       animations.forEach(animation => {
         animation.reverse();
         animation.updatePlaybackRate(-1.35);
       });
       await Promise.allSettled(animations.map(animation => animation.finished));
     }
-    dialog.close();
-  }
 
-  dialog.addEventListener('close', () => {
+    dialog.close();
+    dialog.before(trigger);
+    setExpanded(false);
     animations.forEach(animation => animation.cancel());
     animations = [];
-    shell.style.removeProperty('--menu-scroll-shift');
-    closing = false;
-    trigger.setAttribute('aria-expanded', 'false');
-    requestAnimationFrame(() => {
-      if (!dialog.open) trigger.focus({ preventScroll: true });
-    });
+    panel.style.removeProperty('--menu-scroll-shift');
+    dialog.removeAttribute('aria-busy');
+    transitioning = false;
+    trigger.focus({ preventScroll: true });
+  }
+
+  trigger.addEventListener('click', event => {
+    if (transitioning) return;
+    if (dialog.open) closeMenu();
+    else openMenu(event.detail === 0);
   });
 
-  closeButton.addEventListener('click', closeMenu);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     closeMenu();
   });
 
   let pressedOutside = false;
-  let pressedOnClosedTrigger = false;
-  const outsideMenu = target => !panel.contains(target) && !closeButton.contains(target);
+  const outsideMenu = target => !panel.contains(target) && !trigger.contains(target);
   dialog.addEventListener('pointerdown', event => {
     pressedOutside = outsideMenu(event.target);
-    const { left, right, top, bottom } = trigger.getBoundingClientRect();
-    pressedOnClosedTrigger = dialog.scrollTop === 0
-      && event.clientX >= left && event.clientX <= right
-      && event.clientY >= top && event.clientY <= bottom;
   });
   dialog.addEventListener('pointerup', event => {
     pressedOutside = pressedOutside && outsideMenu(event.target);
   });
   dialog.addEventListener('pointercancel', () => {
     pressedOutside = false;
-    pressedOnClosedTrigger = false;
   });
   dialog.addEventListener('click', event => {
-    // Il browser può indirizzare il tap a un link vicino mentre le card si aprono.
-    if (pressedOnClosedTrigger && event.detail > 0) {
-      event.preventDefault();
-      shell.focus({ preventScroll: true });
-    }
     if (pressedOutside && outsideMenu(event.target)) closeMenu();
     pressedOutside = false;
-    pressedOnClosedTrigger = false;
   });
 }

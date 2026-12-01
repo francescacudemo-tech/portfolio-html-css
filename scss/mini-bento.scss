@@ -9,7 +9,10 @@ html:has(.mini-bento__dialog[open]) {
   --menu-neutral: #{$home-bg};
   --menu-stack: cubic-bezier(.2, .8, .3, 1.045);
   --menu-backdrop: color-mix(in srgb, #{$d-home-bg} 10%, transparent);
-  --menu-top: 24px;                   // hamburger e menu aperto alla stessa distanza
+  --menu-top: 24px;
+  --menu-button-width: 72px;
+  --menu-button-height: 44px;
+  --menu-panel-gap: 8px;
   --menu-hover: var(--dusty-rose);
   --menu-item-hover: #f3e6e9;          // progetti e Curriculum, uguale nei due temi
   position: sticky;
@@ -76,23 +79,20 @@ html:has(.mini-bento__dialog[open]) {
     stroke-linejoin: round;
   }
 
-  // Menu provvisorio (link «Home» nell'HTML): se il browser può creare il
-  // menu, lo script nell'<head> aggiunge .has-mini-bento a <html> prima del
-  // primo rendering e il link viene disegnato identico all'hamburger, così la
-  // sostituzione non si vede. Senza JavaScript resta la linguetta «Home».
+  // Durante il caricamento del modulo la pillola è solo visiva.
+  // Senza JavaScript la linguetta «Home» rimane un link.
   .has-mini-bento & > .cs-pill {
     top: var(--menu-top);
 
-    a {
+    a { display: none; }
+
+    &::before {
+      content: '';
       display: block;
-      width: 72px;
-      height: 44px;
-      padding: 0;
+      width: var(--menu-button-width);
+      height: var(--menu-button-height);
       border-radius: 999px;
       background: var(--menu-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23800f2f' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M3 12h18M3 18h18'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
-      color: transparent;
-      font-size: 0;
-      text-decoration: none;
     }
   }
 
@@ -100,13 +100,10 @@ html:has(.mini-bento__dialog[open]) {
     position: fixed;
     z-index: 100;
     top: var(--menu-top);
-    left: 50%;
-    width: 72px;
+    left: 50vw;
+    width: var(--menu-button-width);
+    height: var(--menu-button-height);
     transform: translateX(-50%);
-
-    &[aria-expanded='true'] {
-      visibility: hidden;
-    }
   }
 
   &__dialog {
@@ -117,28 +114,29 @@ html:has(.mini-bento__dialog[open]) {
     height: 100%;
     max-height: none;
     margin: 0;
-    padding: var(--menu-top) clamp(10px, 3vw, 24px) 16px;
+    padding: 0;
     border: 0;
-    overflow: auto;
+    overflow: hidden;
     background: var(--menu-backdrop);
     color: inherit;
-    overscroll-behavior: contain;
 
     &[open] { display: block; }
+
+    &[aria-busy='true'] .mini-bento__viewport {
+      pointer-events: none;
+    }
 
     &::backdrop {
       background: transparent;
     }
   }
 
-  &__shell {
-    display: grid;
-    justify-items: center;
-    gap: 10px;
-    width: min(100%, 520px);
-    margin: 0 auto;
-
-    &:focus { outline: none; }
+  &__viewport {
+    position: absolute;
+    inset: calc(var(--menu-top) + var(--menu-button-height) + var(--menu-panel-gap)) 0 0;
+    padding: 0 clamp(10px, 3vw, 24px) 16px;
+    overflow: auto;
+    overscroll-behavior: contain;
   }
 
   &__panel {
@@ -150,8 +148,8 @@ html:has(.mini-bento__dialog[open]) {
     grid-template-areas: 'home home' 'projects about' 'projects contacts' 'cv cv';
     grid-template-rows: 44px auto var(--menu-band) var(--menu-band);
     gap: 8px;
-    width: 100%;
-    // La Home inizia 4px sotto il bordo inferiore della pillola chiusa.
+    width: min(100%, 520px);
+    margin: 0 auto;
     padding: 48px 16px 16px;
     border-radius: 28px;
 

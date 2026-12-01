@@ -8,6 +8,9 @@ html:has(.mini-bento__dialog[open]) {
   --menu-stack: cubic-bezier(.2, .8, .3, 1.045);
   --menu-backdrop: color-mix(in srgb, #0e0d14 10%, transparent);
   --menu-top: 24px;
+  --menu-button-width: 72px;
+  --menu-button-height: 44px;
+  --menu-panel-gap: 8px;
   --menu-hover: var(--dusty-rose);
   --menu-item-hover: #f3e6e9;
   position: sticky;
@@ -67,26 +70,24 @@ html:has(.mini-bento__dialog[open]) {
   top: var(--menu-top);
 }
 .has-mini-bento .mini-bento > .cs-pill a {
+  display: none;
+}
+.has-mini-bento .mini-bento > .cs-pill::before {
+  content: "";
   display: block;
-  width: 72px;
-  height: 44px;
-  padding: 0;
+  width: var(--menu-button-width);
+  height: var(--menu-button-height);
   border-radius: 999px;
   background: var(--menu-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23800f2f' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M3 12h18M3 18h18'/%3E%3C/svg%3E") center/22px 22px no-repeat;
-  color: transparent;
-  font-size: 0;
-  text-decoration: none;
 }
 .mini-bento__trigger {
   position: fixed;
   z-index: 100;
   top: var(--menu-top);
-  left: 50%;
-  width: 72px;
+  left: 50vw;
+  width: var(--menu-button-width);
+  height: var(--menu-button-height);
   transform: translateX(-50%);
-}
-.mini-bento__trigger[aria-expanded=true] {
-  visibility: hidden;
 }
 .mini-bento__dialog {
   position: fixed;
@@ -96,28 +97,27 @@ html:has(.mini-bento__dialog[open]) {
   height: 100%;
   max-height: none;
   margin: 0;
-  padding: var(--menu-top) clamp(10px, 3vw, 24px) 16px;
+  padding: 0;
   border: 0;
-  overflow: auto;
+  overflow: hidden;
   background: var(--menu-backdrop);
   color: inherit;
-  overscroll-behavior: contain;
 }
 .mini-bento__dialog[open] {
   display: block;
 }
+.mini-bento__dialog[aria-busy=true] .mini-bento__viewport {
+  pointer-events: none;
+}
 .mini-bento__dialog::backdrop {
   background: transparent;
 }
-.mini-bento__shell {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  width: min(100%, 520px);
-  margin: 0 auto;
-}
-.mini-bento__shell:focus {
-  outline: none;
+.mini-bento__viewport {
+  position: absolute;
+  inset: calc(var(--menu-top) + var(--menu-button-height) + var(--menu-panel-gap)) 0 0;
+  padding: 0 clamp(10px, 3vw, 24px) 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 .mini-bento__panel {
   --menu-band: 48px;
@@ -128,7 +128,8 @@ html:has(.mini-bento__dialog[open]) {
   grid-template-areas: "home home" "projects about" "projects contacts" "cv cv";
   grid-template-rows: 44px auto var(--menu-band) var(--menu-band);
   gap: 8px;
-  width: 100%;
+  width: min(100%, 520px);
+  margin: 0 auto;
   padding: 48px 16px 16px;
   border-radius: 28px;
 }
