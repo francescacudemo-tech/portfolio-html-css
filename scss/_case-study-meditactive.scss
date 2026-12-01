@@ -2,42 +2,70 @@
 // Case study MeditActive: solo le differenze rispetto ai
 // componenti condivisi di _case-study.scss (case-study--editorial).
 //
-//  - Concept: costruzione del logo a 520px e logo completo a 380px,
-//    centrati, 64px tra la prima didascalia e la seconda immagine
-//    (come la sezione Iterazione di Buddhify Redesign). Il logo
-//    completo ha il fondo trasparente: un fondo bianco lo tiene
-//    leggibile anche nel tema scuro, senza toccarne i colori.
+//  - Concept: costruzione del logo e logo completo affiancati come
+//    due figure indipendenti, colonne 400 + 32 + 328 = 760px dentro
+//    la griglia editoriale (su tablet si riducono in proporzione).
+//    Immagini centrate in verticale, didascalie allineate alla stessa
+//    altezza (subgrid) e a 16px dall'area delle immagini.
+//    Sotto i 600px le due figure vanno una sotto l'altra.
+//    Il logo completo ha il fondo trasparente: un fondo bianco lo
+//    tiene leggibile nel tema scuro (nel tema chiaro non si vede).
 //  - Sistema visivo: sottotitoli Logo, Palette e Tipografia in
 //    Syne cherry 24px, separati di 56px dalla sottosezione prima
 //  - Varianti del logo: due immagini dello stesso gruppo a 24px
+//  - Applicazioni: mockup social a 672px (88% della griglia), centrati
 // Le immagini restano width: 100% e height: auto (da .cs-media).
 // ============================================================
 @use 'variables' as *;
 
+$meditactive-pair-stack: 599px;
+
 .case-study--meditactive {
-  // Immagini del concept: più strette della colonna, proporzioni originali
-  .cs-media--construction,
-  .cs-media--logo {
-    margin-inline: auto;
-  }
+  // ---------- Concept: due figure affiancate ----------
+  .cs-figure-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 400fr) minmax(0, 328fr);
+    grid-template-rows: auto auto;
+    gap: $space-3 32px;              // 16px immagini → didascalie, 32px tra le colonne
+    margin-block-start: 24px;
 
-  .cs-media--construction {
-    max-width: 520px;
-  }
+    > .cs-media {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;   // didascalie sulla stessa riga
+      margin: 0;
 
-  .cs-media--logo {
-    max-width: 380px;
+      > img {
+        align-self: center;
+      }
 
-    > img {
-      background-color: #ffffff;
+      > .cs-note {
+        margin-block-start: 0;       // la distanza la dà il gap della griglia
+      }
+    }
+
+    @media (max-width: $meditactive-pair-stack) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      gap: 40px;
+
+      > .cs-media {
+        display: block;
+        grid-row: auto;
+
+        > .cs-note {
+          margin-block-start: $space-3;
+        }
+      }
     }
   }
 
-  .cs-media--construction + .cs-media--logo {
-    margin-block-start: 64px;
+  .cs-figure-pair__logo > img {
+    background-color: #ffffff;
   }
 
-  // Sottotitoli del sistema visivo: stessa gerarchia per le tre sottosezioni
+  // ---------- Sistema visivo ----------
+  // Sottotitoli: stessa gerarchia per le tre sottosezioni
   .cs-h3--subsection {
     margin: 56px 0 12px;
     color: var(--cs-heading);
@@ -48,5 +76,11 @@
   // Seconda immagine delle varianti: stesso gruppo, più vicina
   .cs-media--grouped {
     margin-block-start: 24px;
+  }
+
+  // ---------- Applicazioni ----------
+  .cs-media--social {
+    max-width: 672px;
+    margin-inline: auto;
   }
 }

@@ -400,7 +400,21 @@ body.case-study {
     }
   }
 
-  :is(&__track, &__controls button):focus-visible {
+  &__playback:not([hidden]) {
+    order: 2;
+    justify-self: center;
+    min-height: 28px;
+    padding: 2px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--cs-heading);
+    font: 400 14px / 1.4 $font-sans;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  :is(&__track, &__controls button, &__playback):focus-visible {
     outline: 2px solid var(--cs-heading);
     outline-offset: 3px;
   }
@@ -453,6 +467,10 @@ body.case-study {
       grid-column: 1;
       grid-row: 1;
       flex-direction: column;
+    }
+
+    &__playback:not([hidden]) {
+      grid-column: 2;
     }
 
     figure {
@@ -642,7 +660,8 @@ body.case-study--editorial {
 
 .case-study--buddhify-redesign {
   .cs-cover {
-    --cs-cover-background: #f7f3ee;  }
+    --cs-cover-background: #f7f3ee;
+  }
 
   [aria-labelledby="iterazione"] .cs-media + .cs-media {
     margin-block-start: 64px;

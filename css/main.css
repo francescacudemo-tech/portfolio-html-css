@@ -2578,7 +2578,20 @@ body.case-study .skip-link {
 .cs-carousel__controls button[aria-current=true]::before {
   background: currentColor;
 }
-:is(.cs-carousel__track, .cs-carousel__controls button):focus-visible {
+.cs-carousel__playback:not([hidden]) {
+  order: 2;
+  justify-self: center;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cs-heading);
+  font: 400 14px/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(.cs-carousel__track, .cs-carousel__controls button, .cs-carousel__playback):focus-visible {
   outline: 2px solid var(--cs-heading);
   outline-offset: 3px;
 }
@@ -2627,6 +2640,9 @@ body.case-study .skip-link {
     grid-column: 1;
     grid-row: 1;
     flex-direction: column;
+  }
+  .cs-carousel__playback:not([hidden]) {
+    grid-column: 2;
   }
   .cs-carousel figure {
     gap: clamp(1.5rem, 3vw, 40px);
@@ -2876,21 +2892,41 @@ body.case-study--buddhify-guide .cs-media__zoom img {
   }
 }
 
-.case-study--meditactive .cs-media--construction,
-.case-study--meditactive .cs-media--logo {
-  margin-inline: auto;
+.case-study--meditactive .cs-figure-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 400fr) minmax(0, 328fr);
+  grid-template-rows: auto auto;
+  gap: 1rem 32px;
+  margin-block-start: 24px;
 }
-.case-study--meditactive .cs-media--construction {
-  max-width: 520px;
+.case-study--meditactive .cs-figure-pair > .cs-media {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  margin: 0;
 }
-.case-study--meditactive .cs-media--logo {
-  max-width: 380px;
+.case-study--meditactive .cs-figure-pair > .cs-media > img {
+  align-self: center;
 }
-.case-study--meditactive .cs-media--logo > img {
+.case-study--meditactive .cs-figure-pair > .cs-media > .cs-note {
+  margin-block-start: 0;
+}
+@media (max-width: 599px) {
+  .case-study--meditactive .cs-figure-pair {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 40px;
+  }
+  .case-study--meditactive .cs-figure-pair > .cs-media {
+    display: block;
+    grid-row: auto;
+  }
+  .case-study--meditactive .cs-figure-pair > .cs-media > .cs-note {
+    margin-block-start: 1rem;
+  }
+}
+.case-study--meditactive .cs-figure-pair__logo > img {
   background-color: #ffffff;
-}
-.case-study--meditactive .cs-media--construction + .cs-media--logo {
-  margin-block-start: 64px;
 }
 .case-study--meditactive .cs-h3--subsection {
   margin: 56px 0 12px;
@@ -2900,6 +2936,10 @@ body.case-study--buddhify-guide .cs-media__zoom img {
 }
 .case-study--meditactive .cs-media--grouped {
   margin-block-start: 24px;
+}
+.case-study--meditactive .cs-media--social {
+  max-width: 672px;
+  margin-inline: auto;
 }
 
 .reflection-accordion {

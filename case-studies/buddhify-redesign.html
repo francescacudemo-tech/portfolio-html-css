@@ -30,10 +30,10 @@
 
   <!-- Bootstrap 5 (solo CSS) + stili del sito compilati da Sass -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../css/main.css?v=87" rel="stylesheet">
+  <link href="../css/main.css?v=91" rel="stylesheet">
   <link href="../css/mini-bento.css?v=10" rel="stylesheet">
   <script type="module" src="../assets/js/mini-bento.js?v=10"></script>
-  <script src="../assets/js/case-study-carousel.js" defer></script>
+  <script src="../assets/js/case-study-carousel.js?v=2" defer></script>
 </head>
 <body class="case-study case-study--editorial case-study--buddhify-redesign">
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -134,7 +134,7 @@
         <ul class="cs-carousel__track" id="buddhify-video-slides" role="list" aria-label="Scorri i video della soluzione" tabindex="0">
           <li aria-label="1 di 4">
             <figure>
-              <video src="../assets/img/case-studies/buddhify-redesign/menu.mp4" controls muted playsinline preload="metadata" width="610" height="1322" aria-label="Un menu più semplice"></video>
+              <video src="../assets/img/case-studies/buddhify-redesign/menu.mp4" muted playsinline preload="metadata" width="610" height="1322" aria-label="Un menu più semplice"></video>
               <figcaption class="cs-carousel__copy">
                 <h3>Un menu più semplice</h3>
                 <p>Le sezioni principali, subito a portata di mano.</p>
@@ -143,7 +143,7 @@
           </li>
           <li aria-label="2 di 4">
             <figure>
-              <video src="../assets/img/case-studies/buddhify-redesign/quotidianita.mp4" controls muted playsinline preload="metadata" width="610" height="1318" aria-label="Meditare nella vita di tutti i giorni"></video>
+              <video src="../assets/img/case-studies/buddhify-redesign/quotidianita.mp4" muted playsinline preload="metadata" width="610" height="1318" aria-label="Meditare nella vita di tutti i giorni"></video>
               <figcaption class="cs-carousel__copy">
                 <h3>Meditare nella vita di tutti i giorni</h3>
                 <p>Le pratiche adatte ai diversi momenti della giornata.</p>
@@ -152,7 +152,7 @@
           </li>
           <li aria-label="3 di 4">
             <figure>
-              <video src="../assets/img/case-studies/buddhify-redesign/offerta.mp4" controls muted playsinline preload="metadata" width="618" height="1334" aria-label="Un&#x27;offerta più chiara"></video>
+              <video src="../assets/img/case-studies/buddhify-redesign/offerta.mp4" muted playsinline preload="metadata" width="618" height="1334" aria-label="Un&#x27;offerta più chiara"></video>
               <figcaption class="cs-carousel__copy">
                 <h3>Un'offerta più chiara</h3>
                 <p>Tutte le informazioni per capire cosa offre Buddhify.</p>
@@ -161,7 +161,7 @@
           </li>
           <li aria-label="4 di 4">
             <figure>
-              <video src="../assets/img/case-studies/buddhify-redesign/pratica.mp4" controls muted playsinline preload="metadata" width="610" height="1318" aria-label="Trovare la pratica giusta"></video>
+              <video src="../assets/img/case-studies/buddhify-redesign/pratica.mp4" muted playsinline preload="metadata" width="610" height="1318" aria-label="Trovare la pratica giusta"></video>
               <figcaption class="cs-carousel__copy">
                 <h3>Trovare la pratica giusta</h3>
                 <p>Categorie organizzate per esplorare le meditazioni.</p>
@@ -169,6 +169,7 @@
             </figure>
           </li>
         </ul>
+        <button class="cs-carousel__playback" type="button" aria-controls="buddhify-video-slides" hidden>Avvia riproduzione automatica</button>
       </div>
     </section>
 
