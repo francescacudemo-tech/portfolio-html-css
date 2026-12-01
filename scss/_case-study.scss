@@ -723,13 +723,10 @@ body.case-study--buddhify-guide {
   }
 }
 
+// Gallerie Stitch e Figma: stesso schema (4 colonne, 2 su mobile)
 .cs-screen-gallery {
-  --gallery-gap: #{$space-3};
-  --gallery-columns: 3;
-
-  &--figma {
-    --gallery-columns: 2;
-  }
+  --gallery-gap: clamp(16px, 2vw, 24px);
+  --gallery-columns: 4;
 
   &__items {
     display: flex;
@@ -746,7 +743,15 @@ body.case-study--buddhify-guide {
   }
 
   @media (max-width: $bp-sm - 1px) {
-    --gallery-columns: 2;
+    &--stitch,
+    &--figma {
+      --gallery-columns: 2;
+    }
+
+    &__items {
+      width: min(100%, 23.5rem);
+      margin-inline: auto;
+    }
   }
 }
 

@@ -2857,11 +2857,8 @@ body.case-study--buddhify-guide .cs-media__zoom img {
 }
 
 .cs-screen-gallery {
-  --gallery-gap: 1rem;
-  --gallery-columns: 3;
-}
-.cs-screen-gallery--figma {
-  --gallery-columns: 2;
+  --gallery-gap: clamp(16px, 2vw, 24px);
+  --gallery-columns: 4;
 }
 .cs-screen-gallery__items {
   display: flex;
@@ -2876,8 +2873,12 @@ body.case-study--buddhify-guide .cs-media__zoom img {
   height: auto;
 }
 @media (max-width: 575px) {
-  .cs-screen-gallery {
+  .cs-screen-gallery--stitch, .cs-screen-gallery--figma {
     --gallery-columns: 2;
+  }
+  .cs-screen-gallery__items {
+    width: min(100%, 23.5rem);
+    margin-inline: auto;
   }
 }
 
