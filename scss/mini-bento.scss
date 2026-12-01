@@ -76,6 +76,26 @@ html:has(.mini-bento__dialog[open]) {
     stroke-linejoin: round;
   }
 
+  // Menu provvisorio (link «Home» nell'HTML): se il browser può creare il
+  // menu, lo script nell'<head> aggiunge .has-mini-bento a <html> prima del
+  // primo rendering e il link viene disegnato identico all'hamburger, così la
+  // sostituzione non si vede. Senza JavaScript resta la linguetta «Home».
+  .has-mini-bento & > .cs-pill {
+    top: var(--menu-top);
+
+    a {
+      display: block;
+      width: 72px;
+      height: 44px;
+      padding: 0;
+      border-radius: 999px;
+      background: var(--menu-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23800f2f' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M3 12h18M3 18h18'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+      color: transparent;
+      font-size: 0;
+      text-decoration: none;
+    }
+  }
+
   &__trigger {
     position: fixed;
     z-index: 100;
