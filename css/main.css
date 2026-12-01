@@ -2982,6 +2982,14 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   }
 }
 
+.case-study--meditactive .cs-media > picture {
+  display: contents;
+}
+.case-study--meditactive .cs-media > picture > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .case-study--meditactive .cs-figure-pair {
   display: grid;
   grid-template-columns: minmax(0, 400fr) minmax(0, 328fr);
@@ -2995,7 +3003,8 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   grid-template-rows: subgrid;
   margin: 0;
 }
-.case-study--meditactive .cs-figure-pair > .cs-media > img {
+.case-study--meditactive .cs-figure-pair > .cs-media > img,
+.case-study--meditactive .cs-figure-pair > .cs-media > picture > img {
   align-self: center;
 }
 .case-study--meditactive .cs-figure-pair > .cs-media > .cs-note {
@@ -3014,9 +3023,6 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   .case-study--meditactive .cs-figure-pair > .cs-media > .cs-note {
     margin-block-start: 1rem;
   }
-}
-.case-study--meditactive .cs-figure-pair__logo > img {
-  background-color: #ffffff;
 }
 .case-study--meditactive .cs-h3--subsection {
   margin: 56px 0 12px;

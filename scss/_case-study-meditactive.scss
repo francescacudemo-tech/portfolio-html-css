@@ -8,8 +8,9 @@
 //    Immagini centrate in verticale, didascalie allineate alla stessa
 //    altezza (subgrid) e a 16px dall'area delle immagini.
 //    Sotto i 600px le due figure vanno una sotto l'altra.
-//    Il logo completo ha il fondo trasparente: un fondo bianco lo
-//    tiene leggibile nel tema scuro (nel tema chiaro non si vede).
+//    Logo completo e tipografia hanno il fondo trasparente: nel tema
+//    scuro <picture> carica la variante con testo Porcelain (*-dark.png),
+//    con il viola del simbolo invariato. Nessun riquadro né filtro.
 //  - Sistema visivo: sottotitoli Logo, Palette e Tipografia in
 //    Syne cherry 24px, separati di 56px dalla sottosezione prima
 //  - Varianti del logo: due immagini dello stesso gruppo a 24px
@@ -21,6 +22,18 @@
 $meditactive-pair-stack: 599px;
 
 .case-study--meditactive {
+  // <picture> per le varianti chiara/scura: l'immagine resta l'elemento
+  // impaginato, con gli stessi stili delle altre immagini
+  .cs-media > picture {
+    display: contents;
+
+    > img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
   // ---------- Concept: due figure affiancate ----------
   .cs-figure-pair {
     display: grid;
@@ -35,7 +48,8 @@ $meditactive-pair-stack: 599px;
       grid-template-rows: subgrid;   // didascalie sulla stessa riga
       margin: 0;
 
-      > img {
+      > img,
+      > picture > img {
         align-self: center;
       }
 
@@ -58,10 +72,6 @@ $meditactive-pair-stack: 599px;
         }
       }
     }
-  }
-
-  .cs-figure-pair__logo > img {
-    background-color: #ffffff;
   }
 
   // ---------- Sistema visivo ----------
