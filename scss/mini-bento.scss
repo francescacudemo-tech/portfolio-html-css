@@ -197,9 +197,12 @@ html:has(.mini-bento__dialog[open]) {
     }
   }
 
+  // Voci distribuite in modo uniforme: 4px tra titolo e prima voce,
+  // 6px in fondo, così il testo ha circa 20px sopra la prima voce e
+  // sotto l'ultima. L'altezza totale resta quella di prima (189,4px).
   &__projects {
     grid-area: projects;
-    padding: 12px 16px;
+    padding: 12px 16px 6px;
     border-radius: 12px;
     background: var(--menu-neutral);
 
@@ -229,7 +232,7 @@ html:has(.mini-bento__dialog[open]) {
       justify-content: space-between;
       gap: 8px;
       height: 100%;
-      min-height: 48px;
+      min-height: 50px;            // + divisore da 1px: righe da 51px
       margin-inline: -8px;
       padding: 12px 8px;
       border-radius: 8px;
@@ -255,7 +258,7 @@ html:has(.mini-bento__dialog[open]) {
     > span {
       position: relative;
       z-index: 1;
-      padding-inline: 12px;
+      padding-inline: 12px 24px;     // spazio riservato al pallino
     }
 
     @media (max-width: 420px) {
@@ -277,10 +280,12 @@ html:has(.mini-bento__dialog[open]) {
     flex: 0 0 6px;
   }
 
+  // About: a destra come nei progetti, centrato sulla prima riga,
+  // sopra il fondo iris e lontano dalla mascotte
   &__about > span::after {
     position: absolute;
-    inset-inline-start: 4px;
-    inset-block-start: calc(.6em - 3px);
+    inset-inline-end: 12px;
+    inset-block-start: calc(.6em - 3px);   // metà della riga (line-height 1.2)
   }
 
   &__projects [aria-current='page'],

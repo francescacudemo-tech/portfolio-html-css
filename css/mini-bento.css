@@ -176,7 +176,7 @@ html:has(.mini-bento__dialog[open]) > body {
 }
 .mini-bento__projects {
   grid-area: projects;
-  padding: 12px 16px;
+  padding: 12px 16px 6px;
   border-radius: 12px;
   background: var(--menu-neutral);
 }
@@ -203,7 +203,7 @@ html:has(.mini-bento__dialog[open]) > body {
   justify-content: space-between;
   gap: 8px;
   height: 100%;
-  min-height: 48px;
+  min-height: 50px;
   margin-inline: -8px;
   padding: 12px 8px;
   border-radius: 8px;
@@ -228,7 +228,7 @@ html:has(.mini-bento__dialog[open]) > body {
 .mini-bento__about > span {
   position: relative;
   z-index: 1;
-  padding-inline: 12px;
+  padding-inline: 12px 24px;
 }
 @media (max-width: 420px) {
   .mini-bento__about {
@@ -248,7 +248,7 @@ html:has(.mini-bento__dialog[open]) > body {
 }
 .mini-bento__about > span::after {
   position: absolute;
-  inset-inline-start: 4px;
+  inset-inline-end: 12px;
   inset-block-start: calc(0.6em - 3px);
 }
 .mini-bento__projects [aria-current=page], .mini-bento__about[aria-current=page] > span {
