@@ -30,7 +30,7 @@
 
   <!-- Bootstrap 5 (solo CSS) + stili del sito compilati da Sass -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../css/main.css?v=85" rel="stylesheet">
+  <link href="../css/main.css?v=86" rel="stylesheet">
   <link href="../css/mini-bento.css?v=10" rel="stylesheet">
   <script type="module" src="../assets/js/mini-bento.js?v=10"></script>
   <script src="../assets/js/case-study-carousel.js" defer></script>
@@ -82,27 +82,48 @@
       <p class="cs-eyebrow">Contesto</p>
       <h2 class="cs-h2" id="contesto">Prima di disegnare, volevo capire</h2>
       <p>Buddhify propone meditazioni da ascoltare mentre cammini, durante una pausa o quando hai bisogno di fermarti un momento. Non serve necessariamente seguire una routine: puoi scegliere una pratica in base a quello che stai facendo o a come ti senti.</p>
-      <p>Prima di iniziare il redesign, ho preparato una survey per capire come le persone si orientano nei siti dedicati alla meditazione e cosa cercano quando li visitano.</p>
-      <p>Volevo confrontare le mie impressioni sul sito con le risposte di altre persone, prima di decidere cosa cambiare.</p>
+      <p>Prima di iniziare il redesign, ho analizzato il sito su desktop e mobile utilizzando le euristiche di Nielsen. Ho ricostruito la sitemap per capire come erano organizzati i contenuti e ho confrontato Buddhify con Headspace, Calm e Meditopia.</p>
+      <p>Volevo però andare oltre le mie osservazioni. Ho quindi analizzato recensioni online e preparato un questionario di 17 domande, a cui hanno risposto 20 persone, per capire quali fossero le loro abitudini e cosa cercassero in un'app di meditazione.</p>
+      <figure class="cs-media cs-survey">
+        <ul class="cs-survey__grid" role="list">
+          <li>
+            <strong>80%</strong>
+            <p>Considera abbastanza o molto importante un'interfaccia semplice e intuitiva.</p>
+          </li>
+          <li>
+            <strong>75%</strong>
+            <p>Ritiene che una barra di ricerca renderebbe l'app più facile da usare.</p>
+          </li>
+          <li>
+            <strong>60%</strong>
+            <p>Preferirebbe provare gratuitamente un'app prima di acquistarla.</p>
+          </li>
+          <li>
+            <strong>60%</strong>
+            <p>Preferisce utilizzare lo smartphone per accedere a un'app di meditazione.</p>
+          </li>
+        </ul>
+        <figcaption class="cs-note">Questionario esplorativo · 20 partecipanti</figcaption>
+      </figure>
     </section>
 
     <section class="cs-section" aria-labelledby="problema">
       <p class="cs-eyebrow">Problema</p>
       <h2 class="cs-h2" id="problema">Quando trovare qualcosa richiede troppi passaggi</h2>
-      <p>Esplorando il sito e analizzando le risposte al questionario, ho individuato alcuni aspetti da migliorare.</p>
-      <p><strong>Navigazione</strong> - L'header conteneva diversi collegamenti e non era immediato capire da dove iniziare.</p>
-      <p><strong>Contenuti &amp; Accesso</strong> - Le informazioni sui contenuti disponibili e sulle modalità di accesso potevano essere presentate in modo più chiaro.</p>
-      <p><strong>Meditation Wheel </strong>- La ruota delle meditazioni era facilmente riconoscibile, ma richiedeva un po' di esplorazione per capire come utilizzarla.</p>
-      <p><strong>Prova gratuita</strong> - Non era subito chiaro se fosse possibile provare il servizio prima di acquistarlo.</p>
+      <p>Le risposte al questionario mi hanno dato alcuni spunti con cui riguardare il sito di Buddhify. Esplorandolo e confrontandolo con i competitor, ho individuato quattro aspetti su cui intervenire.</p>
+      <p><strong>Navigazione</strong> – Il menu non era sempre facilmente accessibile e orientarsi tra le sezioni poteva richiedere diversi passaggi.</p>
+      <p><strong>Contenuti e accesso</strong> – Le informazioni sulle pratiche disponibili e sulle modalità di accesso potevano essere presentate in modo più chiaro.</p>
+      <p><strong>Meditation Wheel</strong> – La ruota delle meditazioni era un elemento distintivo di Buddhify, ma richiedeva un po' di esplorazione per capire come utilizzarla.</p>
+      <p><strong>Prova gratuita</strong> – La possibilità di provare il servizio prima di acquistarlo era importante per molte delle persone coinvolte nel questionario, ma non risultava evidente nel sito originale.</p>
       <p>Mi sono concentrata soprattutto sulla navigazione e sul modo in cui venivano presentati i contenuti. Volevo rendere il sito più facile da esplorare, anche per chi non conosceva già Buddhify.</p>
     </section>
 
     <section class="cs-section" aria-labelledby="soluzione">
       <p class="cs-eyebrow">Soluzione</p>
       <h2 class="cs-h2" id="soluzione">Pensavo di dover aggiungere. Invece ho tolto.</h2>
-      <p>Dalla survey è emerso che il 68% delle persone coinvolte utilizzava già siti simili. Tra le esigenze raccolte c'era anche quella di arrivare velocemente ai contenuti, senza passare da troppe spiegazioni.</p>
       <p>Nelle prime bozze avevo aggiunto sezioni e riquadri, pensando di rendere il sito più completo. Riguardando le schermate, però, mi sono accorta che c'erano troppi elementi a contendersi l'attenzione.</p>
-      <p>Ho quindi iniziato a semplificare: meno riquadri, una navigazione più chiara e più spazio alle informazioni importanti.</p>
+      <p>Anche la barra di ricerca, che il 75% delle persone coinvolte nel questionario riteneva utile, era tra le possibilità che avevo considerato. Dopo aver riorganizzato la navigazione e i contenuti, ho preferito non inserirla. Volevo rendere le informazioni più facili da trovare, senza necessariamente aggiungere un altro strumento per cercarle.</p>
+      <p>Ho quindi semplificato il menu, riorganizzato le categorie di meditazione, dato più spazio alle informazioni sull'offerta e reso più visibile la possibilità di provare il servizio.</p>
       <div class="cs-carousel" role="group" aria-label="Video della soluzione">
         <div class="cs-carousel__controls" role="group" aria-label="Paginazione dei video" hidden>
           <button type="button" aria-controls="buddhify-video-slides" aria-label="Vai al video 1 di 4" aria-current="true"></button>
@@ -114,36 +135,36 @@
           <li aria-label="1 di 4">
             <figure>
               <video src="../assets/img/case-studies/buddhify-redesign/menu.mp4" controls muted playsinline preload="metadata" width="610" height="1322" aria-label="Un menu più semplice"></video>
-              <figcaption class="cs-note">
-                <span>Un menu più semplice</span>
-                <span>Le sezioni principali, subito a portata di mano.</span>
+              <figcaption class="cs-carousel__copy">
+                <h3>Un menu più semplice</h3>
+                <p>Le sezioni principali, subito a portata di mano.</p>
               </figcaption>
             </figure>
           </li>
           <li aria-label="2 di 4">
             <figure>
               <video src="../assets/img/case-studies/buddhify-redesign/quotidianita.mp4" controls muted playsinline preload="metadata" width="610" height="1318" aria-label="Meditare nella vita di tutti i giorni"></video>
-              <figcaption class="cs-note">
-                <span>Meditare nella vita di tutti i giorni</span>
-                <span>Le pratiche adatte ai diversi momenti della giornata.</span>
+              <figcaption class="cs-carousel__copy">
+                <h3>Meditare nella vita di tutti i giorni</h3>
+                <p>Le pratiche adatte ai diversi momenti della giornata.</p>
               </figcaption>
             </figure>
           </li>
           <li aria-label="3 di 4">
             <figure>
               <video src="../assets/img/case-studies/buddhify-redesign/offerta.mp4" controls muted playsinline preload="metadata" width="618" height="1334" aria-label="Un&#x27;offerta più chiara"></video>
-              <figcaption class="cs-note">
-                <span>Un'offerta più chiara</span>
-                <span>Tutte le informazioni per capire cosa offre Buddhify.</span>
+              <figcaption class="cs-carousel__copy">
+                <h3>Un'offerta più chiara</h3>
+                <p>Tutte le informazioni per capire cosa offre Buddhify.</p>
               </figcaption>
             </figure>
           </li>
           <li aria-label="4 di 4">
             <figure>
               <video src="../assets/img/case-studies/buddhify-redesign/pratica.mp4" controls muted playsinline preload="metadata" width="610" height="1318" aria-label="Trovare la pratica giusta"></video>
-              <figcaption class="cs-note">
-                <span>Trovare la pratica giusta</span>
-                <span>Categorie organizzate per esplorare le meditazioni.</span>
+              <figcaption class="cs-carousel__copy">
+                <h3>Trovare la pratica giusta</h3>
+                <p>Categorie organizzate per esplorare le meditazioni.</p>
               </figcaption>
             </figure>
           </li>
@@ -155,18 +176,16 @@
       <p class="cs-eyebrow">Iterazione e affinamento</p>
       <h2 class="cs-h2" id="iterazione">La prima idea non mi convinceva</h2>
       <p>Per esplorare le categorie di meditazione avevo inizialmente disegnato una serie di filtri, ognuno all'interno di una piccola scheda.</p>
-      <p>Quando li ho messi insieme, però, il risultato non mi convinceva. Le schede occupavano molto spazio e, invece di semplificare la navigazione, aggiungevano altri elementi da leggere.</p>
-      <p>Ho provato allora una soluzione diversa.</p>
-      <p>In Figma ho sostituito le schede con una tab bar più compatta, usando icone e una struttura più familiare.</p>
-      <p>Le categorie rimanevano a disposizione, ma senza occupare troppo spazio nella schermata.</p>
-      <p>È stato uno dei passaggi più utili del progetto: una soluzione che sembrava funzionare nelle prime bozze, una volta inserita nell'interfaccia, aveva bisogno di essere ripensata.</p>
+      <p>Quando li ho inseriti nell'interfaccia, però, mi sono accorta che occupavano molto spazio, soprattutto su mobile. Invece di facilitare l'esplorazione, rischiavano di togliere attenzione alle meditazioni.</p>
+      <p>In Figma ho quindi sostituito le schede con una tab bar più compatta, utilizzando le icone per distinguere le categorie.</p>
+      <p>Le opzioni rimanevano a disposizione, ma lasciavano più spazio ai contenuti.</p>
       <figure class="cs-media">
         <img src="../assets/img/case-studies/buddhify-redesign/filter-chips.png" width="1920" height="360" loading="lazy" alt="Filtri per All, Walking, At Work, Travel, Sleep e Calm.">
-        <figcaption class="cs-note">Concept Iniziale (Filter Chips)</figcaption>
+        <figcaption class="cs-note">Concept iniziale (Filter Chips)</figcaption>
       </figure>
       <figure class="cs-media">
         <img src="../assets/img/case-studies/buddhify-redesign/tab-bar.png" width="1776" height="240" loading="lazy" alt="Tab bar finale delle categorie di meditazione.">
-        <figcaption class="cs-note">Design Finale (Tab Bar)</figcaption>
+        <figcaption class="cs-note">Design finale (Tab Bar)</figcaption>
       </figure>
     </section>
 
@@ -177,7 +196,7 @@
       <p>Per i colori ho scelto toni chiari, verde scuro e arancione. Volevo mantenere un'atmosfera tranquilla, usando l'arancione per far risaltare le azioni principali.</p>
       <p>Ho utilizzato Instrument Sans per i testi e organizzato pulsanti, schede e altri elementi ricorrenti in componenti Figma.</p>
       <p>Avere questi elementi a disposizione mi ha aiutata a mantenere le schermate coerenti e a modificare più facilmente quello che non funzionava.</p>
-      <figure class="cs-media">
+      <figure class="cs-media cs-media--uncropped">
         <img src="../assets/img/case-studies/buddhify-redesign/design-system-components.png" width="4623" height="2487" loading="lazy" alt="Design system di Buddhify con barra dei filtri, card membership e meditazione, pulsanti, pesi di Instrument Sans e palette cromatica.">
       </figure>
     </section>
@@ -189,31 +208,57 @@
       <p>È qualcosa che voglio portare anche nei prossimi progetti: riguardare le mie scelte con attenzione ed essere pronta a cambiarle quando serve.</p>
     </section>
 
-    <template data-case-study-reflection>
-      <section class="cs-section reflection-accordion" aria-labelledby="buddhify-redesign-riflessioni">
-        <h2 class="cs-h2" id="buddhify-redesign-riflessioni">A mente fredda</h2>
-        <section class="reflection-accordion__group reflection-accordion__group--rose" aria-labelledby="buddhify-redesign-prossimi-passi">
-          <h3 class="cs-h3" id="buddhify-redesign-prossimi-passi">Prossimi passi</h3>
-          <details class="reflection-accordion__item" name="buddhify-redesign-prossimi-passi">
-            <summary>
-              <span></span>
-              <span class="reflection-accordion__icon" aria-hidden="true"></span>
-            </summary>
-            <p></p>
-          </details>
-        </section>
-        <section class="reflection-accordion__group reflection-accordion__group--matcha" aria-labelledby="buddhify-redesign-nuove-consapevolezze">
-          <h3 class="cs-h3" id="buddhify-redesign-nuove-consapevolezze">Nuove consapevolezze</h3>
-          <details class="reflection-accordion__item" name="buddhify-redesign-nuove-consapevolezze">
-            <summary>
-              <span></span>
-              <span class="reflection-accordion__icon" aria-hidden="true"></span>
-            </summary>
-            <p></p>
-          </details>
-        </section>
+    <section class="cs-section reflection-accordion" aria-labelledby="buddhify-redesign-a-mente-fredda">
+      <h2 class="cs-h2" id="buddhify-redesign-a-mente-fredda">A mente fredda</h2>
+      <section class="reflection-accordion__group reflection-accordion__group--rose" aria-labelledby="buddhify-redesign-prossimi-passi">
+        <h3 class="cs-h3" id="buddhify-redesign-prossimi-passi">Prossimi passi</h3>
+        <details class="reflection-accordion__item" name="buddhify-redesign-prossimi-passi">
+          <summary>
+            <span>Andare oltre il questionario</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Le risposte di 20 persone mi hanno dato un primo orientamento. Vorrei approfondire alcune esigenze attraverso interviste, per capire meglio anche le motivazioni dietro le risposte.</p>
+        </details>
+        <details class="reflection-accordion__item" name="buddhify-redesign-prossimi-passi">
+          <summary>
+            <span>Le icone funzionano anche senza parole?</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>La tab bar mi ha permesso di recuperare spazio su mobile. Vorrei verificare quanto siano riconoscibili le singole categorie e capire se alcune abbiano bisogno anche di un'etichetta testuale.</p>
+        </details>
+        <details class="reflection-accordion__item" name="buddhify-redesign-prossimi-passi">
+          <summary>
+            <span>La navigazione senza barra di ricerca</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Ho scelto di non inserire una barra di ricerca dopo aver riorganizzato i contenuti. Vorrei verificare se le persone riescono effettivamente a trovare quello che cercano attraverso la nuova navigazione.</p>
+        </details>
       </section>
-    </template>
+      <section class="reflection-accordion__group reflection-accordion__group--matcha" aria-labelledby="buddhify-redesign-nuove-consapevolezze">
+        <h3 class="cs-h3" id="buddhify-redesign-nuove-consapevolezze">Nuove consapevolezze</h3>
+        <details class="reflection-accordion__item" name="buddhify-redesign-nuove-consapevolezze">
+          <summary>
+            <span>Le mie impressioni non bastano</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Confrontare le mie osservazioni con le risposte al questionario mi ha aiutata a considerare esigenze a cui, da sola, avrei potuto dare meno importanza.</p>
+        </details>
+        <details class="reflection-accordion__item" name="buddhify-redesign-nuove-consapevolezze">
+          <summary>
+            <span>Non tutte le richieste diventano funzionalità</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Ho capito che una funzionalità suggerita dalle persone può nascondere un bisogno a cui si può rispondere anche in altri modi. La barra di ricerca ne è stata un esempio.</p>
+        </details>
+        <details class="reflection-accordion__item" name="buddhify-redesign-nuove-consapevolezze">
+          <summary>
+            <span>Guardare anche fuori dal progetto</span>
+            <span class="reflection-accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Analizzare i competitor mi ha permesso di osservare modi diversi di organizzare contenuti e funzionalità, senza dover necessariamente riprendere le stesse soluzioni.</p>
+        </details>
+      </section>
+    </section>
 
     <div class="cs-section cs-section--closing">
       <a class="cs-button cs-button--prototype" href="https://www.figma.com/design/6MFzn47GUPP7Na7gddbODw/Buddhify?node-id=2513-927&amp;t=2IogrsCCOIGJL1GM-1" target="_blank" rel="noopener" aria-label="Esplora il prototipo in Figma, Fatti un giro! (si apre in una nuova scheda)">

@@ -2455,6 +2455,40 @@ body.case-study .skip-link {
   border-radius: 18px;
 }
 
+.cs-media--uncropped > img {
+  border-radius: 0;
+}
+
+.cs-survey__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-survey__grid > li {
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--porcelain);
+  color: var(--cs-ink);
+}
+.cs-survey__grid strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--cherry);
+  font: 700 48px/1 "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.cs-survey__grid p {
+  margin: 0;
+  font: 400 16px/1.45 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (max-width: 600px) {
+  .cs-survey__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .cs-carousel {
   --cs-video-width: 260px;
   --cs-slide-gap: 0px;
@@ -2484,6 +2518,7 @@ body.case-study .skip-link {
 .cs-carousel figure {
   display: grid;
   justify-items: center;
+  gap: 1rem;
   margin: 0;
 }
 .cs-carousel video {
@@ -2494,6 +2529,21 @@ body.case-study .skip-link {
   object-fit: contain;
   border-radius: 18px;
   background: var(--cs-surface);
+}
+.cs-carousel__copy {
+  width: 100%;
+  max-width: 320px;
+  text-align: left;
+}
+.cs-carousel__copy h3 {
+  margin: 0 0 12px;
+  color: var(--cs-heading);
+  font: 600 24px/1.2 "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.cs-carousel__copy p {
+  margin: 0;
+  color: var(--cs-text);
+  font: 400 16px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .cs-carousel__controls:not([hidden]) {
   order: 1;
@@ -2532,6 +2582,26 @@ body.case-study .skip-link {
   outline: 2px solid var(--cs-heading);
   outline-offset: 3px;
 }
+@media (min-width: 601px) {
+  .cs-carousel {
+    --cs-video-width: clamp(200px, 30vw, 260px);
+    justify-items: stretch;
+  }
+  .cs-carousel__track {
+    width: 100%;
+  }
+  .cs-carousel__controls:not([hidden]) {
+    justify-self: center;
+  }
+  .cs-carousel figure {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .cs-carousel__track > li:nth-child(even) video {
+    order: 1;
+  }
+}
 @media (min-width: 900px) {
   .cs-carousel {
     --cs-video-width: 270px;
@@ -2559,10 +2629,7 @@ body.case-study .skip-link {
     flex-direction: column;
   }
   .cs-carousel figure {
-    grid-template-columns: var(--cs-video-width) minmax(0, 250px);
-    justify-content: center;
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 56px);
+    gap: clamp(1.5rem, 3vw, 40px);
   }
 }
 
@@ -2711,10 +2778,15 @@ body.case-study--editorial .cs-note {
   font: 400 0.875rem/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   text-align: center;
 }
-@media (min-width: 900px) {
-  body.case-study--editorial .cs-carousel .cs-note {
-    margin-block-start: 0;
-  }
+body.case-study--editorial .reflection-accordion__item {
+  background-color: var(--porcelain);
+  color: var(--cs-ink);
+}
+body.case-study--editorial .reflection-accordion__item[open] {
+  color: var(--cherry);
+}
+body.case-study--editorial .reflection-accordion__group + .reflection-accordion__group {
+  margin-top: clamp(2rem, 5vw, 3rem);
 }
 body.case-study--editorial .cs-footer {
   padding-block-start: clamp(24px, 3vw, 32px);
@@ -2723,8 +2795,12 @@ body.case-study--editorial .cs-footer {
 .case-study--buddhify-redesign .cs-cover {
   --cs-cover-background: #f7f3ee;
 }
+.case-study--buddhify-redesign .cs-cover img {
+  height: 112%;
+  transform: translateY(-1%);
+}
 .case-study--buddhify-redesign [aria-labelledby=iterazione] .cs-media + .cs-media {
-  margin-block-start: 2.5rem;
+  margin-block-start: 64px;
 }
 
 body.case-study--buddhify-guide .cs-cover {
@@ -2739,16 +2815,6 @@ body.case-study--buddhify-guide .cs-media__zoom img {
   display: block;
   width: 100%;
   height: auto;
-}
-body.case-study--buddhify-guide .reflection-accordion__item {
-  background-color: var(--porcelain);
-  color: var(--cs-ink);
-}
-body.case-study--buddhify-guide .reflection-accordion__item[open] {
-  color: var(--cherry);
-}
-body.case-study--buddhify-guide .reflection-accordion__group + .reflection-accordion__group {
-  margin-top: clamp(2rem, 5vw, 3rem);
 }
 
 .cs-screen-gallery {
