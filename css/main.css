@@ -2876,6 +2876,32 @@ body.case-study--buddhify-guide .cs-media__zoom img {
   }
 }
 
+.case-study--meditactive .cs-media--construction,
+.case-study--meditactive .cs-media--logo {
+  margin-inline: auto;
+}
+.case-study--meditactive .cs-media--construction {
+  max-width: 520px;
+}
+.case-study--meditactive .cs-media--logo {
+  max-width: 380px;
+}
+.case-study--meditactive .cs-media--logo > img {
+  background-color: #ffffff;
+}
+.case-study--meditactive .cs-media--construction + .cs-media--logo {
+  margin-block-start: 64px;
+}
+.case-study--meditactive .cs-h3--subsection {
+  margin: 56px 0 12px;
+  color: var(--cs-heading);
+  font-size: 24px;
+  line-height: 1.25;
+}
+.case-study--meditactive .cs-media--grouped {
+  margin-block-start: 24px;
+}
+
 .reflection-accordion {
   --accordion-motion: 320ms cubic-bezier(.22, 1, .36, 1);
   --accordion-padding: clamp(14px, 2vw, 16px);

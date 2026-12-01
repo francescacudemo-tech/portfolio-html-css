@@ -1,0 +1,52 @@
+// ============================================================
+// Case study MeditActive: solo le differenze rispetto ai
+// componenti condivisi di _case-study.scss (case-study--editorial).
+//
+//  - Concept: costruzione del logo a 520px e logo completo a 380px,
+//    centrati, 64px tra la prima didascalia e la seconda immagine
+//    (come la sezione Iterazione di Buddhify Redesign). Il logo
+//    completo ha il fondo trasparente: un fondo bianco lo tiene
+//    leggibile anche nel tema scuro, senza toccarne i colori.
+//  - Sistema visivo: sottotitoli Logo, Palette e Tipografia in
+//    Syne cherry 24px, separati di 56px dalla sottosezione prima
+//  - Varianti del logo: due immagini dello stesso gruppo a 24px
+// Le immagini restano width: 100% e height: auto (da .cs-media).
+// ============================================================
+@use 'variables' as *;
+
+.case-study--meditactive {
+  // Immagini del concept: più strette della colonna, proporzioni originali
+  .cs-media--construction,
+  .cs-media--logo {
+    margin-inline: auto;
+  }
+
+  .cs-media--construction {
+    max-width: 520px;
+  }
+
+  .cs-media--logo {
+    max-width: 380px;
+
+    > img {
+      background-color: #ffffff;
+    }
+  }
+
+  .cs-media--construction + .cs-media--logo {
+    margin-block-start: 64px;
+  }
+
+  // Sottotitoli del sistema visivo: stessa gerarchia per le tre sottosezioni
+  .cs-h3--subsection {
+    margin: 56px 0 12px;
+    color: var(--cs-heading);
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  // Seconda immagine delle varianti: stesso gruppo, più vicina
+  .cs-media--grouped {
+    margin-block-start: 24px;
+  }
+}
