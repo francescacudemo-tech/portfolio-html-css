@@ -30,10 +30,11 @@
 
   <!-- Bootstrap 5 (solo CSS) + stili del sito compilati da Sass -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../css/main.css?v=97" rel="stylesheet">
+  <link href="../css/main.css?v=100" rel="stylesheet">
   <link href="../css/mini-bento.css?v=12" rel="stylesheet">
   <script type="module" src="../assets/js/mini-bento.js?v=12"></script>
   <script src="../assets/js/case-study-video.js?v=3" defer></script>
+  <script src="../assets/js/screen-gallery.js?v=2" defer></script>
 </head>
 <body class="case-study case-study--editorial case-study--buddhify-guide">
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -138,13 +139,17 @@
       <p>Con ChatGPT ho provato a costruire possibili domande e risposte, immaginando cosa avrebbe potuto chiedere una persona che non conosce la meditazione o Buddhify.</p>
       <p>Poi ho utilizzato Stitch per dare una forma a queste idee e ottenere cinque prime schermate.</p>
 
-      <figure class="cs-media cs-screen-gallery cs-screen-gallery--stitch" aria-labelledby="guide-stitch-caption">
-        <div class="cs-screen-gallery__items">
+      <figure class="cs-media cs-screen-gallery cs-screen-gallery--stitch" aria-labelledby="guide-stitch-caption" data-screen-gallery>
+        <div class="cs-screen-gallery__items" tabindex="0" role="group" aria-label="Schermate generate con Stitch, scorri in orizzontale">
           <img src="../assets/img/case-studies/buddhify-guide/stitch-1.jpg" width="961" height="2463" loading="lazy" decoding="async" alt="Apertura di Stitch: «Hi. How can I help?» e tre domande suggerite.">
           <img src="../assets/img/case-studies/buddhify-guide/stitch-2.jpg" width="961" height="2158" loading="lazy" decoding="async" alt="La persona dice di essere nuova alla meditazione. Stitch mostra una pausa di respirazione.">
           <img src="../assets/img/case-studies/buddhify-guide/stitch-3.jpg" width="962" height="2293" loading="lazy" decoding="async" alt="Stitch chiede che cosa stia facendo la persona e propone diversi contesti.">
           <img src="../assets/img/case-studies/buddhify-guide/stitch-4.jpg" width="961" height="2403" loading="lazy" decoding="async" alt="Stitch suggerisce la meditazione «First Steps: Midday Pause».">
           <img src="../assets/img/case-studies/buddhify-guide/stitch-5.jpg" width="961" height="2158" loading="lazy" decoding="async" alt="Il player nella prima versione di Stitch.">
+        </div>
+        <div class="cs-screen-gallery__controls" hidden>
+          <button class="cs-screen-gallery__button" type="button" data-direction="-1" aria-label="Schermata precedente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+          <button class="cs-screen-gallery__button" type="button" data-direction="1" aria-label="Schermata successiva"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg></button>
         </div>
         <figcaption class="cs-note" id="guide-stitch-caption">Esplorazione con Stitch</figcaption>
       </figure>
@@ -156,12 +161,16 @@
       <p>In Figma l'ho sostituita con “What brings you here today?” e ho aggiunto tre possibilità da cui partire. Volevo che la schermata iniziale offrisse già un primo orientamento, senza chiedere all'utente di formulare subito una domanda.</p>
       <p>Ho poi rivisto i contenuti e i passaggi della conversazione, completando il percorso fino al player, con gli stati di riproduzione, pausa e fine della meditazione.</p>
 
-      <figure class="cs-media cs-screen-gallery cs-screen-gallery--figma" aria-labelledby="guide-figma-caption">
-        <div class="cs-screen-gallery__items">
+      <figure class="cs-media cs-screen-gallery cs-screen-gallery--figma" aria-labelledby="guide-figma-caption" data-screen-gallery>
+        <div class="cs-screen-gallery__items" tabindex="0" role="group" aria-label="Schermate finali in Figma, scorri in orizzontale">
           <img src="../assets/img/case-studies/buddhify-guide/figma-1.jpg" width="1187" height="2563" loading="lazy" decoding="async" alt="Apertura in Figma: «What brings you here today?» con tre possibilità da cui partire.">
           <img src="../assets/img/case-studies/buddhify-guide/figma-2.jpg" width="1186" height="2563" loading="lazy" decoding="async" alt="L’assistente risponde alla persona che vuole iniziare a meditare e chiede cosa stia facendo.">
           <img src="../assets/img/case-studies/buddhify-guide/figma-3.jpg" width="1186" height="2563" loading="lazy" decoding="async" alt="L’assistente suggerisce «First Steps: Midday Pause» a chi sta facendo una pausa.">
           <img src="../assets/img/case-studies/buddhify-guide/figma-4.jpg" width="1187" height="2563" loading="lazy" decoding="async" alt="Il player in Figma mostra la durata, la barra di avanzamento e i controlli.">
+        </div>
+        <div class="cs-screen-gallery__controls" hidden>
+          <button class="cs-screen-gallery__button" type="button" data-direction="-1" aria-label="Schermata precedente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+          <button class="cs-screen-gallery__button" type="button" data-direction="1" aria-label="Schermata successiva"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg></button>
         </div>
         <figcaption class="cs-note" id="guide-figma-caption">Schermate finali in Figma</figcaption>
       </figure>

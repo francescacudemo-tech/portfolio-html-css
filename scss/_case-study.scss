@@ -724,35 +724,124 @@ body.case-study--buddhify-guide {
   }
 }
 
-// Gallerie di schermate (Buddhify Guide): colonne uguali, gap stretto,
-// schermate allineate in alto con le proporzioni originali.
-// Stitch: 5 colonne da 768px, 3 tra 576 e 767px, 2 su mobile.
-// Figma: 4 colonne da 768px, 2 sotto (per non comprimere le schermate).
+// Gallerie di schermate a scorrimento orizzontale (Buddhify Guide, Stitch e Figma).
+// Schermate da 230px con 16px di spazio: nella colonna da 760px se ne vedono
+// tre intere e un margine della quarta. Scorrimento manuale (trackpad, touch,
+// tastiera, frecce) con scroll-snap; nessun autoplay né loop.
+// Sotto: didascalia centrata sulla colonna e frecce a destra (stessa riga);
+// sotto i 576px le frecce vanno sotto la didascalia.
 .cs-screen-gallery {
-  --gallery-gap: 8px;
-  --gallery-columns: 2;
+  --screen-width: min(230px, 78%);
+  --screen-gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  row-gap: $space-3;
 
   &__items {
+    grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
     align-items: flex-start;
-    justify-content: center;          // l'ultima riga incompleta resta centrata
-    gap: var(--gallery-gap);
+    gap: var(--screen-gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
     > img {
+      flex: 0 0 auto;
       display: block;
-      width: calc((100% + var(--gallery-gap)) / var(--gallery-columns) - var(--gallery-gap));
+      width: var(--screen-width);
       height: auto;
+      scroll-snap-align: start;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cs-heading);
+      outline-offset: 4px;
     }
   }
 
-  @media (min-width: $bp-sm) {
-    &--stitch { --gallery-columns: 3; }
+  // La distanza di 16px dalla galleria la dà il row-gap
+  body.case-study--editorial & > .cs-note {
+    grid-column: 2;
+    grid-row: 2;
+    margin-block-start: 0;
   }
 
-  @media (min-width: $bp-md) {
-    &--stitch { --gallery-columns: 5; }
-    &--figma { --gallery-columns: 4; }
+  &__controls:not([hidden]) {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    align-self: start;
+    display: flex;
+    gap: 4px;
+    margin-block-start: -4px;       // cerchio visibile in linea con la didascalia
+  }
+
+  // Cerchio visibile da 36px dentro un'area cliccabile di 44 × 44px
+  &__button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 4px;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--porcelain);
+    background-clip: content-box;
+    color: var(--cherry);
+    cursor: pointer;
+
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cs-heading);
+      outline-offset: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled) {
+        background-color: var(--dusty-rose);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 350ms $ease-out,
+        transform 120ms $ease-out;
+
+      &:active:not(:disabled) {
+        transform: scale(.98);
+      }
+    }
+  }
+
+  @media (max-width: $bp-sm - 1px) {
+    body.case-study--editorial & > .cs-note {
+      grid-column: 1 / -1;
+    }
+
+    &__controls:not([hidden]) {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      margin-block-start: -8px;
+    }
   }
 }
 
