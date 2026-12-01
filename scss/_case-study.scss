@@ -642,14 +642,7 @@ body.case-study--editorial {
 
 .case-study--buddhify-redesign {
   .cs-cover {
-    --cs-cover-background: #f7f3ee;
-
-    img {
-      // Il bordo inferiore dell'export contiene più margine vuoto di quello superiore.
-      height: 112%;
-      transform: translateY(-1%);
-    }
-  }
+    --cs-cover-background: #f7f3ee;  }
 
   [aria-labelledby="iterazione"] .cs-media + .cs-media {
     margin-block-start: 64px;

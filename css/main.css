@@ -2795,10 +2795,6 @@ body.case-study--editorial .cs-footer {
 .case-study--buddhify-redesign .cs-cover {
   --cs-cover-background: #f7f3ee;
 }
-.case-study--buddhify-redesign .cs-cover img {
-  height: 112%;
-  transform: translateY(-1%);
-}
 .case-study--buddhify-redesign [aria-labelledby=iterazione] .cs-media + .cs-media {
   margin-block-start: 64px;
 }
