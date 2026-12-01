@@ -18,7 +18,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     <button class="mini-bento__trigger" type="button" aria-label="Apri la navigazione"
       aria-haspopup="dialog" aria-expanded="false" aria-controls="mini-bento-dialog">${icon(hamburger)}</button>
     <dialog id="mini-bento-dialog" class="mini-bento__dialog" aria-label="Navigazione del portfolio">
-      <div class="mini-bento__viewport">
+      <div class="mini-bento__viewport" tabindex="-1">
         <nav class="mini-bento__panel" aria-label="Portfolio">
           <div class="mini-bento__surface" aria-hidden="true"></div>
           <a class="mini-bento__home" href="${home}" aria-label="Home">${icon(house)}</a>
@@ -171,7 +171,7 @@ if (menu && typeof window.HTMLDialogElement?.prototype.showModal === 'function')
     viewport.scrollTop = 0;
     setExpanded(true);
     setPupilShift();
-    if (fromKeyboard) homeLink.focus({ preventScroll: true });
+    (fromKeyboard ? homeLink : viewport).focus({ preventScroll: true });
 
     if (reduceMotion.matches || typeof panel.animate !== 'function') return;
     transitioning = true;
