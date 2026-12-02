@@ -2,7 +2,7 @@ const portfolio = new URL('../../', import.meta.url);
 const home = new URL('index.html', portfolio);
 const guide = new URL('case-studies/buddhify-guide.html', portfolio);
 const about = new URL('about.html', portfolio);
-const curriculum = new URL('assets/docs/Francesca-Cudemo-CV.pdf?v=20261202-2', portfolio);
+const curriculum = new URL('assets/docs/Francesca-Cudemo-CV.pdf?v=20261202-3', portfolio);
 
 const hamburger = '<path d="M3 6h18M3 12h18M3 18h18"/>';
 const house = '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>';

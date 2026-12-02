@@ -263,6 +263,10 @@ body.case-study {
   }
 }
 
+.cs-media__playback {
+  margin: $space-2 auto 0;
+}
+
 .cs-media--uncropped > img {
   border-radius: 0;
 }

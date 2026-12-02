@@ -2521,6 +2521,10 @@ body.case-study .skip-link {
   border-radius: 18px;
 }
 
+.cs-media__playback {
+  margin: 0.5rem auto 0;
+}
+
 .cs-media--uncropped > img {
   border-radius: 0;
 }
