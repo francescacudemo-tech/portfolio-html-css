@@ -2273,6 +2273,11 @@ textarea.form-control {
   left: 9.4%;
   right: 9.4%;
 }
+@container (max-width: 300px) {
+  .hero-card__intro {
+    top: 56%;
+  }
+}
 .hero-card__name {
   margin: 0 0 1.8cqw;
   color: inherit;

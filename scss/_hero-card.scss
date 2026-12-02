@@ -38,6 +38,12 @@
     right: 9.4%;
   }
 
+  @container (max-width: 300px) {
+    &__intro {
+      top: 56%;
+    }
+  }
+
   &__name {
     margin: 0 0 1.8cqw;
     color: inherit;
