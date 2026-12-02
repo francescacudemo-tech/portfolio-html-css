@@ -228,6 +228,8 @@ html:has(.mini-bento__dialog[open]) {
     }
 
     a {
+      position: relative;
+      isolation: isolate;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -238,8 +240,17 @@ html:has(.mini-bento__dialog[open]) {
       padding: 8px;
       border-block: 4px solid transparent;
       border-radius: 8px;
-      background-clip: padding-box;
       font-size: 16px;
+
+      &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0 8px; // Il bordo trasparente conserva già i 4px sopra e sotto.
+        border-radius: 6px;
+        content: '';
+        pointer-events: none;
+        transition: inherit;
+      }
     }
 
     @media (max-width: 420px) {
@@ -363,7 +374,11 @@ html:has(.mini-bento__dialog[open]) {
       background-color: var(--menu-hover);
     }
 
-    &:not(.is-touch-input) :is(.mini-bento__home, .mini-bento__projects a, .mini-bento__cv):hover {
+    &:not(.is-touch-input) .mini-bento__projects a:hover::before {
+      background-color: var(--menu-item-hover);
+    }
+
+    &:not(.is-touch-input) :is(.mini-bento__home, .mini-bento__cv):hover {
       background-color: var(--menu-item-hover);
       color: var(--cherry);
     }
@@ -380,7 +395,11 @@ html:has(.mini-bento__dialog[open]) {
   }
 
   // Feedback al tap anche con movimento ridotto; nessun hover permanente.
-  &.is-touch-input :is(.mini-bento__home, .mini-bento__projects a, .mini-bento__cv):active {
+  &.is-touch-input .mini-bento__projects a:active::before {
+    background-color: var(--menu-item-hover);
+  }
+
+  &.is-touch-input :is(.mini-bento__home, .mini-bento__cv):active {
     background-color: var(--menu-item-hover);
   }
 

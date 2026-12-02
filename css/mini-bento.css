@@ -199,6 +199,8 @@ html:has(.mini-bento__dialog[open]) > body {
   border-top: 1px solid var(--dusty-rose);
 }
 .mini-bento__projects a {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -209,8 +211,16 @@ html:has(.mini-bento__dialog[open]) > body {
   padding: 8px;
   border-block: 4px solid transparent;
   border-radius: 8px;
-  background-clip: padding-box;
   font-size: 16px;
+}
+.mini-bento__projects a::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 8px;
+  border-radius: 6px;
+  content: "";
+  pointer-events: none;
+  transition: inherit;
 }
 @media (max-width: 420px) {
   .mini-bento__projects a {
@@ -320,7 +330,10 @@ html:has(.mini-bento__dialog[open]) > body {
   .mini-bento:not(.is-touch-input) button:hover {
     background-color: var(--menu-hover);
   }
-  .mini-bento:not(.is-touch-input) :is(.mini-bento__home, .mini-bento__projects a, .mini-bento__cv):hover {
+  .mini-bento:not(.is-touch-input) .mini-bento__projects a:hover::before {
+    background-color: var(--menu-item-hover);
+  }
+  .mini-bento:not(.is-touch-input) :is(.mini-bento__home, .mini-bento__cv):hover {
     background-color: var(--menu-item-hover);
     color: var(--cherry);
   }
@@ -332,7 +345,10 @@ html:has(.mini-bento__dialog[open]) > body {
     color: var(--cherry);
   }
 }
-.mini-bento.is-touch-input :is(.mini-bento__home, .mini-bento__projects a, .mini-bento__cv):active {
+.mini-bento.is-touch-input .mini-bento__projects a:active::before {
+  background-color: var(--menu-item-hover);
+}
+.mini-bento.is-touch-input :is(.mini-bento__home, .mini-bento__cv):active {
   background-color: var(--menu-item-hover);
 }
 .mini-bento.is-touch-input button:active {
