@@ -176,6 +176,8 @@ html:has(.mini-bento__dialog[open]) > body {
   border-radius: 999px;
 }
 .mini-bento__projects {
+  --project-highlight-inset: 8px;
+  --project-content-inset: calc(var(--project-highlight-inset) + 12px - 8px);
   grid-area: projects;
   padding: 12px 16px 6px;
   border-radius: 12px;
@@ -213,10 +215,17 @@ html:has(.mini-bento__dialog[open]) > body {
   border-radius: 8px;
   font-size: 16px;
 }
+.mini-bento__projects a > span {
+  position: relative;
+  inset-inline-start: var(--project-content-inset);
+  max-inline-size: calc(100% - 2 * var(--project-content-inset) - 14px);
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
 .mini-bento__projects a::before {
   position: absolute;
   z-index: -1;
-  inset: 0 8px;
+  inset: 0 var(--project-highlight-inset);
   border-radius: 6px;
   content: "";
   pointer-events: none;
@@ -225,6 +234,16 @@ html:has(.mini-bento__dialog[open]) > body {
 @media (max-width: 420px) {
   .mini-bento__projects a {
     font-size: 14px;
+  }
+}
+@media (max-width: 374px) {
+  .mini-bento__projects {
+    --project-highlight-inset: -4px;
+  }
+  .mini-bento__projects a > span {
+    max-inline-size: none;
+    min-inline-size: auto;
+    overflow-wrap: normal;
   }
 }
 .mini-bento__about {
@@ -257,6 +276,8 @@ html:has(.mini-bento__dialog[open]) > body {
   visibility: hidden;
 }
 .mini-bento__projects a::after {
+  position: relative;
+  inset-inline-end: var(--project-content-inset);
   flex: 0 0 6px;
 }
 .mini-bento__about > span::after {

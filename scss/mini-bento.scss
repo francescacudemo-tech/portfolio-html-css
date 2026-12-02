@@ -202,6 +202,8 @@ html:has(.mini-bento__dialog[open]) {
   // 6px in fondo, così il testo ha circa 20px sopra la prima voce e
   // sotto l'ultima. L'altezza totale resta quella di prima (189,4px).
   &__projects {
+    --project-highlight-inset: 8px;
+    --project-content-inset: calc(var(--project-highlight-inset) + 12px - 8px);
     grid-area: projects;
     padding: 12px 16px 6px;
     border-radius: 12px;
@@ -242,10 +244,19 @@ html:has(.mini-bento__dialog[open]) {
       border-radius: 8px;
       font-size: 16px;
 
+      // Il rientro visivo non cambia la larghezza dell'area cliccabile.
+      > span {
+        position: relative;
+        inset-inline-start: var(--project-content-inset);
+        max-inline-size: calc(100% - 2 * var(--project-content-inset) - 14px);
+        min-inline-size: 0;
+        overflow-wrap: break-word;
+      }
+
       &::before {
         position: absolute;
         z-index: -1;
-        inset: 0 8px; // Il bordo trasparente conserva già i 4px sopra e sotto.
+        inset: 0 var(--project-highlight-inset); // Il bordo conserva i 4px sopra e sotto.
         border-radius: 6px;
         content: '';
         pointer-events: none;
@@ -255,6 +266,17 @@ html:has(.mini-bento__dialog[open]) {
 
     @media (max-width: 420px) {
       a { font-size: 14px; }
+    }
+
+    @media (max-width: 374px) {
+      // Usa il margine interno della card per dare spazio ai nomi più lunghi.
+      --project-highlight-inset: -4px;
+
+      a > span {
+        max-inline-size: none;
+        min-inline-size: auto;
+        overflow-wrap: normal;
+      }
     }
   }
 
@@ -291,6 +313,8 @@ html:has(.mini-bento__dialog[open]) {
   }
 
   &__projects a::after {
+    position: relative;
+    inset-inline-end: var(--project-content-inset);
     flex: 0 0 6px;
   }
 
