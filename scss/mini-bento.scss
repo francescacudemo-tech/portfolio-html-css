@@ -63,6 +63,7 @@ html:has(.mini-bento__dialog[open]) {
   }
 
   & :is(button, .mini-bento__panel a) {
+    touch-action: manipulation;
     transition:
       background-color 350ms $ease-out,
       color 350ms $ease-out,
@@ -358,26 +359,38 @@ html:has(.mini-bento__dialog[open]) {
   }
 
   @media (hover: hover) and (pointer: fine) {
-    & button:hover {
+    &:not(.is-touch-input) button:hover {
       background-color: var(--menu-hover);
     }
 
-    &__home:hover,
-    &__projects a:hover,
-    &__cv:hover {
+    &:not(.is-touch-input) :is(.mini-bento__home, .mini-bento__projects a, .mini-bento__cv):hover {
       background-color: var(--menu-item-hover);
       color: var(--cherry);
     }
 
     // Curious Eyes: solo le pupille guardano verso «Sbircia nel mio mondo»
-    &__about:hover .mini-bento__pupil {
+    &:not(.is-touch-input) .mini-bento__about:hover .mini-bento__pupil {
       translate: var(--pupil-x, 4px) var(--pupil-y, -5px);
     }
 
-    &__contacts a:hover {
+    &:not(.is-touch-input) .mini-bento__contacts a:hover {
       background-color: var(--matcha);
       color: var(--cherry);
     }
+  }
+
+  // Feedback al tap anche con movimento ridotto; nessun hover permanente.
+  &.is-touch-input :is(.mini-bento__home, .mini-bento__projects a, .mini-bento__cv):active {
+    background-color: var(--menu-item-hover);
+  }
+
+  &.is-touch-input button:active {
+    background-color: var(--menu-hover);
+  }
+
+  &.is-touch-input .mini-bento__contacts a:active {
+    background-color: var(--matcha);
+    color: var(--cherry);
   }
 
   &__about:focus-visible .mini-bento__pupil {
