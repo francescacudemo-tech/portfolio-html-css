@@ -2266,6 +2266,11 @@ textarea.form-control {
   line-height: 1.48;
   letter-spacing: -0.015em;
 }
+@media (min-width: 1100px) and (min-height: 640px) and (pointer: fine) {
+  .hero-card__meta {
+    top: calc(10% + 24px);
+  }
+}
 .hero-card__intro {
   position: absolute;
   top: 50%;
@@ -2294,6 +2299,14 @@ textarea.form-control {
   font-weight: 400;
   line-height: 1.32;
   letter-spacing: -0.01em;
+}
+@media (min-width: 810px) and (min-height: 640px) and (pointer: coarse) {
+  .hero-card__meta {
+    top: clamp(10%, 50% - 140px, 28%);
+  }
+  .hero-card__meta, .hero-card__text {
+    font-size: max(14px, 3.5cqw);
+  }
 }
 
 body.case-study {
