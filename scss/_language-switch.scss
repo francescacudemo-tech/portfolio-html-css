@@ -1,0 +1,64 @@
+@use 'variables' as *;
+
+.language-switch {
+  --language-hit: 44px;
+  position: fixed;
+  inset-block-start: 24px;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  z-index: 101;
+  display: flex;
+  inline-size: max-content;
+  border-radius: 999px;
+  background: var(--porcelain);
+  color: var(--cherry);
+  font: 600 0.8125rem / 1 $font-display;
+
+  > a {
+    display: grid;
+    place-items: center;
+    min-inline-size: var(--language-hit);
+    min-block-size: var(--language-hit);
+    border-radius: inherit;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -5px;
+    }
+
+    &[aria-current="page"] {
+      background: var(--cherry);
+      color: var(--porcelain);
+    }
+
+    &:not([aria-current]):active {
+      background: var(--dusty-rose);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    > a:not([aria-current]):hover {
+      background: var(--dusty-rose);
+    }
+  }
+}
+
+.home {
+  --language-header: 52px;
+}
+
+.home > .language-switch {
+  position: relative;
+  inset: auto;
+  margin-block-start: 8px;
+  margin-inline: auto $home-gap;
+
+  @media #{$home-bento} {
+    + .home-grid {
+      height: calc(100vh - var(--language-header));
+      height: calc(100dvh - var(--language-header));
+    }
+  }
+}

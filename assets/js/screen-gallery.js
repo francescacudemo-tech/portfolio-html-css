@@ -57,7 +57,10 @@
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.className = 'cs-screen-gallery__dot';
-          dot.setAttribute('aria-label', `Vai alla posizione ${i + 1} di ${positions.length}`);
+          const label = document.documentElement.lang.startsWith('en')
+            ? `Go to position ${i + 1} of ${positions.length}`
+            : `Vai alla posizione ${i + 1} di ${positions.length}`;
+          dot.setAttribute('aria-label', label);
           dot.addEventListener('click', () => {
             track.scrollTo({
               left: positions[i],

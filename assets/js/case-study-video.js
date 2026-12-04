@@ -1,4 +1,7 @@
 // Riproduzione al 70% di visibilità, pausa sotto il 50%.
+const prototypeVideoCopy = document.documentElement.lang.startsWith('en')
+  ? { play: 'Play the prototype video', pause: 'Pause the prototype video' }
+  : { play: 'Riproduci il video del prototipo', pause: 'Metti in pausa il video del prototipo' };
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.querySelectorAll('video[data-autoplay-in-view]').forEach((video) => {
@@ -19,7 +22,7 @@ document.querySelectorAll('video[data-autoplay-in-view]').forEach((video) => {
   function updateButton() {
     const playing = !video.paused && !video.ended;
     button.dataset.state = playing ? 'playing' : 'paused';
-    button.setAttribute('aria-label', playing ? 'Metti in pausa il video del prototipo' : 'Riproduci il video del prototipo');
+    button.setAttribute('aria-label', playing ? prototypeVideoCopy.pause : prototypeVideoCopy.play);
   }
 
   button.addEventListener('click', () => {

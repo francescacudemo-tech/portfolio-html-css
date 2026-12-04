@@ -3540,3 +3540,60 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   --cs-muted: var(--muted);
   padding-block-start: 0;
 }
+
+.language-switch {
+  --language-hit: 44px;
+  position: fixed;
+  inset-block-start: 24px;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  z-index: 101;
+  display: flex;
+  inline-size: max-content;
+  border-radius: 999px;
+  background: var(--porcelain);
+  color: var(--cherry);
+  font: 600 0.8125rem/1 "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.language-switch > a {
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--language-hit);
+  min-block-size: var(--language-hit);
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.language-switch > a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.language-switch > a[aria-current=page] {
+  background: var(--cherry);
+  color: var(--porcelain);
+}
+.language-switch > a:not([aria-current]):active {
+  background: var(--dusty-rose);
+}
+@media (hover: hover) and (pointer: fine) {
+  .language-switch > a:not([aria-current]):hover {
+    background: var(--dusty-rose);
+  }
+}
+
+.home {
+  --language-header: 52px;
+}
+
+.home > .language-switch {
+  position: relative;
+  inset: auto;
+  margin-block-start: 8px;
+  margin-inline: auto 24px;
+}
+@media (min-width: 810px) and (min-height: 640px) {
+  .home > .language-switch + .home-grid {
+    height: calc(100vh - var(--language-header));
+    height: calc(100dvh - var(--language-header));
+  }
+}

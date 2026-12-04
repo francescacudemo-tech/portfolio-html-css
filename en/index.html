@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francesca Cudemo · Junior UX/UI Designer</title>
+  <meta name="description" content="A portfolio of UX/UI design, visual identity and conversational AI.">
+  <meta name="author" content="Francesca Cudemo">
+  <meta name="theme-color" content="#5b4bf0">
+
+  <!-- Favicon -->
+  <link rel="icon" href="../assets/img/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+
+  <!-- Open Graph (anteprime social) -->
+  <meta property="og:title" content="Francesca Cudemo · Junior UX/UI Designer">
+  <meta property="og:description" content="A portfolio of UX/UI design, visual identity and conversational AI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://francescacudemo-tech.github.io/portfolio-html-css/en/">
+  <meta property="og:image" content="https://francescacudemo-tech.github.io/portfolio-html-css/assets/img/og-francesca-cudemo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Francesca Cudemo · Junior UX/UI Designer">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Francesca Cudemo · Junior UX/UI Designer">
+  <meta name="twitter:description" content="A portfolio of UX/UI design, visual identity and conversational AI.">
+  <meta name="twitter:image" content="https://francescacudemo-tech.github.io/portfolio-html-css/assets/img/og-francesca-cudemo.png">
+  <meta name="twitter:image:alt" content="Francesca Cudemo · Junior UX/UI Designer">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (solo CSS) + stili del sito compilati da Sass -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/main.css?v=118" rel="stylesheet">
+  <link rel="canonical" href="https://francescacudemo-tech.github.io/portfolio-html-css/en/">
+  <link rel="alternate" hreflang="it" href="https://francescacudemo-tech.github.io/portfolio-html-css/">
+  <link rel="alternate" hreflang="en-GB" href="https://francescacudemo-tech.github.io/portfolio-html-css/en/">
+  <link rel="alternate" hreflang="x-default" href="https://francescacudemo-tech.github.io/portfolio-html-css/">
+  <script src="../assets/js/portfolio-language.js" defer></script>
+</head>
+<body class="home">
+  <nav class="language-switch" aria-label="Language">
+    <a href="../" lang="it" hreflang="it" data-language="it" aria-label="Italiano">IT</a>
+    <a href="./" lang="en-GB" hreflang="en-GB" data-language="en" aria-label="English" aria-current="page">EN</a>
+  </nav>
+
+  <!-- HOMEPAGE: tre colonne di card (struttura in scss/_home.scss).
+       Ogni card ha una classe propria (card-colonna-posizione).
+       Per ora solo i tre case study hanno contenuto; le altre card sono vuote. -->
+  <main class="home-grid" id="main">
+
+    <!-- Colonna 1: doppia larghezza -->
+    <div class="home-col home-col--wide">
+      <!-- HERO: presentazione statica (stili in scss/_hero-card.scss).
+           Contiene l'h1 della pagina. -->
+      <section class="card-box card-1-1 hero-card" aria-labelledby="hero-name">
+        <p class="hero-card__meta">Junior UX/UI Designer</p>
+        <div class="hero-card__intro">
+          <h1 class="hero-card__name" id="hero-name">Francesca Cudemo</h1>
+          <p class="hero-card__text">I have a soft spot for beautiful things, especially when they work well. But the ones that don't work are often the most interesting.</p>
+        </div>
+      </section>
+      <!-- Il primo tap sulla barra porta il focus e mostra i contatti. -->
+      <nav class="card-box card-1-2 hello-bar" aria-label="Contact" tabindex="-1">
+        <p class="hello-bar__text">
+          <span class="hello-bar__word hello-bar__word--left">Well,</span>
+          <span class="hello-bar__word hello-bar__word--right">hello!</span>
+        </p>
+        <div class="hello-bar__reveal">
+          <p class="hello-bar__reply">Here's where to find me.</p>
+          <ul class="hello-bar__links">
+            <li>
+              <a class="hello-bar__link" href="mailto:francesca.cudemo@icloud.com" aria-label="Email me">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+                  <path d="m3 7 7.9 5.4a2 2 0 0 0 2.2 0L21 7"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="hello-bar__link" href="https://www.linkedin.com/in/francesca-cudemo-a488b8225/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="4"/>
+                  <path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13.25a2.75 2.75 0 0 1 5.5 0v3.25"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="hello-bar__link" href="tel:+393477106813" aria-label="Call me on +39 347 710 6813">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+                  <path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.07 1.9 18.8 18.8 0 0 1-8.2-2.92 18.5 18.5 0 0 1-5.7-5.7A18.8 18.8 0 0 1 2.1 4.24 1.9 1.9 0 0 1 4 2.17h2.8a1.9 1.9 0 0 1 1.9 1.63c.12.9.34 1.79.66 2.65a1.9 1.9 0 0 1-.43 2L7.73 9.65a15.2 15.2 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.43c.86.32 1.75.54 2.65.66A1.9 1.9 0 0 1 21 16.4z"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Colonna 2: i tre case study -->
+    <div class="home-col home-col--projects" id="progetti">
+      <!-- CASE STUDY: animazione "Offset", uguale per le tre card
+           (stili in scss/_offset-card.scss, solo CSS) -->
+      <article class="card-box card-2-1 offset">
+        <a class="offset__link" href="case-studies/buddhify-guide.html">
+          <span class="offset__art">
+            <img src="../assets/img/progetti/buddhify-guide-offset.webp" width="916" height="1983" alt="">
+          </span>
+          <h2 class="offset__title">Buddhify Guide</h2>
+        </a>
+      </article>
+
+      <article class="card-box card-2-2 offset">
+        <a class="offset__link" href="case-studies/buddhify-redesign.html">
+          <span class="offset__art">
+            <img src="../assets/img/progetti/buddhify-offset.webp" width="2000" height="1928" loading="lazy" alt="">
+          </span>
+          <h2 class="offset__title">Buddhify</h2>
+        </a>
+      </article>
+
+      <article class="card-box card-2-3 offset">
+        <a class="offset__link" href="case-studies/meditactive.html">
+          <span class="offset__art offset__art--center">
+            <img src="../assets/img/progetti/meditactive-offset.webp" width="2000" height="1500" loading="lazy" alt="">
+          </span>
+          <h2 class="offset__title">MeditActive</h2>
+        </a>
+      </article>
+    </div>
+
+    <!-- Colonna 3 -->
+    <div class="home-col">
+      <!-- CARD ABOUT: "Stellina" (stili in scss/_about-star.scss, solo CSS + SVG). -->
+      <div class="card-box card-3-1 about-star">
+        <span class="about-star__heading" aria-hidden="true">Oh, there’s<br>more!</span>
+        <span class="about-star__art" aria-hidden="true">
+          <svg viewBox="0 0 440 235" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <clipPath id="about-eye-a"><ellipse cx="190" cy="168" rx="25" ry="31" transform="rotate(10 190 168)"/></clipPath>
+              <clipPath id="about-eye-b"><ellipse cx="255" cy="158" rx="25" ry="31" transform="rotate(10 255 158)"/></clipPath>
+            </defs>
+            <g transform="translate(0,-11)">
+              <!-- Tracciato esteso oltre i lati e il fondo: il ritaglio lo fa la card -->
+              <path d="M-50 285 C-14 239 34 209 103 174 C53 130 17 89 29 74 C42 55 131 80 192 104 C215 42 233 0 248 0 C274 -2 280 66 287 108 C332 76 398 36 412 49 C437 72 388 132 338 177 C410 198 455 224 490 285 Z"/>
+              <ellipse cx="190" cy="168" rx="25" ry="31" transform="rotate(10 190 168)" class="about-star__eye"/>
+              <ellipse cx="255" cy="158" rx="25" ry="31" transform="rotate(10 255 158)" class="about-star__eye"/>
+              <ellipse cx="201" cy="149" rx="19" ry="21" class="about-star__pupil" clip-path="url(#about-eye-a)"/>
+              <ellipse cx="266" cy="139" rx="19" ry="21" class="about-star__pupil" clip-path="url(#about-eye-b)"/>
+              <path class="about-star__smile" d="M216 199 Q229 225 242 197" stroke-width="5.4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </span>
+        <span class="about-star__cta">
+          <a class="about-star__link cta--invert" href="about.html">Take a look around</a>
+        </span>
+      </div>
+      <!-- INDICATORE DI DISPONIBILITÀ (stili in scss/_status-pill.scss) -->
+      <p class="card-box card-3-2 status-pill">
+        <span class="status-pill__dot" aria-hidden="true"></span>
+        <span class="status-pill__text">This site is one of my projects, too.</span>
+      </p>
+      <!-- CARD CURRICULUM: tre fogli che scorrono in diagonale all'hover
+           (stili in scss/_cv-cover.scss, solo CSS). Apre il CV in PDF in una nuova scheda. -->
+      <a class="card-box card-3-3 cv-cover" href="../assets/docs/Francesca-Cudemo-CV-EN.pdf?v=1" target="_blank" rel="noopener noreferrer" aria-label="Open my CV (PDF, opens in a new tab)">
+        <span class="cv-cover__heading" aria-hidden="true">
+          <span class="cv-cover__swap"><span class="cv-cover__first">CV</span><span class="cv-cover__next">Have a look</span></span>
+        </span>
+        <span class="cv-cover__sheet cv-cover__sheet--back" aria-hidden="true"></span>
+        <span class="cv-cover__sheet cv-cover__sheet--middle" aria-hidden="true"></span>
+        <span class="cv-cover__sheet cv-cover__sheet--front" aria-hidden="true">
+          <span class="cv-cover__name">Francesca Cudemo</span>
+          <span class="cv-cover__role">Junior UX/UI Designer</span>
+          <span class="cv-cover__docgrid">
+            <span><span class="cv-cover__label">Contact</span><span class="cv-cover__line cv-cover__line--95"></span><span class="cv-cover__line cv-cover__line--84"></span><span class="cv-cover__line cv-cover__line--70"></span><span class="cv-cover__label cv-cover__label--lower">Education</span><span class="cv-cover__line cv-cover__line--bold cv-cover__line--84"></span><span class="cv-cover__line cv-cover__line--95"></span></span>
+            <span><span class="cv-cover__label">Experience</span><span class="cv-cover__line cv-cover__line--bold cv-cover__line--70"></span><span class="cv-cover__line cv-cover__line--95"></span><span class="cv-cover__line cv-cover__line--84"></span><span class="cv-cover__line cv-cover__line--95"></span><span class="cv-cover__line cv-cover__line--70"></span><span class="cv-cover__label cv-cover__label--lower">Skills</span><span class="cv-cover__line cv-cover__line--bold cv-cover__line--70"></span><span class="cv-cover__line cv-cover__line--95"></span></span>
+          </span>
+        </span>
+      </a>
+    </div>
+
+  </main>
+  <script>
+    const contacts = document.querySelector('.hello-bar');
+    contacts.addEventListener('click', (event) => {
+      if (!event.target.closest('a')) contacts.focus({ preventScroll: true });
+    });
+  </script>
+  <script src="../assets/js/home-tap.js?v=3" defer></script>
+</body>
+</html>

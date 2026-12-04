@@ -6,6 +6,9 @@ const slides = Array.from(track.children);
 const videos = slides.map((slide) => slide.querySelector('video'));
 const buttons = Array.from(controls.querySelectorAll('button'));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const carouselCopy = document.documentElement.lang.startsWith('en')
+  ? { play: 'Play the video sequence', pause: 'Pause the video sequence' }
+  : { play: 'Avvia la sequenza dei video', pause: 'Metti in pausa la sequenza dei video' };
 let autoPlay = !reducedMotion.matches;
 let inView = false;
 
@@ -63,7 +66,7 @@ function setAutoPlay(enabled) {
   autoPlay = enabled;
   // Solo icona: lo stato è comunicato dall'etichetta accessibile
   playback.dataset.state = enabled ? 'playing' : 'paused';
-  playback.setAttribute('aria-label', enabled ? 'Metti in pausa la sequenza dei video' : 'Avvia la sequenza dei video');
+  playback.setAttribute('aria-label', enabled ? carouselCopy.pause : carouselCopy.play);
   updateCarousel();
 }
 

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101017" media="(prefers-color-scheme: dark)">
+  <style>
+    html { background-color: #ffffff; }
+    .about-portrait-pending .about-portrait { visibility: hidden; }
+    @media (prefers-color-scheme: dark) {
+      html { background-color: #101017; }
+    }
+  </style>
+  <script>
+    if (typeof HTMLImageElement.prototype.decode === 'function') {
+      document.documentElement.classList.add('about-portrait-pending');
+    }
+  </script>
+  <title>About · Francesca Cudemo</title>
+  <meta name="description" content="Francesca Cudemo, Junior UX/UI Designer.">
+  <link rel="icon" href="../assets/img/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+  <!-- Prima del primo rendering: il menu provvisorio appare già come l'hamburger -->
+  <script>if (window.HTMLDialogElement && 'showModal' in HTMLDialogElement.prototype) document.documentElement.classList.add('has-mini-bento');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9G78HEY.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Syne:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="../css/main.css?v=118" rel="stylesheet">
+  <link href="../css/mini-bento.css?v=24" rel="stylesheet">
+  <script type="module" src="../assets/js/mini-bento.js?v=21"></script>
+  <meta property="og:title" content="About · Francesca Cudemo">
+  <meta property="og:description" content="Francesca Cudemo, Junior UX/UI Designer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://francescacudemo-tech.github.io/portfolio-html-css/en/about.html">
+  <meta property="og:image" content="https://francescacudemo-tech.github.io/portfolio-html-css/assets/img/og-francesca-cudemo.png">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About · Francesca Cudemo">
+  <meta name="twitter:description" content="Francesca Cudemo, Junior UX/UI Designer.">
+  <meta name="twitter:image" content="https://francescacudemo-tech.github.io/portfolio-html-css/assets/img/og-francesca-cudemo.png">
+  <link rel="canonical" href="https://francescacudemo-tech.github.io/portfolio-html-css/en/about.html">
+  <link rel="alternate" hreflang="it" href="https://francescacudemo-tech.github.io/portfolio-html-css/about.html">
+  <link rel="alternate" hreflang="en-GB" href="https://francescacudemo-tech.github.io/portfolio-html-css/en/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://francescacudemo-tech.github.io/portfolio-html-css/about.html">
+  <script src="../assets/js/portfolio-language.js" defer></script>
+</head>
+<body class="about-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="language-switch" aria-label="Language">
+    <a href="../about.html" lang="it" hreflang="it" data-language="it" aria-label="Italiano">IT</a>
+    <a href="about.html" lang="en-GB" hreflang="en-GB" data-language="en" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <div class="mini-bento" data-current-page="about">
+    <nav class="cs-pill" aria-label="Portfolio navigation">
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+
+  <main class="about-stories" id="main" tabindex="-1">
+    <section class="about-story about-story--with-gallery" aria-labelledby="about-observation">
+      <div class="about-story__copy">
+        <h1 id="about-observation">I have opinions about cans, too.</h1>
+        <p>On walks, I notice the colours of houses, gardens and the things people leave on their windowsills. In the supermarket I linger over the packaging, and sometimes I keep a can just for the design. I love the elegance of Apple as much as the imagination behind Japanese mascots.</p>
+      </div>
+      <img id="about-portrait" class="about-story__photo about-portrait" src="../assets/img/about/ritratto.webp" width="810" height="1080" alt="Portrait of Francesca Cudemo" fetchpriority="high">
+      <script>
+        if (document.documentElement.classList.contains('about-portrait-pending')) {
+          const showPortrait = () => document.documentElement.classList.remove('about-portrait-pending');
+          document.getElementById('about-portrait').decode().then(showPortrait, showPortrait);
+        }
+      </script>
+      <figure class="about-gallery">
+        <ul class="about-gallery__photos">
+          <li><img class="about-gallery__house" src="../assets/img/about/casa.jpg?v=2" width="360" height="600" alt="Yellow and brick-red façade with windows and balconies" loading="lazy" decoding="async"></li>
+          <li><img class="about-gallery__lemon" src="../assets/img/about/lemon-soda.jpg" width="675" height="900" alt="A hand holding an illustrated Lemon Soda can" loading="lazy" decoding="async"></li>
+          <li><img class="about-gallery__window" src="../assets/img/about/finestra-persiane-verdi.webp" width="1000" height="1250" alt="A window with dark green shutters on a brick façade, with small objects on the windowsill" loading="lazy" decoding="async"></li>
+        </ul>
+        <figcaption>Things I notice when I'm out and about.</figcaption>
+      </figure>
+    </section>
+
+    <section class="about-story about-story--reversed" aria-labelledby="about-path">
+      <div class="about-story__copy">
+        <h2 id="about-path">Wait, where was I meant to turn?</h2>
+        <p>My interest in art led me to study Cultural Heritage. There weren't many opportunities in the field, so I moved into recruitment and administration. I liked working independently and towards clear goals, but I missed being creative.</p>
+        <p>When I discovered UX/UI design, what struck me was how it brought together two of my interests: aesthetics and psychology. So I decided to give it a go.</p>
+      </div>
+      <img class="about-story__photo about-story__photo--road" src="../assets/img/about/strada.jpg" width="768" height="1024" alt="A coastal road winding between a hillside and the sea" loading="lazy" decoding="async">
+    </section>
+
+    <section class="about-story" aria-labelledby="about-process">
+      <div class="about-story__copy">
+        <h2 id="about-process">I swear, this is the last change.</h2>
+        <p>I like sorting through ideas, collecting references and trying different approaches. Even months later, I can always find a detail I'd change. I care about my ideas, but I'm happy to rethink them when a better one comes along.</p>
+        <p>I look for a balance between clarity and beauty. I'm also curious about AI. I've used it to design a conversational assistant, and I'd like to keep exploring it while still thinking for myself.</p>
+      </div>
+      <img class="about-story__photo about-story__photo--figma" src="../assets/img/about/figma-membership.webp" width="1248" height="1560" alt="Detail of the Buddhify Membership screen in Figma, showing the 24 px gap between the heading and the £30 annual price" loading="lazy" decoding="async">
+    </section>
+
+    <section class="about-next" aria-labelledby="about-next">
+      <h2 id="about-next">So, where next?</h2>
+      <p>I'm completing a master's programme in UX/UI Design and AI Agents, and <strong>I'm looking for my first role as a designer</strong>.</p>
+      <p>I'd like to grow in both UX and UI, work on a product from research to delivery, and work alongside people in development, data and business.</p>
+      <a class="about-next__contact cta--invert" href="mailto:francesca.cudemo@icloud.com">Shall we work together?</a>
+    </section>
+
+    <section class="about-collection" aria-labelledby="about-inspiration">
+      <h2 id="about-inspiration">What's inspiring me right now</h2>
+      <ul class="about-interests" role="list">
+        <li><img src="../assets/img/about/mascotte.jpg?v=2" alt="" loading="lazy" decoding="async">Character design</li>
+        <li><img src="../assets/img/about/cruciverba.jpg?v=2" alt="" loading="lazy" decoding="async">Crosswords</li>
+        <li><img src="../assets/img/about/architettura.jpg?v=2" alt="" loading="lazy" decoding="async">Canarian architecture</li>
+        <li><img src="../assets/img/about/sam-fender.jpg?v=2" alt="" loading="lazy" decoding="async">Sam Fender</li>
+        <li><img src="../assets/img/about/podcast.jpg?v=2" alt="" loading="lazy" decoding="async">Come uscirne vivi · Podcast</li>
+        <li><img src="../assets/img/about/allenamento.jpg?v=2" alt="" loading="lazy" decoding="async">Bodyweight training</li>
+        <li><img src="../assets/img/about/passeggiate.jpg?v=2" alt="" loading="lazy" decoding="async">Going for walks</li>
+        <li><img src="../assets/img/about/giochi.jpg?v=2" alt="" loading="lazy" decoding="async">Board games</li>
+      </ul>
+    </section>
+
+    <section class="about-collection" aria-labelledby="about-books">
+      <h2 id="about-books">Books I carry with me</h2>
+      <ul class="about-books" role="list">
+        <li><img src="../assets/img/about/libro-1.jpg?v=2" width="364" height="520" alt="Cover of Storia di una geisha by Kazuo Kamimura" loading="lazy" decoding="async"></li>
+        <li><img src="../assets/img/about/libro-2.jpg?v=2" width="341" height="520" alt="Cover of Biglietti agli amici by Pier Vittorio Tondelli" loading="lazy" decoding="async"></li>
+        <li><img src="../assets/img/about/libro-3.jpg?v=2" width="250" height="390" alt="Cover of Nella testa di Steve Jobs by Leander Kahney" loading="lazy" decoding="async"></li>
+        <li><img src="../assets/img/about/libro-4.jpg?v=2" width="350" height="520" alt="Cover of Fiori per Algernon by Daniel Keyes" loading="lazy" decoding="async"></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="cs-footer about-footer">
+    <a class="cs-button cs-button--home" href="index.html"><span class="cs-button__label">Back to home</span></a>
+    <p class="footer-credit">
+      <span>© 2026 Francesca Cudemo</span>
+      <span class="footer-credit__note" lang="en">Made with AI</span>
+    </p>
+  </footer>
+</body>
+</html>
