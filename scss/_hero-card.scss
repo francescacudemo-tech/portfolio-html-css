@@ -20,8 +20,7 @@
   &__meta {
     position: absolute;
     top: 10%;
-    left: 9.4%;
-    right: 9.4%;
+    inset-inline: var(--home-card-padding, 9.4%);
     margin: 0;
     font-family: $font-display;
     font-size: max(12px, 3.5cqw);
@@ -39,8 +38,7 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    left: 9.4%;
-    right: 9.4%;
+    inset-inline: var(--home-card-padding, 9.4%);
   }
 
   @container (max-width: 450px) {

@@ -1,9 +1,22 @@
 @use 'variables' as *;
 
+@media (pointer: coarse) {
+  :root:not(:has(body.home)) {
+    --portfolio-nav-top: max(12px, calc(env(safe-area-inset-top) + 10px));
+    --portfolio-nav-bottom: 12px;
+    scroll-padding-block-start: max(6rem, calc(var(--portfolio-nav-top) + 44px + var(--portfolio-nav-bottom) + 12px));
+
+    @media (orientation: landscape) {
+      --portfolio-nav-top: calc(env(safe-area-inset-top) + 8px);
+      --portfolio-nav-bottom: 8px;
+    }
+  }
+}
+
 .language-switch {
   --language-hit: 44px;
   position: fixed;
-  inset-block-start: 24px;
+  inset-block-start: var(--portfolio-nav-top, 24px);
   inset-inline-end: max(16px, env(safe-area-inset-right));
   z-index: 101;
   display: flex;
@@ -48,5 +61,5 @@
 .hero-card > .language-switch {
   position: absolute;
   inset-block-start: var(--hero-language-top);
-  inset-inline-end: clamp(8px, 4cqw, 24px);
+  inset-inline-end: var(--home-card-padding, clamp(8px, 4cqw, 24px));
 }

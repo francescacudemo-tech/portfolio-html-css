@@ -19,7 +19,7 @@
 // il ritaglio arrotondato lo fanno border-radius e overflow della card.
 // Card molto larghe (576–809px): la stellina si ferma al 52% dell'altezza,
 // centrata e appoggiata al fondo.
-// Touch: il link è già visibile nello spazio tra titolo e stellina.
+// Touch: titolo e stellina restano visibili e la card è il link.
 // Movimento ridotto: stessi stati, senza transizioni.
 // ============================================================
 @use 'variables' as *;
@@ -49,14 +49,20 @@ $star-duration: 650ms;
 
 @mixin star-touch {
   .about-star__cta {
-    top: 39%;
-    opacity: 1;
-    transform: translate(-50%, -50%);
-    transition: none;
+    display: none;
   }
 
-  .about-star__link {
-    pointer-events: auto;
+  .about-star__surface {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      outline: 2px solid var(--cherry);
+      outline-offset: -4px;
+    }
   }
 }
 
@@ -169,8 +175,12 @@ $star-duration: 650ms;
     }
   }
 
+  &__surface {
+    display: none;
+  }
+
   // ---------- Apertura ----------
-  @media (hover: none), (any-pointer: coarse) {
+  @media (hover: none), (pointer: coarse) {
     @include star-touch;
   }
 
@@ -184,7 +194,7 @@ $star-duration: 650ms;
     }
   }
 
-  &:focus-within {
+  &:has(.about-star__link:focus) {
     @include star-open;
   }
 

@@ -64,8 +64,8 @@ $hello-return: 120ms;
   }
 
   &__reveal {
-    gap: $space-4;
-    padding-inline: 12px;
+    gap: var(--home-card-content-gap, #{$space-4});
+    padding-inline: var(--home-card-padding, 12px);
     pointer-events: none;
 
     @container (max-width: 320px) {

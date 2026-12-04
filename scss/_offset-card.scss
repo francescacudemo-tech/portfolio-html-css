@@ -33,7 +33,7 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
 
   .offset__art {
     border-top-left-radius: $offset-corner;
-    transform: translate($project-card-inset, 19%);
+    transform: translate(var(--home-card-padding, #{$project-card-inset}), 19%);
   }
 
   .offset__title {
@@ -115,8 +115,8 @@ $offset-corner: 14px;            // angolo in alto a sinistra della cover all'ho
   // ---------- Titolo ----------
   &__title {
     position: absolute;
-    left: $project-card-inset;       // stesso asse della cover aperta
-    right: 5%;
+    inset-inline-start: var(--home-card-padding, #{$project-card-inset});
+    inset-inline-end: var(--home-card-padding, 5%);
     top: 0;
     display: flex;
     align-items: center;

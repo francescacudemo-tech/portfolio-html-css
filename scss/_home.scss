@@ -32,6 +32,11 @@
   gap: $home-gap;
   padding: $home-gap;
 
+  @media (max-width: $bp-xl - 1px), (pointer: coarse) {
+    --home-card-padding: clamp(12px, 6cqw, 22px);
+    --home-card-content-gap: clamp(8px, 4cqw, #{$space-4});
+  }
+
   @media #{$home-bento} {
     flex-direction: row;      // colonne affiancate
     height: 100vh;            // la griglia occupa esattamente la finestra

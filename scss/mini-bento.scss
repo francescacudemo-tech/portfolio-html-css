@@ -14,7 +14,7 @@ html:has(.mini-bento__dialog[open]) {
   --menu-neutral: #{$home-bg};
   --menu-stack: cubic-bezier(.2, .8, .3, 1.045);
   --menu-backdrop: color-mix(in srgb, #{$d-home-bg} 10%, transparent);
-  --menu-top: 24px;
+  --menu-top: var(--portfolio-nav-top, 24px);
   --menu-button-width: 72px;
   --menu-button-height: 44px;
   --menu-panel-gap: 8px;
@@ -23,7 +23,7 @@ html:has(.mini-bento__dialog[open]) {
   position: sticky;
   z-index: 100;
   top: 0;
-  min-height: $mini-bento-bar-height;
+  min-height: calc(var(--menu-top) + var(--menu-button-height) + var(--portfolio-nav-bottom, 0px));
   background: var(--cs-bg, var(--surface));
   color: var(--cherry);
   font-family: $font-display;
@@ -144,6 +144,12 @@ html:has(.mini-bento__dialog[open]) {
     padding: 0 clamp(10px, 3vw, 24px) 16px;
     overflow: auto;
     overscroll-behavior: contain;
+
+    @media (pointer: coarse) {
+      padding-inline-start: max(clamp(10px, 3vw, 24px), env(safe-area-inset-left));
+      padding-inline-end: max(clamp(10px, 3vw, 24px), env(safe-area-inset-right));
+      padding-block-end: max(16px, env(safe-area-inset-bottom));
+    }
 
     &:focus { outline: none; }
   }

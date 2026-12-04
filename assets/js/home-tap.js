@@ -57,5 +57,13 @@
     });
   });
 
+  const about = document.querySelector('.about-star__surface');
+  // Su un dispositivo ibrido, il primo tocco può iniziare prima che il link copra la card.
+  about?.closest('.about-star').addEventListener('click', (event) => {
+    if ((lastPointer === 'touch' || lastPointer === 'pen') && !event.target.closest('a')) {
+      window.location.assign(about.href);
+    }
+  });
+
   window.addEventListener('pageshow', reset);
 }

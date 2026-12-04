@@ -1446,6 +1446,12 @@ textarea.form-control {
   gap: 24px;
   padding: 24px;
 }
+@media (max-width: 1099px), (pointer: coarse) {
+  .home-grid {
+    --home-card-padding: clamp(12px, 6cqw, 22px);
+    --home-card-content-gap: clamp(8px, 4cqw, 1.5rem);
+  }
+}
 @media (min-width: 810px) and (min-height: 640px) {
   .home-grid {
     flex-direction: row;
@@ -1570,8 +1576,8 @@ textarea.form-control {
   pointer-events: none;
 }
 .hello-bar__reveal {
-  gap: 1.5rem;
-  padding-inline: 12px;
+  gap: var(--home-card-content-gap, 1.5rem);
+  padding-inline: var(--home-card-padding, 12px);
   pointer-events: none;
 }
 @container (max-width: 320px) {
@@ -1978,8 +1984,8 @@ textarea.form-control {
 }
 .offset__title {
   position: absolute;
-  left: 20px;
-  right: 5%;
+  inset-inline-start: var(--home-card-padding, 20px);
+  inset-inline-end: var(--home-card-padding, 5%);
   top: 0;
   display: flex;
   align-items: center;
@@ -2004,7 +2010,7 @@ textarea.form-control {
   }
   :root:not(.touch-input) .offset:hover .offset__art {
     border-top-left-radius: 14px;
-    transform: translate(20px, 19%);
+    transform: translate(var(--home-card-padding, 20px), 19%);
   }
   :root:not(.touch-input) .offset:hover .offset__title {
     opacity: 1;
@@ -2018,7 +2024,7 @@ textarea.form-control {
 }
 .offset:has(.offset__link:focus-visible) .offset__art {
   border-top-left-radius: 14px;
-  transform: translate(20px, 19%);
+  transform: translate(var(--home-card-padding, 20px), 19%);
 }
 .offset:has(.offset__link:focus-visible) .offset__title {
   opacity: 1;
@@ -2031,7 +2037,7 @@ textarea.form-control {
 }
 .offset.is-tapped .offset__art {
   border-top-left-radius: 14px;
-  transform: translate(20px, 19%);
+  transform: translate(var(--home-card-padding, 20px), 19%);
 }
 .offset.is-tapped .offset__title {
   opacity: 1;
@@ -2137,25 +2143,38 @@ textarea.form-control {
   outline-offset: 4px;
   border-radius: 999px;
 }
-@media (hover: none), (any-pointer: coarse) {
+.about-star__surface {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
   .about-star .about-star__cta {
-    top: 39%;
-    opacity: 1;
-    transform: translate(-50%, -50%);
-    transition: none;
+    display: none;
   }
-  .about-star .about-star__link {
-    pointer-events: auto;
+  .about-star .about-star__surface {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .about-star .about-star__surface:focus-visible {
+    outline: 2px solid var(--cherry);
+    outline-offset: -4px;
   }
 }
 :root.touch-input .about-star .about-star__cta {
-  top: 39%;
-  opacity: 1;
-  transform: translate(-50%, -50%);
-  transition: none;
+  display: none;
 }
-:root.touch-input .about-star .about-star__link {
-  pointer-events: auto;
+:root.touch-input .about-star .about-star__surface {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+:root.touch-input .about-star .about-star__surface:focus-visible {
+  outline: 2px solid var(--cherry);
+  outline-offset: -4px;
 }
 @media (hover: hover) and (pointer: fine) {
   :root:not(.touch-input) .about-star:hover .about-star__heading {
@@ -2174,19 +2193,19 @@ textarea.form-control {
     pointer-events: auto;
   }
 }
-.about-star:focus-within .about-star__heading {
+.about-star:has(.about-star__link:focus) .about-star__heading {
   opacity: 0;
   transform: translateY(-15%);
 }
-.about-star:focus-within .about-star__art {
+.about-star:has(.about-star__link:focus) .about-star__art {
   transform: translateY(135%);
 }
-.about-star:focus-within .about-star__cta {
+.about-star:has(.about-star__link:focus) .about-star__cta {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
   transition-delay: 100ms;
 }
-.about-star:focus-within .about-star__link {
+.about-star:has(.about-star__link:focus) .about-star__link {
   pointer-events: auto;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2258,8 +2277,7 @@ textarea.form-control {
 .hero-card__meta {
   position: absolute;
   top: 10%;
-  left: 9.4%;
-  right: 9.4%;
+  inset-inline: var(--home-card-padding, 9.4%);
   margin: 0;
   font-family: "Syne", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: max(12px, 3.5cqw);
@@ -2276,8 +2294,7 @@ textarea.form-control {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  left: 9.4%;
-  right: 9.4%;
+  inset-inline: var(--home-card-padding, 9.4%);
 }
 @container (max-width: 450px) {
   .hero-card__intro {
@@ -3549,10 +3566,23 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   padding-block-start: 0;
 }
 
+@media (pointer: coarse) {
+  :root:not(:has(body.home)) {
+    --portfolio-nav-top: max(12px, calc(env(safe-area-inset-top) + 10px));
+    --portfolio-nav-bottom: 12px;
+    scroll-padding-block-start: max(6rem, var(--portfolio-nav-top) + 44px + var(--portfolio-nav-bottom) + 12px);
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  :root:not(:has(body.home)) {
+    --portfolio-nav-top: calc(env(safe-area-inset-top) + 8px);
+    --portfolio-nav-bottom: 8px;
+  }
+}
 .language-switch {
   --language-hit: 44px;
   position: fixed;
-  inset-block-start: 24px;
+  inset-block-start: var(--portfolio-nav-top, 24px);
   inset-inline-end: max(16px, env(safe-area-inset-right));
   z-index: 101;
   display: flex;
@@ -3592,5 +3622,5 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
 .hero-card > .language-switch {
   position: absolute;
   inset-block-start: var(--hero-language-top);
-  inset-inline-end: clamp(8px, 4cqw, 24px);
+  inset-inline-end: var(--home-card-padding, clamp(8px, 4cqw, 24px));
 }
