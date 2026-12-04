@@ -13,7 +13,7 @@ const copy = english ? {
   close: 'Close navigation',
   navigation: 'Portfolio navigation',
   projects: 'Projects',
-  about: 'Take a look around',
+  about: 'A peek into my world',
   contacts: 'Contact',
   email: 'Email me',
   linkedin: 'LinkedIn profile (opens in a new tab)',
