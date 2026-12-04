@@ -2247,6 +2247,7 @@ textarea.form-control {
 }
 
 .hero-card {
+  --hero-language-top: clamp(6px, 2.5cqw, 18px);
   position: relative;
   overflow: hidden;
   container-type: inline-size;
@@ -2278,9 +2279,13 @@ textarea.form-control {
   left: 9.4%;
   right: 9.4%;
 }
-@container (max-width: 300px) {
+@container (max-width: 450px) {
   .hero-card__intro {
-    top: 56%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    inset-block: calc(var(--hero-language-top) + 44px + 4px) 8px;
+    transform: none;
   }
 }
 .hero-card__name {
@@ -2299,6 +2304,9 @@ textarea.form-control {
   font-weight: 400;
   line-height: 1.32;
   letter-spacing: -0.01em;
+}
+.hero-card__text:lang(en) {
+  text-wrap: balance;
 }
 @media (min-width: 810px) and (min-height: 640px) and (pointer: coarse) {
   .hero-card__meta {
@@ -3581,19 +3589,8 @@ body.case-study--editorial .cs-screen-gallery > .cs-note {
   }
 }
 
-.home {
-  --language-header: 52px;
-}
-
-.home > .language-switch {
-  position: relative;
-  inset: auto;
-  margin-block-start: 8px;
-  margin-inline: auto 24px;
-}
-@media (min-width: 810px) and (min-height: 640px) {
-  .home > .language-switch + .home-grid {
-    height: calc(100vh - var(--language-header));
-    height: calc(100dvh - var(--language-header));
-  }
+.hero-card > .language-switch {
+  position: absolute;
+  inset-block-start: var(--hero-language-top);
+  inset-inline-end: clamp(8px, 4cqw, 24px);
 }

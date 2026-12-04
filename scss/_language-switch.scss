@@ -45,20 +45,8 @@
   }
 }
 
-.home {
-  --language-header: 52px;
-}
-
-.home > .language-switch {
-  position: relative;
-  inset: auto;
-  margin-block-start: 8px;
-  margin-inline: auto $home-gap;
-
-  @media #{$home-bento} {
-    + .home-grid {
-      height: calc(100vh - var(--language-header));
-      height: calc(100dvh - var(--language-header));
-    }
-  }
+.hero-card > .language-switch {
+  position: absolute;
+  inset-block-start: var(--hero-language-top);
+  inset-inline-end: clamp(8px, 4cqw, 24px);
 }

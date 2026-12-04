@@ -37,7 +37,7 @@
 
   <!-- Bootstrap 5 (solo CSS) + stili del sito compilati da Sass -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/main.css?v=118" rel="stylesheet">
+  <link href="css/main.css?v=119" rel="stylesheet">
   <link rel="canonical" href="https://francescacudemo-tech.github.io/portfolio-html-css/">
   <link rel="alternate" hreflang="it" href="https://francescacudemo-tech.github.io/portfolio-html-css/">
   <link rel="alternate" hreflang="en-GB" href="https://francescacudemo-tech.github.io/portfolio-html-css/en/">
@@ -45,11 +45,6 @@
   <script src="assets/js/portfolio-language.js" defer></script>
 </head>
 <body class="home">
-  <nav class="language-switch" aria-label="Lingua">
-    <a href="./" lang="it" hreflang="it" data-language="it" aria-label="Italiano" aria-current="page">IT</a>
-    <a href="en/" lang="en-GB" hreflang="en-GB" data-language="en" aria-label="English">EN</a>
-  </nav>
-
   <!-- HOMEPAGE: tre colonne di card (struttura in scss/_home.scss).
        Ogni card ha una classe propria (card-colonna-posizione).
        Per ora solo i tre case study hanno contenuto; le altre card sono vuote. -->
@@ -60,6 +55,10 @@
       <!-- HERO: presentazione statica (stili in scss/_hero-card.scss).
            Contiene l'h1 della pagina. -->
       <section class="card-box card-1-1 hero-card" aria-labelledby="hero-name">
+        <nav class="language-switch" aria-label="Lingua">
+          <a href="./" lang="it" hreflang="it" data-language="it" aria-label="Italiano" aria-current="page">IT</a>
+          <a href="en/" lang="en-GB" hreflang="en-GB" data-language="en" aria-label="English">EN</a>
+        </nav>
         <p class="hero-card__meta">Junior UX/UI Designer</p>
         <div class="hero-card__intro">
           <h1 class="hero-card__name" id="hero-name">Francesca Cudemo</h1>
