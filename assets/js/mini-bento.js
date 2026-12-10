@@ -6,7 +6,7 @@ const guide = new URL('case-studies/buddhify-guide.html', pages);
 const about = new URL('about.html', pages);
 const curriculum = new URL(english
   ? 'assets/docs/Francesca-Cudemo-CV-EN.pdf?v=4'
-  : 'assets/docs/Francesca-Cudemo-CV.pdf?v=20261202-3', portfolio);
+  : 'assets/docs/Francesca-Cudemo-CV.pdf?v=20261210', portfolio);
 
 const copy = english ? {
   open: 'Open navigation',
